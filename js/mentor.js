@@ -147,7 +147,7 @@ export function showConversation(container, ctx) {
         <p class="muted small">Today's conversation is closed.
           <button type="button" class="link" id="reopen">Reopen it</button></p>` : `
         <form id="say" class="say">
-          <textarea id="words" rows="3" placeholder="Write to your mentor…" ${streaming !== null ? "disabled" : ""}>${esc(draft)}</textarea>
+          <textarea id="words" rows="3" aria-label="Your message" ${streaming !== null ? "disabled" : ""}>${esc(draft)}</textarea>
           <p class="row">
             <button type="submit" class="primary" ${streaming !== null ? "disabled" : ""}>Send</button>
             ${conv.messages.length ? `<button type="button" id="close-day" ${streaming !== null ? "disabled" : ""}>Close the day</button>` : ""}
