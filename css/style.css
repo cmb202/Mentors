@@ -52,6 +52,7 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--rule);
 }
 .brand { font-weight: 600; letter-spacing: 0.02em; color: var(--ink); }
+.top nav a { margin-left: 0.9rem; font-size: 0.95rem; }
 
 h1 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.25rem; }
 h2 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
@@ -83,6 +84,96 @@ summary { cursor: pointer; padding: 0.7rem 0; font-weight: 500; }
 }
 .cite { font-size: 0.8rem; color: var(--muted); }
 .cite a { color: var(--muted); text-decoration: underline; }
+
+/* Buttons */
+button {
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+/* Setup */
+.note {
+  border-left: 3px solid var(--rule);
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+.choices { display: grid; gap: 0.4rem; }
+.choice { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
+.choice input { margin-top: 0.3rem; accent-color: var(--accent); }
+.block { display: block; }
+.pairings { display: grid; gap: 0.4rem; margin-bottom: 0.5rem; }
+.pairing { text-align: left; }
+.pairing .muted { display: block; }
+
+/* Home */
+.date { margin: 1.25rem 0 0.75rem; }
+.prompts { display: grid; gap: 0.6rem; }
+.prompt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--muted);
+  padding: 0.7rem 1rem;
+}
+.prompt-title { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.prompt-question { display: block; }
+.prompt.current { color: var(--ink); border-color: var(--accent); background: var(--card); }
+.prompt.current .prompt-question { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin: 0.2rem 0; }
+.prompt-help { display: block; }
+.coming { margin-top: 1.5rem; }
+
+/* Buttons */
+button {
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+/* Setup */
+.note {
+  border-left: 3px solid var(--rule);
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+.choices { display: grid; gap: 0.4rem; }
+.choice { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
+.choice input { margin-top: 0.3rem; accent-color: var(--accent); }
+.block { display: block; }
+.pairings { display: grid; gap: 0.4rem; margin-bottom: 0.5rem; }
+.pairing { text-align: left; }
+.pairing .muted { display: block; }
+
+/* Home */
+.date { margin: 1.25rem 0 0.75rem; }
+.prompts { display: grid; gap: 0.6rem; }
+.prompt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--muted);
+  padding: 0.7rem 1rem;
+}
+.prompt-title { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.prompt-question { display: block; }
+.prompt.current { color: var(--ink); border-color: var(--accent); background: var(--card); }
+.prompt.current .prompt-question { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin: 0.2rem 0; }
+.prompt-help { display: block; }
+.coming { margin-top: 1.5rem; }
 
 .foot {
   margin-top: 3rem;
