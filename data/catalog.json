@@ -1,0 +1,186 @@
+{
+  "traditions": [
+    {
+      "id": "stoic",
+      "name": "Stoic"
+    },
+    {
+      "id": "theravada",
+      "name": "Theravada Buddhist"
+    },
+    {
+      "id": "ignatian",
+      "name": "Ignatian"
+    },
+    {
+      "id": "taoist",
+      "name": "Taoist"
+    },
+    {
+      "id": "hindu",
+      "name": "Hindu"
+    },
+    {
+      "id": "psalms",
+      "name": "Psalms"
+    }
+  ],
+  "texts": [
+    {
+      "id": "meditations",
+      "tradition": "stoic",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "translator": "George Long",
+      "year": 1862,
+      "source": "https://www.gutenberg.org/ebooks/15877",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 487
+    },
+    {
+      "id": "discourses",
+      "tradition": "stoic",
+      "title": "Discourses (selection)",
+      "author": "Epictetus",
+      "translator": "George Long",
+      "year": 1877,
+      "source": "https://www.gutenberg.org/ebooks/10661",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 225
+    },
+    {
+      "id": "enchiridion",
+      "tradition": "stoic",
+      "title": "Enchiridion",
+      "author": "Epictetus",
+      "translator": "George Long",
+      "year": 1877,
+      "source": "https://www.gutenberg.org/ebooks/10661",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 68
+    },
+    {
+      "id": "dhammapada",
+      "tradition": "theravada",
+      "title": "Dhammapada",
+      "author": "",
+      "translator": "F. Max Müller",
+      "year": 1881,
+      "source": "https://www.gutenberg.org/ebooks/2017",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 414
+    },
+    {
+      "id": "autobiography",
+      "tradition": "ignatian",
+      "title": "Autobiography",
+      "author": "Ignatius of Loyola",
+      "translator": "J. F. X. O'Conor, SJ",
+      "year": 1900,
+      "source": "https://www.gutenberg.org/ebooks/24534",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 160
+    },
+    {
+      "id": "imitation",
+      "tradition": "ignatian",
+      "title": "The Imitation of Christ",
+      "author": "Thomas à Kempis",
+      "translator": "William Benham",
+      "year": 1874,
+      "source": "https://www.gutenberg.org/ebooks/1653",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 578
+    },
+    {
+      "id": "tao-te-ching",
+      "tradition": "taoist",
+      "title": "Tao Te Ching",
+      "author": "Laozi",
+      "translator": "James Legge",
+      "year": 1891,
+      "source": "https://www.gutenberg.org/ebooks/216",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 81
+    },
+    {
+      "id": "chuang-tzu",
+      "tradition": "taoist",
+      "title": "Chuang Tzu",
+      "author": "Zhuangzi",
+      "translator": "Herbert A. Giles",
+      "year": 1889,
+      "source": "https://www.gutenberg.org/ebooks/59709",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 2136
+    },
+    {
+      "id": "gita",
+      "tradition": "hindu",
+      "title": "Bhagavad Gita (The Song Celestial)",
+      "author": "",
+      "translator": "Edwin Arnold",
+      "year": 1885,
+      "source": "https://www.gutenberg.org/ebooks/2388",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 296
+    },
+    {
+      "id": "upanishads",
+      "tradition": "hindu",
+      "title": "The Upanishads (Isa, Katha, Kena)",
+      "author": "",
+      "translator": "Swami Paramananda",
+      "year": 1919,
+      "source": "https://www.gutenberg.org/ebooks/3283",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 175
+    },
+    {
+      "id": "psalms",
+      "tradition": "psalms",
+      "title": "Psalms (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8019",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 2461
+    }
+  ],
+  "pending": [
+    {
+      "id": "sutta-nipata",
+      "tradition": "theravada",
+      "title": "Sutta Nipata",
+      "translator": "V. Fausbøll",
+      "year": 1881,
+      "source": "https://sacred-texts.com/bud/sbe10/index.htm"
+    },
+    {
+      "id": "buddhist-suttas",
+      "tradition": "theravada",
+      "title": "Buddhist Suttas",
+      "translator": "T. W. Rhys Davids",
+      "year": 1881,
+      "source": "https://sacred-texts.com/bud/sbe11/index.htm"
+    },
+    {
+      "id": "dialogues-1",
+      "tradition": "theravada",
+      "title": "Dialogues of the Buddha, Part I",
+      "translator": "T. W. Rhys Davids",
+      "year": 1899,
+      "source": "https://www.sacred-texts.com/bud/dob/index.htm"
+    },
+    {
+      "id": "spiritual-exercises",
+      "tradition": "ignatian",
+      "title": "Spiritual Exercises",
+      "author": "Ignatius of Loyola",
+      "translator": "Elder Mullan, SJ",
+      "year": 1914,
+      "source": "https://www.sacred-texts.com/chr/seil/"
+    }
+  ]
+}
