@@ -1,0 +1,94 @@
+/* Mentors: a quiet, book-like look.
+   Neutral paper tone, a clean sans-serif for the interface,
+   and a serif only for the passages themselves. */
+
+:root {
+  --paper: #f6f5f1;
+  --ink: #23241f;
+  --muted: #6b6c66;
+  --rule: #dddcd5;
+  --accent: #3e5c6b;
+  --card: #fbfbf8;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1c1e;
+    --ink: #e6e4de;
+    --muted: #9a9993;
+    --rule: #34353a;
+    --accent: #8fb3c4;
+    --card: #222326;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+main, .top, .foot {
+  max-width: 40rem;          /* phone first; stays readable on a laptop */
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.brand { font-weight: 600; letter-spacing: 0.02em; color: var(--ink); }
+
+h1 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.25rem; }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+/* Library */
+.texts { list-style: none; padding: 0; margin: 0; }
+.texts li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.texts .meta { display: block; color: var(--muted); font-size: 0.875rem; }
+.pending { color: var(--muted); }
+
+/* Reader */
+details { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; padding: 0.7rem 0; font-weight: 500; }
+.passage {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  margin: 0 0 0.75rem;
+}
+.passage-text {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  white-space: pre-line;     /* keeps line breaks in verse */
+  margin: 0 0 0.5rem;
+}
+.cite { font-size: 0.8rem; color: var(--muted); }
+.cite a { color: var(--muted); text-decoration: underline; }
+
+.foot {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
