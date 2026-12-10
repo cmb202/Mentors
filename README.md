@@ -6,9 +6,9 @@ This is a proof of concept, built step by step.
 
 | Step | What it adds | Status |
 |---|---|---|
-| 1 | App skeleton and the library of texts | this pull request |
-| 2 | Home screen with a morning or evening passage pair | next |
-| 3 | Conversation with the mentor (your own Claude API key) | later |
+| 1 | App skeleton and the library of texts | done |
+| 2 | Setup and a home screen with the day's passage | this pull request |
+| 3 | Conversation with the mentor and daily passage pairs (your own Claude API key) | next |
 | 4 | Settings, export and import, gentle reminders | later |
 
 ## How it's put together
@@ -18,7 +18,14 @@ Plain HTML, CSS and JavaScript, with no build step. What's in this folder is exa
 ```
 index.html             the page itself
 css/style.css          the look: neutral paper tone, serif only for passages
-js/app.js              the code that draws each screen
+js/app.js              decides which screen to show
+js/home.js             the home screen: morning and evening prompts, the day's passage
+js/setup.js            first-time setup: traditions and depth
+js/library.js          the library and the reader
+js/readings.js         choosing the day's reading
+js/store.js            what the app remembers, kept in your browser only
+js/data.js             loading the texts, and small shared helpers
+data/pairings.json     the suggested tradition pairings shown at setup
 data/catalog.json      the list of traditions and texts
 data/texts/*.json      each text, split into numbered passages with citations
 tools/build_texts.py   downloads the texts and builds data/
