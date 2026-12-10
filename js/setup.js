@@ -62,7 +62,7 @@ export async function showSetup(view) {
       </div>
 
       ${getSettings() ? mentorSection() : `
-        <p class="muted small">Once you've begun, you can add your Claude API key in Settings to talk with your mentor.</p>`}
+        <p class="muted small">Once you've begun, you can add your Claude API key in Settings to start conversations.</p>`}
 
       <p><button type="submit" class="primary" id="save">${getSettings() ? "Save" : "Save and begin"}</button></p>
     </form>`;
@@ -116,12 +116,12 @@ export async function showSetup(view) {
 function mentorSection() {
   const m = getMentor();
   return `
-    <h2>Your mentor</h2>
+    <h2>Conversation</h2>
 
     <label class="field" for="api-key">Claude API key</label>
     <input type="password" id="api-key" autocomplete="off" spellcheck="false"
       placeholder="sk-ant-…" value="${esc(m.apiKey)}">
-    <p class="muted small">The mentor runs on Claude. To get a key, follow
+    <p class="muted small">Conversations run on Claude. To get a key, follow
       <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Anthropic's guide</a>
       (you pay Anthropic for what you use: with Sonnet, roughly a few cents per message).
       The key is kept on this device only, and sent only to Anthropic.</p>
@@ -145,7 +145,7 @@ function mentorSection() {
     </div>
 
     <label class="field" for="profile">About you <span class="muted small">(optional)</span></label>
-    <p class="muted small">A few lines the mentor reads: what you do, what you're working on, what you'd like from this.</p>
+    <p class="muted small">A few lines about yourself: what you do, what you're working on, what you'd like from this.</p>
     <textarea id="profile" rows="4">${esc(m.profile)}</textarea>
 
     <label class="field" for="notes">Notes <span class="muted small">(optional)</span></label>
@@ -153,6 +153,6 @@ function mentorSection() {
     <textarea id="notes" rows="4">${esc(m.notes)}</textarea>
 
     <label class="field" for="summary">Summary of past conversations</label>
-    <p class="muted small">Kept up to date when you close the day. The mentor reads it each time. Edit or clear it whenever you like.</p>
+    <p class="muted small">Kept up to date when you close the day. It's read at the start of each conversation. Edit or clear it whenever you like.</p>
     <textarea id="summary" rows="6">${esc(getSummary())}</textarea>`;
 }
