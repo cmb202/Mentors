@@ -458,7 +458,7 @@ PENDING = [
      "translator": "T. W. Rhys Davids", "year": 1881, "source": "https://sacred-texts.com/bud/sbe11/index.htm"},
     {"id": "dialogues-1", "tradition": "theravada", "title": "Dialogues of the Buddha, Part I",
      "translator": "T. W. Rhys Davids", "year": 1899,
-     "source": "https://onlinebooks.library.upenn.edu/webbin/who/Davids%2c%20T%2e%20W%2e%20Rhys%20%28Thomas%20William%20Rhys%29%2c%201843%2d1922"},
+     "source": "https://www.sacred-texts.com/bud/dob/index.htm"},
     {"id": "spiritual-exercises", "tradition": "ignatian", "title": "Spiritual Exercises",
      "author": "Ignatius of Loyola", "translator": "Elder Mullan, SJ", "year": 1914,
      "source": "https://www.sacred-texts.com/chr/seil/"},
