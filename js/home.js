@@ -12,9 +12,20 @@ import { todayString, pickRandom, readingAt } from "./readings.js";
 const PROMPTS = {
   morning: { title: "Morning", question: "What is up to me today?",
     help: "Set an intention: what is in your power today, and what isn't." },
-  evening: { title: "Evening", question: "Where was there consolation today, and where desolation?",
-    help: "A brief examen: look back over the day without judging it." },
+  evening: { title: "Evening", question: "What gave you life today, and what drained it?",
+    help: "A brief look back over the day, without judging it." },
 };
+
+// At the Deep level the evening prompt keeps Ignatius's own terms.
+const DEEP_EVENING = {
+  question: "Where was there consolation today, and where desolation?",
+  help: "A brief examen: look back over the day without judging it.",
+};
+
+function promptFor(time, settings) {
+  if (time === "evening" && settings.depth === "deep") return { ...PROMPTS.evening, ...DEEP_EVENING };
+  return PROMPTS[time];
+}
 
 let chosenTime = null;   // a tap on the other prompt lasts until the app reloads
 
@@ -61,9 +72,9 @@ export async function showHome(view, { fresh = false } = {}) {
     <div class="prompts">
       ${order.map((k) => `
         <button type="button" class="prompt ${k === now ? "current" : ""}" data-time="${k}">
-          <span class="prompt-title">${PROMPTS[k].title}</span>
-          <span class="prompt-question">${esc(PROMPTS[k].question)}</span>
-          ${k === now ? `<span class="prompt-help muted small">${esc(PROMPTS[k].help)}</span>` : ""}
+          <span class="prompt-title">${promptFor(k, settings).title}</span>
+          <span class="prompt-question">${esc(promptFor(k, settings).question)}</span>
+          ${k === now ? `<span class="prompt-help muted small">${esc(promptFor(k, settings).help)}</span>` : ""}
         </button>`).join("")}
     </div>
 
