@@ -7,8 +7,8 @@ This is a proof of concept, built step by step.
 | Step | What it adds | Status |
 |---|---|---|
 | 1 | App skeleton and the library of texts | done |
-| 2 | Setup and a home screen with the day's passage | this pull request |
-| 3 | Conversation with the mentor and daily passage pairs (your own Claude API key) | next |
+| 2 | Setup and a home screen with the day's passage | done |
+| 3 | Conversation with the mentor and daily passage pairs (your own Claude API key) | this pull request |
 | 4 | Settings, export and import, gentle reminders | later |
 
 ## How it's put together
@@ -19,8 +19,11 @@ Plain HTML, CSS and JavaScript, with no build step. What's in this folder is exa
 index.html             the page itself
 css/style.css          the look: neutral paper tone, serif only for passages
 js/app.js              decides which screen to show
-js/home.js             the home screen: morning and evening prompts, the day's passage
-js/setup.js            first-time setup: traditions and depth
+js/home.js             the home screen: prompts, the day's passage and echo, the mentor
+js/mentor.js           the daily pairing and the day's conversation
+js/prompt.js           the mentor's instructions, from the mentor template
+js/claude.js           sending requests to Claude with your own API key
+js/setup.js            setup, and Settings (API key, model, voice, profile, notes, summary)
 js/library.js          the library and the reader
 js/readings.js         choosing the day's reading
 js/store.js            what the app remembers, kept in your browser only
@@ -30,6 +33,12 @@ data/catalog.json      the list of traditions and texts
 data/texts/*.json      each text, split into numbered passages with citations
 tools/build_texts.py   downloads the texts and builds data/
 ```
+
+## The mentor and your API key
+
+The mentor runs on Claude, using an API key you create with Anthropic and paste into Settings. The key, your profile, notes, conversations and summary are stored in your browser only. Requests go straight from your browser to Anthropic; there is no server in between. Without a key, the app still shows a random daily passage from your traditions.
+
+Each day, the app offers the mentor twelve random passages from your traditions, and it picks a main passage and an echo on the same theme. Those passages are the only words it may quote; everything else is paraphrased and named. Its quotations become links to the passage in the library.
 
 ## Where the texts come from
 

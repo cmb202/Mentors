@@ -1,8 +1,12 @@
-// First-time setup (#/setup): a short note on what this is and isn't,
-// one to three traditions, and a depth level. It can be re-run any time.
+// Setup and Settings (#/setup).
+// The first time: a short note on what this is and isn't, one to three
+// traditions, and a depth level. Later, the same page is Settings, with a
+// section for the mentor: API key, model, voice, profile, notes, and the
+// summary of past conversations.
 
 import { getCatalog, getPairings, esc } from "./data.js";
-import { getSettings, saveSettings } from "./store.js";
+import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
+import { VOICES } from "./prompt.js";
 
 const DEPTHS = [
   { id: "new", name: "New", note: "New to these traditions. Terms are explained, one idea at a time." },
@@ -22,7 +26,7 @@ export async function showSetup(view) {
 
     <section class="note">
       <p><strong>What this is.</strong> A daily practice of reading and reflection, drawn from
-      traditions you choose. Later versions add a mentor to talk with.</p>
+      traditions you choose, and a mentor to talk it through with, using your own Claude API key.</p>
       <p><strong>What it isn't.</strong> This is not therapy or medical advice. If you're
       struggling or in crisis, please reach out to someone you trust or a local crisis line.</p>
     </section>
@@ -57,7 +61,10 @@ export async function showSetup(view) {
           </label>`).join("")}
       </div>
 
-      <p><button type="submit" class="primary" id="save">Save and begin</button></p>
+      ${getSettings() ? mentorSection() : `
+        <p class="muted small">Once you've begun, you can add your Claude API key in Settings to talk with your mentor.</p>`}
+
+      <p><button type="submit" class="primary" id="save">${getSettings() ? "Save" : "Save and begin"}</button></p>
     </form>`;
 
   const form = view.querySelector("#setup");
@@ -84,6 +91,16 @@ export async function showSetup(view) {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (form.querySelector("#api-key")) {
+      saveMentor({
+        apiKey: form.querySelector("#api-key").value.trim(),
+        model: form.querySelector('input[name="model"]:checked')?.value || MODELS[0].id,
+        voice: form.querySelector('input[name="voice"]:checked')?.value || "default",
+        profile: form.querySelector("#profile").value,
+        notes: form.querySelector("#notes").value,
+      });
+      saveSummary(form.querySelector("#summary").value);
+    }
     saveSettings({
       traditions: boxes.filter((b) => b.checked).map((b) => b.value),
       depth: form.querySelector('input[name="depth"]:checked')?.value || "practicing",
@@ -93,4 +110,49 @@ export async function showSetup(view) {
   });
 
   refresh();
+}
+
+// The mentor's settings, shown once setup is done.
+function mentorSection() {
+  const m = getMentor();
+  return `
+    <h2>Your mentor</h2>
+
+    <label class="field" for="api-key">Claude API key</label>
+    <input type="password" id="api-key" autocomplete="off" spellcheck="false"
+      placeholder="sk-ant-…" value="${esc(m.apiKey)}">
+    <p class="muted small">The mentor runs on Claude. To get a key, follow
+      <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Anthropic's guide</a>
+      (you pay Anthropic for what you use: with Sonnet, roughly a few cents per message).
+      The key is kept on this device only, and sent only to Anthropic.</p>
+
+    <h3>Model</h3>
+    <div class="choices">
+      ${MODELS.map((x) => `
+        <label class="choice">
+          <input type="radio" name="model" value="${x.id}" ${m.model === x.id ? "checked" : ""}>
+          <span>${esc(x.name)}<span class="muted small block">${esc(x.note)}</span></span>
+        </label>`).join("")}
+    </div>
+
+    <h3>Voice</h3>
+    <div class="choices">
+      ${VOICES.map((v) => `
+        <label class="choice">
+          <input type="radio" name="voice" value="${v.id}" ${m.voice === v.id ? "checked" : ""}>
+          <span>${esc(v.name)}<span class="muted small block">${esc(v.note)}</span></span>
+        </label>`).join("")}
+    </div>
+
+    <label class="field" for="profile">About you <span class="muted small">(optional)</span></label>
+    <p class="muted small">A few lines the mentor reads: what you do, what you're working on, what you'd like from this.</p>
+    <textarea id="profile" rows="4">${esc(m.profile)}</textarea>
+
+    <label class="field" for="notes">Notes <span class="muted small">(optional)</span></label>
+    <p class="muted small">Thinkers, phrases and practices that matter to you. Teachers you name here are paraphrased, never quoted.</p>
+    <textarea id="notes" rows="4">${esc(m.notes)}</textarea>
+
+    <label class="field" for="summary">Summary of past conversations</label>
+    <p class="muted small">Kept up to date when you close the day. The mentor reads it each time. Edit or clear it whenever you like.</p>
+    <textarea id="summary" rows="6">${esc(getSummary())}</textarea>`;
 }

@@ -128,52 +128,37 @@ button.primary { background: var(--accent); color: var(--paper); border-color: v
 .prompt.current { color: var(--ink); border-color: var(--accent); background: var(--card); }
 .prompt.current .prompt-question { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin: 0.2rem 0; }
 .prompt-help { display: block; }
-.coming { margin-top: 1.5rem; }
 
-/* Buttons */
-button {
+/* Mentor */
+h3 { font-size: 0.95rem; font-weight: 600; margin: 1.25rem 0 0.4rem; }
+.echo-title { color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+.passage.echo .passage-text { font-size: 1rem; }
+.passage.highlight { border-color: var(--accent); }
+.field { display: block; font-weight: 600; margin: 1.25rem 0 0.25rem; }
+input[type="password"], input[type="text"], textarea {
   font: inherit;
-  color: var(--accent);
-  background: transparent;
+  width: 100%;
+  color: var(--ink);
+  background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 6px;
-  padding: 0.45rem 0.9rem;
-  cursor: pointer;
+  padding: 0.55rem 0.7rem;
 }
-button:disabled { opacity: 0.45; cursor: default; }
-button.primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
-
-/* Setup */
-.note {
-  border-left: 3px solid var(--rule);
-  padding: 0.1rem 0 0.1rem 0.9rem;
-  margin: 1rem 0;
-  font-size: 0.95rem;
-}
-.choices { display: grid; gap: 0.4rem; }
-.choice { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
-.choice input { margin-top: 0.3rem; accent-color: var(--accent); }
-.block { display: block; }
-.pairings { display: grid; gap: 0.4rem; margin-bottom: 0.5rem; }
-.pairing { text-align: left; }
-.pairing .muted { display: block; }
-
-/* Home */
-.date { margin: 1.25rem 0 0.75rem; }
-.prompts { display: grid; gap: 0.6rem; }
-.prompt {
-  display: block;
-  width: 100%;
-  text-align: left;
-  color: var(--muted);
-  padding: 0.7rem 1rem;
-}
-.prompt-title { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.prompt-question { display: block; }
-.prompt.current { color: var(--ink); border-color: var(--accent); background: var(--card); }
-.prompt.current .prompt-question { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin: 0.2rem 0; }
-.prompt-help { display: block; }
-.coming { margin-top: 1.5rem; }
+textarea { resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chat { display: grid; gap: 0.6rem; margin-bottom: 0.75rem; }
+.msg { border-radius: 10px; padding: 0.6rem 0.9rem; max-width: 92%; }
+.msg p { margin: 0 0 0.6rem; }
+.msg p:last-child { margin-bottom: 0; }
+.msg.mentor { background: var(--card); border: 1px solid var(--rule); justify-self: start; }
+.msg.user { background: color-mix(in srgb, var(--accent) 12%, var(--paper)); justify-self: end; }
+.cite-link { font-size: 0.85rem; text-decoration: underline; overflow-wrap: anywhere; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.say .row { margin-top: 0.5rem; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 1rem 0.4rem; margin: 0.75rem 0; }
+.error { color: #a4462f; }
+button.link { border: 0; padding: 0; text-decoration: underline; font-size: inherit; }
+.crisis { margin-top: 1.5rem; }
 
 .foot {
   margin-top: 3rem;
