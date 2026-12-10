@@ -38,7 +38,7 @@ async function explain(res) {
 
 function checkStop(stop) {
   if (stop === "refusal") {
-    throw new MentorError("The mentor declined to answer that. You could put it another way.");
+    throw new MentorError("Claude declined to answer that. You could put it another way.");
   }
 }
 

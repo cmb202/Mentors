@@ -55,7 +55,7 @@ async function todaysReadings(settings, fresh, status) {
   if (fresh || !saved || saved.date !== todayString() || (hasKey && !saved.mentorTried)) {
     saved = null;
     if (hasKey) {
-      status("Your mentor is choosing today's passages…");
+      status("Choosing today's passages…");
       try {
         const pair = await choosePair(settings);
         saved = { date: todayString(), ...pair.main, echo: pair.echo, theme: pair.theme, pool: pair.pool, mentorTried: true };
@@ -104,18 +104,18 @@ export async function showHome(view, { fresh = false } = {}) {
         </button>`).join("")}
     </div>
 
-    <h2>Today's passage${theme ? ` <span class="muted small">· ${esc(theme)}</span>` : ""}</h2>
+    <h2>A Passage for Today${theme ? ` <span class="muted small">· ${esc(theme)}</span>` : ""}</h2>
     ${readingHTML(main, tradName(main.tradition))}
     ${echo ? `
       <h3 class="echo-title">Echo</h3>
       ${readingHTML(echo, tradName(echo.tradition)).replace('class="passage"', 'class="passage echo"')}` : ""}
     <p><button type="button" id="another">Another passage</button></p>
-    ${pairingError ? `<p class="error small">Your mentor couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
+    ${pairingError ? `<p class="error small">Couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
 
-    <h2 id="talk">Your mentor</h2>
+    <h2 id="talk">What's on your mind?</h2>
     <div id="conversation">
       ${mentor.apiKey ? "" : `
-        <p class="muted">To talk with your mentor, and to have it pair today's passage
+        <p class="muted">To start a conversation, and to have today's passage paired
           with an echo from another tradition, add your Claude API key in
           <a href="#/setup">Settings</a>.</p>`}
     </div>`;

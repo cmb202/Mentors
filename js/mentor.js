@@ -63,7 +63,7 @@ export async function choosePair(settings) {
   });
   const main = pool.find((c) => c.id === pick.main);
   const echo = pool.find((c) => c.id === pick.echo && c.id !== pick.main);
-  if (!main) throw new Error("The mentor's choice didn't match a passage.");
+  if (!main) throw new Error("The choice didn't match a passage.");
   const ref = (c) => ({ textId: c.textId, passageId: c.passageId });
   return { main: ref(main), echo: echo ? ref(echo) : null, theme: pick.theme, pool: pool.map(ref) };
 }
@@ -138,7 +138,6 @@ export function showConversation(container, ctx) {
 
     container.innerHTML = `
       <div class="chat">
-        ${bubble("mentor", "<p>What's on your mind?</p>")}
         ${msgs.join("")}
         ${conv.closed ? bubble("mentor", conv.summarized ? "<p>Your summary is updated. Until next time.</p>" : "<p>Thank you. Be well.</p>") : ""}
       </div>
@@ -223,7 +222,7 @@ export function showConversation(container, ctx) {
 // Ask the mentor for an updated summary, then let the person edit it.
 async function summarize(container, conv, done) {
   const mentor = getMentor();
-  container.innerHTML = `<p class="muted">Your mentor is updating the summary…</p>`;
+  container.innerHTML = `<p class="muted">Updating the summary…</p>`;
   let text;
   try {
     text = await ask({
@@ -245,7 +244,7 @@ async function summarize(container, conv, done) {
   container.innerHTML = `
     <div class="card">
       <p><strong>Summary of your conversations</strong></p>
-      <p class="muted small">Your mentor reads this at the start of each conversation. Change anything you like.</p>
+      <p class="muted small">This is read at the start of each conversation. Change anything you like.</p>
       <textarea id="summary" rows="10">${esc(text.trim())}</textarea>
       <p class="row"><button type="button" class="primary" id="s-save">Save summary</button>
         <button type="button" id="s-cancel">Keep the old one</button></p>
