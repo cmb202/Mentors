@@ -1,13 +1,14 @@
-// The home screen (#/): the morning and evening prompts, and the day's passage.
+// The home screen (#/): the morning and evening prompts, the day's passage
+// and its echo, and the conversation with the mentor.
 //
 // Both prompts are always shown. The one that fits the time of day is
 // highlighted and listed first; tap the other to switch.
-// The passage stays the same all day, unless you ask for another.
-// From PR 3, the mentor will pick a theme-matched echo to go with it.
+// The passages stay the same all day, unless you ask for another.
 
 import { getCatalog, getText, esc, passageHTML } from "./data.js";
-import { getSettings, getToday, saveToday } from "./store.js";
-import { todayString, pickRandom, readingAt } from "./readings.js";
+import { getSettings, getToday, saveToday, getMentor } from "./store.js";
+import { todayString, pickRandom } from "./readings.js";
+import { choosePair, quotable, showConversation } from "./mentor.js";
 
 const PROMPTS = {
   morning: { title: "Morning", question: "What is up to me today?",
@@ -33,38 +34,63 @@ function likelyTime(d = new Date()) {
   return d.getHours() < 15 ? "morning" : "evening";
 }
 
-// Find a random reading from the user's traditions.
-async function randomReading(settings) {
+// A random reading from the user's traditions (used before there's an API
+// key, or if the mentor can't be reached).
+async function randomRef(settings) {
   const catalog = await getCatalog();
   const tradition = pickRandom(settings.traditions);
   const text = pickRandom(catalog.texts.filter((t) => t.tradition === tradition));
   const t = await getText(text.id);
-  return readingAt(t, Math.floor(Math.random() * t.passages.length));
+  return { textId: t.id, passageId: pickRandom(t.passages).id };
 }
 
-// Today's reading: the one saved for today, or a new one.
-async function todaysReading(settings, fresh = false) {
-  const saved = getToday();
-  if (!fresh && saved && saved.date === todayString()) {
-    const t = await getText(saved.textId);
-    const i = t.passages.findIndex((p) => p.id === saved.passageId);
-    if (i >= 0) return readingAt(t, i);
+// Today's readings: the ones saved for today, or a new choice.
+// With an API key, the mentor picks a main passage and a theme-matched echo,
+// once a day (or when "Another passage" is tapped).
+async function todaysReadings(settings, fresh, status) {
+  let saved = getToday();
+  const hasKey = !!getMentor().apiKey;
+  // Choose again on a new day, on "Another passage", or when a key has been
+  // added since today's passage was picked at random.
+  if (fresh || !saved || saved.date !== todayString() || (hasKey && !saved.mentorTried)) {
+    saved = null;
+    if (hasKey) {
+      status("Your mentor is choosing today's passages…");
+      try {
+        const pair = await choosePair(settings);
+        saved = { date: todayString(), ...pair.main, echo: pair.echo, theme: pair.theme, pool: pair.pool, mentorTried: true };
+      } catch (err) {
+        pairingError = err.message;
+      }
+    }
+    if (!saved) saved = { date: todayString(), ...(await randomRef(settings)), mentorTried: hasKey };
+    saveToday(saved);
   }
-  const r = await randomReading(settings);
-  saveToday({ date: todayString(), textId: r.textId, passageId: r.passageId });
-  return r;
+  const main = await quotable(saved);
+  const echo = saved.echo ? await quotable(saved.echo) : null;
+  const pool = await Promise.all((saved.pool || []).map(quotable));
+  return { main, echo, theme: saved.theme, pool: pool.filter(Boolean) };
+}
+
+let pairingError = "";
+
+function readingHTML(r, tradName) {
+  return passageHTML(r.t, r.text, r.ref).replace('<div class="cite">',
+    `<div class="cite">${esc(tradName)} · ${esc(r.title)} · `);
 }
 
 export async function showHome(view, { fresh = false } = {}) {
   const settings = getSettings();
+  const mentor = getMentor();
   const now = chosenTime || likelyTime();
   const order = now === "morning" ? ["morning", "evening"] : ["evening", "morning"];
-  const reading = await todaysReading(settings, fresh);
-  const t = await getText(reading.textId);
   const catalog = await getCatalog();
-  const tradName = catalog.traditions.find((x) => x.id === t.tradition).name;
-
+  const tradName = (id) => catalog.traditions.find((x) => x.id === id).name;
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+
+  pairingError = "";
+  const { main, echo, theme, pool } = await todaysReadings(settings, fresh,
+    (msg) => { view.innerHTML = `<p class="muted small date">${esc(date)}</p><p class="muted">${esc(msg)}</p>`; });
 
   view.innerHTML = `
     <p class="muted small date">${esc(date)}</p>
@@ -78,13 +104,21 @@ export async function showHome(view, { fresh = false } = {}) {
         </button>`).join("")}
     </div>
 
-    <h2>Today's passage <span class="muted small">· ${esc(tradName)}</span></h2>
-    <p class="muted small">${esc(t.title)}</p>
-    ${passageHTML(t, reading.items.map((p) => p.text).join("\n\n"), reading.ref)}
+    <h2>Today's passage${theme ? ` <span class="muted small">· ${esc(theme)}</span>` : ""}</h2>
+    ${readingHTML(main, tradName(main.tradition))}
+    ${echo ? `
+      <h3 class="echo-title">Echo</h3>
+      ${readingHTML(echo, tradName(echo.tradition)).replace('class="passage"', 'class="passage echo"')}` : ""}
     <p><button type="button" id="another">Another passage</button></p>
+    ${pairingError ? `<p class="error small">Your mentor couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
 
-    <p class="muted small coming">Coming next: your mentor will pair this with an echo from
-      another of your traditions, and you'll be able to talk it through.</p>`;
+    <h2 id="talk">Your mentor</h2>
+    <div id="conversation">
+      ${mentor.apiKey ? "" : `
+        <p class="muted">To talk with your mentor, and to have it pair today's passage
+          with an echo from another tradition, add your Claude API key in
+          <a href="#/setup">Settings</a>.</p>`}
+    </div>`;
 
   view.querySelectorAll(".prompt").forEach((b) => {
     b.addEventListener("click", () => {
@@ -93,4 +127,17 @@ export async function showHome(view, { fresh = false } = {}) {
     });
   });
   view.querySelector("#another").addEventListener("click", () => showHome(view, { fresh: true }));
+
+  if (mentor.apiKey) {
+    const passages = [main, echo, ...pool].filter(Boolean)
+      .filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i);
+    showConversation(view.querySelector("#conversation"), {
+      settings,
+      names: settings.traditions.map(tradName),
+      time: () => chosenTime || likelyTime(),
+      main: main.id,
+      echo: echo?.id,
+      passages,
+    });
+  }
 }

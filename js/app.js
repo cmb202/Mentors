@@ -5,6 +5,7 @@
 //   #/setup        choose traditions and depth
 //   #/library      every text, by tradition
 //   #/text/<id>    a reader for one text
+//   #/text/<id>/<passage>   the same, opened at one passage (for citations)
 //
 // Each screen lives in its own file in this folder.
 
@@ -18,13 +19,13 @@ const view = document.getElementById("view");
 
 async function route() {
   try {
-    const [, screen, id] = location.hash.split("/");
+    const [, screen, id, passage] = location.hash.split("/");
     if (screen === "setup") await showSetup(view);
     else if (screen === "library") await showLibrary(view);
-    else if (screen === "text" && id) await showText(view, id);
+    else if (screen === "text" && id) await showText(view, id, passage);
     else if (!getSettings()) await showSetup(view);
     else await showHome(view);
-    window.scrollTo(0, 0);
+    if (!passage) window.scrollTo(0, 0);
   } catch (err) {
     view.innerHTML = `<p>Something went wrong: ${esc(err.message)}</p>`;
   }

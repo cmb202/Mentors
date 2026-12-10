@@ -21,7 +21,7 @@ export async function showLibrary(view) {
     ${parts.join("")}`;
 }
 
-export async function showText(view, id) {
+export async function showText(view, id, passageId) {
   view.innerHTML = `<p class="muted">Loading…</p>`;
   const t = await getText(id);
 
@@ -53,4 +53,17 @@ export async function showText(view, id) {
         sections[d.dataset.i].items.map((p) => passageHTML(t, p.text, p.ref, p.id)).join(""));
     });
   });
+
+  // Opened from a citation: open that passage's section and scroll to it.
+  if (passageId) {
+    const i = sections.findIndex((s) => s.items.some((p) => p.id === passageId));
+    if (i >= 0) {
+      const d = view.querySelector(`details[data-i="${i}"]`);
+      d.open = true;
+      d.dispatchEvent(new Event("toggle"));
+      const target = document.getElementById(passageId);
+      target?.classList.add("highlight");
+      target?.scrollIntoView({ block: "center" });
+    }
+  }
 }
