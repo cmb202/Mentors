@@ -7,6 +7,7 @@
 import { getCatalog, getPairings, esc } from "./data.js";
 import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
 import { VOICES } from "./prompt.js";
+import { dataSections, wireDataSections } from "./transfer.js";
 
 const DEPTHS = [
   { id: "new", name: "New", note: "New to these traditions. Terms are explained, one idea at a time." },
@@ -65,7 +66,9 @@ export async function showSetup(view) {
         <p class="muted small">Once you've begun, you can add your Claude API key in Settings to start conversations.</p>`}
 
       <p><button type="submit" class="primary" id="save">${getSettings() ? "Save" : "Save and begin"}</button></p>
-    </form>`;
+    </form>
+    ${getSettings() ? dataSections() : ""}`;
+  if (getSettings()) wireDataSections(view);
 
   const form = view.querySelector("#setup");
   const boxes = [...form.querySelectorAll('input[name="trad"]')];

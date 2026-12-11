@@ -9,7 +9,7 @@ This is a proof of concept, built step by step.
 | 1 | App skeleton and the library of texts | done |
 | 2 | Setup and a home screen with the day's passage | done |
 | 3 | Conversation with the mentor and daily passage pairs (your own Claude API key) | this pull request |
-| 4 | Settings, export and import, gentle reminders | later |
+| 4 | Move to another device (QR code), backup file, calendar reminders, plain-English versions | in progress |
 
 ## How it's put together
 
@@ -23,6 +23,8 @@ js/home.js             the home screen: prompts, the day's passage and echo, the
 js/mentor.js           the daily pairing and the day's conversation
 js/prompt.js           the mentor's instructions, from the mentor template
 js/claude.js           sending requests to Claude with your own API key
+js/transfer.js         QR code to another device, backup file, calendar reminders
+js/vendor/qrcode.mjs   QR code maker by Kazuhiko Arase (MIT licence), copied unchanged
 js/setup.js            setup, and Settings (API key, model, voice, profile, notes, summary)
 js/library.js          the library and the reader
 js/readings.js         choosing the day's reading

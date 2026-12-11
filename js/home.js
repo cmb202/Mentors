@@ -69,14 +69,20 @@ async function todaysReadings(settings, fresh, status) {
   const main = await quotable(saved);
   const echo = saved.echo ? await quotable(saved.echo) : null;
   const pool = await Promise.all((saved.pool || []).map(quotable));
-  return { main, echo, theme: saved.theme, pool: pool.filter(Boolean) };
+  return { main, echo, theme: saved.theme, pool: pool.filter(Boolean),
+    mainPlain: saved.plain, echoPlain: saved.echo?.plain };
 }
 
 let pairingError = "";
 
-function readingHTML(r, tradName) {
+// A passage card: the translator's exact words, then (once the mentor has
+// written one) a plain-English version, clearly labeled as a paraphrase.
+function readingHTML(r, tradName, plain) {
+  const plainHTML = plain
+    ? `<p class="plain"><span class="plain-label">In plain words · a paraphrase</span>${esc(plain)}</p>`
+    : "";
   return passageHTML(r.t, r.text, r.ref).replace('<div class="cite">',
-    `<div class="cite">${esc(tradName)} · ${esc(r.title)} · `);
+    `${plainHTML}<div class="cite">${esc(tradName)} · ${esc(r.title)} · `);
 }
 
 export async function showHome(view, { fresh = false } = {}) {
@@ -89,7 +95,7 @@ export async function showHome(view, { fresh = false } = {}) {
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   pairingError = "";
-  const { main, echo, theme, pool } = await todaysReadings(settings, fresh,
+  const { main, echo, theme, pool, mainPlain, echoPlain } = await todaysReadings(settings, fresh,
     (msg) => { view.innerHTML = `<p class="muted small date">${esc(date)}</p><p class="muted">${esc(msg)}</p>`; });
 
   view.innerHTML = `
@@ -105,10 +111,10 @@ export async function showHome(view, { fresh = false } = {}) {
     </div>
 
     <h2>A Passage for Today${theme ? ` <span class="muted small">· ${esc(theme)}</span>` : ""}</h2>
-    ${readingHTML(main, tradName(main.tradition))}
+    ${readingHTML(main, tradName(main.tradition), mainPlain)}
     ${echo ? `
       <h3 class="echo-title">Echo</h3>
-      ${readingHTML(echo, tradName(echo.tradition)).replace('class="passage"', 'class="passage echo"')}` : ""}
+      ${readingHTML(echo, tradName(echo.tradition), echoPlain).replace('class="passage"', 'class="passage echo"')}` : ""}
     <p><button type="button" id="another">Another passage</button></p>
     ${pairingError ? `<p class="error small">Couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
 
