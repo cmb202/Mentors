@@ -47,7 +47,7 @@ const MODULES = {
 - Practices: morning intention ("what is up to me today?"); evening review; premeditation of adversity and reflection on what was under your control.
 - Named but not quoted: Pierre Hadot, Massimo Pigliucci, Viktor Frankl, paraphrased only.`,
   theravada: `Theravada Buddhist
-- Texts: Dhammapada (Müller, 1881); Sutta Nipata (Fausbøll, 1881); Buddhist Suttas (Rhys Davids, 1881); Dialogues of the Buddha, Part I (Rhys Davids, 1899).
+- Texts: Dhammapada (Müller, 1881); Sutta Nipata (Fausbøll, 1881); Buddhist Suttas (Rhys Davids, 1881); Dialogues of the Buddha, Parts I and II (Rhys Davids, 1899 and 1910), Part II including the Maha-Satipatthana, the great discourse on mindfulness.
 - Core ideas: impermanence, non-self and suffering (unsatisfactoriness); dependent origination; the hindrances; māna (conceit); the second arrow; investigation over suppression; metta.
 - Practices: noting what arises without combat ("I see you, Mara"); the five remembrances; metta practice.
 - Named but not quoted: Joseph Goldstein, Ajahn Amaro, Ajahn Chah, Bhikkhu Bodhi, paraphrased only.`,

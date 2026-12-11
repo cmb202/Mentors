@@ -52,7 +52,7 @@ To rebuild the library:
 python3 tools/build_texts.py
 ```
 
-Four texts are still to come, all hosted on sacred-texts.com, which blocks automated downloads: the Sutta Nipata (Fausbøll), the Buddhist Suttas and Dialogues of the Buddha, Part I (both Rhys Davids), and the Spiritual Exercises (Mullan).
+Five texts are still to come: the Sutta Nipata (Fausbøll), the Buddhist Suttas and Dialogues of the Buddha, Parts I and II (all Rhys Davids), and the Spiritual Exercises (Mullan). Most are hosted on sacred-texts.com, which blocks automated downloads.
 
 ## Previewing a change privately (Mac)
 

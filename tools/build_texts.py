@@ -459,6 +459,9 @@ PENDING = [
     {"id": "dialogues-1", "tradition": "theravada", "title": "Dialogues of the Buddha, Part I",
      "translator": "T. W. Rhys Davids", "year": 1899,
      "source": "https://www.sacred-texts.com/bud/dob/index.htm"},
+    {"id": "dialogues-2", "tradition": "theravada", "title": "Dialogues of the Buddha, Part II",
+     "translator": "T. W. and C. A. F. Rhys Davids", "year": 1910,
+     "source": ""},  # includes the Maha-Satipatthana; source to be confirmed
     {"id": "spiritual-exercises", "tradition": "ignatian", "title": "Spiritual Exercises",
      "author": "Ignatius of Loyola", "translator": "Elder Mullan, SJ", "year": 1914,
      "source": "https://www.sacred-texts.com/chr/seil/"},
