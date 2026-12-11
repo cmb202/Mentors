@@ -52,12 +52,19 @@ python3 tools/build_texts.py
 
 Four texts are still to come, all hosted on sacred-texts.com, which blocks automated downloads: the Sutta Nipata (Fausbøll), the Buddhist Suttas and Dialogues of the Buddha, Part I (both Rhys Davids), and the Spiritual Exercises (Mullan).
 
-## Trying it on your computer
+## Previewing a change privately (Mac)
 
-Browsers won't load the data files from a page opened straight from disk, so run a tiny local web server from this folder:
+Every change starts on its own branch and is previewed on your laptop before it's merged. Only merging changes the live site.
 
-```
-python3 -m http.server 8000
-```
+One-time setup:
 
-Then open http://localhost:8000.
+1. Install [GitHub Desktop](https://desktop.github.com), sign in, and clone `cmb202/Mentors` (File → Clone Repository).
+2. In Finder, open the cloned folder and double-click `preview.command`. If macOS says it can't be opened, right-click it, choose Open, then Open again. If it asks to install "command line developer tools", click Install, wait, and double-click again.
+
+Each preview:
+
+1. In GitHub Desktop, click **Fetch origin**, then choose the branch from **Current Branch**.
+2. Double-click `preview.command`. The app opens at http://localhost:8000.
+3. Close the Terminal window when you're done.
+
+The preview keeps its own settings, separate from the live site, so add your API key in Settings there once.
