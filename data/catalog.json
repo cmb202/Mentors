@@ -71,6 +71,39 @@
       "passages": 414
     },
     {
+      "id": "sutta-nipata",
+      "tradition": "theravada",
+      "title": "Sutta Nipata",
+      "author": "",
+      "translator": "V. Fausbøll",
+      "year": 1881,
+      "source": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata",
+      "license": "Public domain in the USA (sacred-texts.com)",
+      "passages": 1429
+    },
+    {
+      "id": "buddhist-suttas",
+      "tradition": "theravada",
+      "title": "Buddhist Suttas",
+      "author": "",
+      "translator": "T. W. Rhys Davids",
+      "year": 1881,
+      "source": "https://sacred-texts.com/book/buddhist-suttas",
+      "license": "Public domain in the USA (sacred-texts.com)",
+      "passages": 1455
+    },
+    {
+      "id": "dialogues-1",
+      "tradition": "theravada",
+      "title": "Dialogues of the Buddha, Part I",
+      "author": "",
+      "translator": "T. W. Rhys Davids",
+      "year": 1899,
+      "source": "https://sacred-texts.com/book/dialogues-of-the-buddha",
+      "license": "Public domain in the USA (sacred-texts.com)",
+      "passages": 1426
+    },
+    {
       "id": "autobiography",
       "tradition": "ignatian",
       "title": "Autobiography",
@@ -91,6 +124,17 @@
       "source": "https://www.gutenberg.org/ebooks/1653",
       "license": "Public domain in the USA (Project Gutenberg)",
       "passages": 578
+    },
+    {
+      "id": "spiritual-exercises",
+      "tradition": "ignatian",
+      "title": "Spiritual Exercises",
+      "author": "Ignatius of Loyola",
+      "translator": "Elder Mullan, SJ",
+      "year": 1914,
+      "source": "https://sacred-texts.com/book/the-spiritual-exercises-of-st-ignatius-of-loyola",
+      "license": "Public domain in the USA (sacred-texts.com)",
+      "passages": 656
     },
     {
       "id": "tao-te-ching",
@@ -150,37 +194,12 @@
   ],
   "pending": [
     {
-      "id": "sutta-nipata",
+      "id": "dialogues-2",
       "tradition": "theravada",
-      "title": "Sutta Nipata",
-      "translator": "V. Fausbøll",
-      "year": 1881,
-      "source": "https://sacred-texts.com/bud/sbe10/index.htm"
-    },
-    {
-      "id": "buddhist-suttas",
-      "tradition": "theravada",
-      "title": "Buddhist Suttas",
-      "translator": "T. W. Rhys Davids",
-      "year": 1881,
-      "source": "https://sacred-texts.com/bud/sbe11/index.htm"
-    },
-    {
-      "id": "dialogues-1",
-      "tradition": "theravada",
-      "title": "Dialogues of the Buddha, Part I",
-      "translator": "T. W. Rhys Davids",
-      "year": 1899,
-      "source": "https://www.sacred-texts.com/bud/dob/index.htm"
-    },
-    {
-      "id": "spiritual-exercises",
-      "tradition": "ignatian",
-      "title": "Spiritual Exercises",
-      "author": "Ignatius of Loyola",
-      "translator": "Elder Mullan, SJ",
-      "year": 1914,
-      "source": "https://www.sacred-texts.com/chr/seil/"
+      "title": "Dialogues of the Buddha, Part II",
+      "translator": "T. W. and C. A. F. Rhys Davids",
+      "year": 1910,
+      "source": "https://archive.org/details/dialoguesofbuddh02davi"
     }
   ]
 }
