@@ -115,6 +115,7 @@ export async function showHome(view, { fresh = false } = {}) {
   view.innerHTML = `
     <p class="muted small date">${esc(date)}</p>
 
+    <h2 class="times-title">Where are you in the day?</h2>
     <div class="times">
       ${["morning", "evening"].map((k) => `
         <button type="button" class="time ${k === now ? "current" : ""}" data-time="${k}">

@@ -206,6 +206,7 @@ summary.plain-label::marker { color: var(--accent); }
 .plain-label { display: list-item; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
 .qr { background: #fff; padding: 0.5rem; border-radius: 6px; width: min(100%, 22rem); }
 .qr svg { display: block; width: 100%; height: auto; }
+.times-title { text-align: center; margin: 0.5rem 0 0.25rem; }
 .times { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
 .times input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.3rem 0.5rem; margin-left: 0.4rem; }
 
@@ -360,6 +361,7 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 
 /* ---------- Morning and evening icons at the top of Today ---------- */
 
+.times-title { text-align: center; margin: 0.5rem 0 0.25rem; }
 .times { display: flex; justify-content: center; gap: 2.5rem; margin: 0.5rem 0 1.25rem; }
 .time {
   display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
