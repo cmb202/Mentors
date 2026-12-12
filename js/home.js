@@ -5,6 +5,7 @@
 // highlighted and listed first; tap the other to switch.
 // The passages stay the same all day, unless you ask for another.
 
+import { iconHTML } from "./icons.js";
 import { getCatalog, getText, esc, passageHTML } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
@@ -75,7 +76,7 @@ function readingHTML(r, tradName, plain) {
     ? `<p class="plain"><span class="plain-label">In plain words · a paraphrase</span>${esc(plain)}</p>`
     : "";
   return passageHTML(r.t, r.text, r.ref).replace('<div class="cite">',
-    `${plainHTML}<div class="cite">${esc(tradName)} · ${esc(r.title)} · `);
+    `${plainHTML}<div class="cite">${iconHTML(r.tradition)}${esc(tradName)} · ${esc(r.title)} · `);
 }
 
 export async function showHome(view, { fresh = false } = {}) {

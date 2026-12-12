@@ -11,6 +11,7 @@
   --card: #fbfbf8;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --line: #68625a;           /* the owl's grey, for the tradition icons */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,6 +22,7 @@
     --rule: #34353a;
     --accent: #8fb3c4;
     --card: #222326;
+    --line: #a8a399;
   }
 }
 
@@ -268,3 +270,70 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
   0%, 100% { transform: scaleY(1); }
   45%, 55% { transform: scaleY(0.08); }
 }
+
+/* ---------- Tradition icons (js/icons.js, js/icon-motion.js) ---------- */
+
+.trad-icon {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  stroke: var(--line);
+  flex: none;
+}
+.trad-icon * { transform-box: view-box; }
+.cite .trad-icon { width: 1.6em; height: 1.6em; vertical-align: -0.5em; margin-right: 0.3em; }
+h2 .trad-icon { width: 1.5em; height: 1.5em; vertical-align: -0.4em; margin-right: 0.35em; }
+h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-right: 0.35em; }
+.choice .trad-icon { width: 1.4em; height: 1.4em; margin-top: 0.05em; }
+.trad-taoist .flow { stroke-dasharray: 12 3; }
+
+/* Each icon's small movement, played now and then (js/icon-motion.js adds
+   .move for a moment). Kept slight on purpose. */
+
+/* Laurel and lotus: a light breeze, all leaves leaning the same way. */
+.trad-stoic .sway-l, .trad-stoic .sway-r { transform-origin: 12px 20.5px; }
+.trad-stoic .sway-r { --delay: 0.15s; }
+.trad-theravada [class^="sway"] { transform-origin: 12px 15px; }
+.trad-theravada .sway-c { --delay: 0.1s; }
+.trad-theravada .sway-r { --delay: 0.2s; }
+.trad-icon.move [class^="sway"] { animation: icon-sway 2.4s ease-in-out var(--delay, 0s); }
+@keyframes icon-sway {
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(3deg); }
+  70% { transform: rotate(-1.5deg); }
+}
+
+/* Flame: a slow swell. */
+.trad-ignatian .swell { transform-origin: 12px 20.6px; }
+.trad-icon.move .swell { animation: icon-swell 2s ease-in-out; }
+@keyframes icon-swell {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.05, 1.1); }
+}
+
+/* Water: the waves run along. */
+.trad-icon.move .flow { animation: icon-flow 2.4s ease-in-out; }
+.trad-icon.move .f2 { animation-delay: 0.15s; }
+.trad-icon.move .f3 { animation-delay: 0.3s; }
+@keyframes icon-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -15; }
+}
+
+/* Lamp: the flame flickers, its light dims and returns. */
+.trad-hindu .flicker { transform-origin: 19.8px 10.3px; }
+.trad-icon.move .flicker { animation: icon-flicker 1.6s ease-in-out; }
+.trad-icon.move .glow { animation: icon-glow 1.6s ease-in-out; }
+@keyframes icon-flicker {
+  0%, 100% { transform: scale(1) rotate(0); }
+  20% { transform: scale(0.92, 0.85) rotate(-4deg); }
+  40% { transform: scale(1.04, 1.08) rotate(3deg); }
+  60% { transform: scale(0.95, 0.9) rotate(-2deg); }
+  80% { transform: scale(1.02, 1.04) rotate(1deg); }
+}
+@keyframes icon-glow {
+  0%, 100% { opacity: 1; }
+  20%, 60% { opacity: 0.25; }
+  40%, 80% { opacity: 0.8; }
+}
+/* (The lyre's string tremble lives in js/icons.js.) */

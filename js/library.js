@@ -1,5 +1,6 @@
 // The library (#/library) and the reader for one text (#/text/<id>).
 
+import { iconHTML } from "./icons.js";
 import { getCatalog, getText, esc, byline, passageHTML } from "./data.js";
 
 export async function showLibrary(view) {
@@ -13,7 +14,7 @@ export async function showLibrary(view) {
     const later = pending.map((t) => `
       <li class="pending">${esc(t.title)}
         <span class="meta">${esc(t.translator)} (${t.year}) · coming soon</span></li>`);
-    return `<h2>${esc(trad.name)}</h2><ul class="texts">${items.join("")}${later.join("")}</ul>`;
+    return `<h2>${iconHTML(trad.id)}${esc(trad.name)}</h2><ul class="texts">${items.join("")}${later.join("")}</ul>`;
   });
   view.innerHTML = `
     <h1>Library</h1>
@@ -37,7 +38,7 @@ export async function showText(view, id, passageId) {
   // so even the 2,461 verses of the Psalms load quickly on a phone.
   view.innerHTML = `
     <p class="small"><a href="#/library">← Library</a></p>
-    <h1>${esc(t.title)}</h1>
+    <h1>${iconHTML(t.tradition)}${esc(t.title)}</h1>
     <p class="muted small">${esc(byline(t))} ·
       <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></p>
     ${sections.map((s, i) => `
