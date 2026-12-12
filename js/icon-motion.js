@@ -15,6 +15,7 @@ import { placeStar } from "./icons.js";
 const MIN_MS = 12000;
 const MAX_MS = 24000;
 const MOVE_MS = 2600;   // long enough for the slowest movement to finish
+const SUN_MS = 4600;    // the rising sun is slower
 
 function onScreen(el) {
   const r = el.getBoundingClientRect();
@@ -26,7 +27,8 @@ function play(icon) {
   // The lyre strings' tremble is drawn by <animate>s inside the icon,
   // each starting a moment apart (its data-delay, in seconds).
   icon.querySelectorAll("animate").forEach((a) => a.beginElementAt?.(Number(a.dataset.delay || 0)));
-  setTimeout(() => icon.classList.remove("move"), MOVE_MS);
+  const ms = icon.classList.contains("trad-morning") ? SUN_MS : MOVE_MS;
+  setTimeout(() => icon.classList.remove("move"), ms);
 }
 
 function next() {
@@ -34,6 +36,8 @@ function next() {
   setTimeout(() => {
     if (!document.hidden) {
       const icons = [...document.querySelectorAll(".trad-icon")].filter(onScreen);
+      // The sun gets two chances in the draw, so it moves more often.
+      icons.push(...icons.filter((i) => i.classList.contains("trad-morning")));
       if (icons.length) play(icons[Math.floor(Math.random() * icons.length)]);
     }
     next();

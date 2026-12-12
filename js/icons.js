@@ -86,8 +86,10 @@ const DRAWINGS = {
 };
 
 // The two times of day on the home screen, in the same style.
-// Morning: a sun half risen over the horizon; now and then it rises a
-// little and the rays above it lengthen, then it settles back.
+// Morning: a sun half risen over the horizon; now and then it slowly rises,
+// the rays above it lengthen, and at the top two more rays appear low on
+// either side, from the part that had been below the horizon. Then it
+// settles back.
 // Evening: a crescent moon that tilts now and then, with a few stars
 // (simple points) that slowly come and go beside it; js/icon-motion.js
 // moves each star to a new random spot while it's out of sight.
@@ -122,6 +124,8 @@ const TIMES = {
         <path class="ray" pathLength="10" d="M12.00 9.60L12.00 5.00"/>
         <path class="ray" pathLength="10" d="M16.24 10.94L18.88 7.17"/>
         <path class="ray" pathLength="10" d="M18.95 14.47L23.28 12.90"/>
+        <path class="ray new-ray" pathLength="10" d="M4.67 18.03L0.12 18.67"/>
+        <path class="ray new-ray" pathLength="10" d="M19.33 18.03L23.88 18.67"/>
       </g>
     </g>
     <path d="M0.5 17H23.5"/>`,
