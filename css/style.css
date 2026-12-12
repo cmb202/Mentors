@@ -280,7 +280,9 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
   stroke: var(--line);
   flex: none;
 }
-.trad-icon * { transform-box: view-box; }
+.trad-icon { overflow: visible; }   /* room for movement past the edges */
+/* The moving parts turn and grow around a point given as a % of the part itself. */
+.trad-icon :is([class^="sway"], .swell, .flicker) { transform-box: fill-box; }
 .cite .trad-icon { width: 1.6em; height: 1.6em; vertical-align: -0.5em; margin-right: 0.3em; }
 h2 .trad-icon { width: 1.5em; height: 1.5em; vertical-align: -0.4em; margin-right: 0.35em; }
 h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-right: 0.35em; }
@@ -291,9 +293,12 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
    .move for a moment). Kept slight on purpose. */
 
 /* Laurel and lotus: a light breeze, all leaves leaning the same way. */
-.trad-stoic .sway-l, .trad-stoic .sway-r { transform-origin: 12px 20.5px; }
+.trad-stoic .sway-l { transform-origin: 100% 100%; }
+.trad-stoic .sway-r { transform-origin: 0% 100%; }
 .trad-stoic .sway-r { --delay: 0.15s; }
-.trad-theravada [class^="sway"] { transform-origin: 12px 15px; }
+.trad-theravada .sway-c { transform-origin: 50% 100%; }
+.trad-theravada .sway-l { transform-origin: 100% 100%; }
+.trad-theravada .sway-r { transform-origin: 0% 100%; }
 .trad-theravada .sway-c { --delay: 0.1s; }
 .trad-theravada .sway-r { --delay: 0.2s; }
 .trad-icon.move [class^="sway"] { animation: icon-sway 2.4s ease-in-out var(--delay, 0s); }
@@ -303,12 +308,12 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
   70% { transform: rotate(-1.5deg); }
 }
 
-/* Flame: a slow swell. */
-.trad-ignatian .swell { transform-origin: 12px 20.6px; }
+/* Flame: a slow swell outward, from just below its middle. */
+.trad-ignatian .swell { transform-origin: 50% 62%; }
 .trad-icon.move .swell { animation: icon-swell 2s ease-in-out; }
 @keyframes icon-swell {
   0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.05, 1.1); }
+  45% { transform: scale(1.07); }
 }
 
 /* Water: the waves run along. */
@@ -321,7 +326,7 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 }
 
 /* Lamp: the flame flickers, its light dims and returns. */
-.trad-hindu .flicker { transform-origin: 19.8px 10.3px; }
+.trad-hindu .flicker { transform-origin: 50% 100%; }
 .trad-icon.move .flicker { animation: icon-flicker 1.6s ease-in-out; }
 .trad-icon.move .glow { animation: icon-glow 1.6s ease-in-out; }
 @keyframes icon-flicker {
