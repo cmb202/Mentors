@@ -35,6 +35,31 @@ function promptBoxHTML(k) {
     </div>`;
 }
 
+// Glide down to an element slowly and gently (the browser's own smooth
+// scroll is quick). GLIDE_MS sets how long it takes. A touch, wheel or key
+// press stops it, so it never fights someone who starts scrolling.
+const GLIDE_MS = 1600;
+function glideTo(el) {
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  const end = Math.min(el.getBoundingClientRect().top + scrollY - margin,
+    document.documentElement.scrollHeight - innerHeight);
+  const start = scrollY;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, end);
+  const t0 = performance.now();
+  let stopped = false;
+  const stop = () => { stopped = true; };
+  const events = ["wheel", "touchstart", "keydown"];
+  events.forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  (function step(now) {
+    const t = Math.min((now - t0) / GLIDE_MS, 1);
+    if (stopped) return;
+    scrollTo(0, start + (end - start) * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+    else events.forEach((e) => removeEventListener(e, stop));
+  })(t0);
+}
+
 let chosenTime = null;   // a tap on the other prompt lasts until the app reloads
 
 function likelyTime(d = new Date()) {
@@ -150,8 +175,7 @@ export async function showHome(view, { fresh = false } = {}) {
       view.querySelectorAll(".time").forEach((x) => x.classList.toggle("current", x === b));
       const box = view.querySelector("#prompt-box");
       box.innerHTML = promptBoxHTML(chosenTime);
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      box.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+      glideTo(box);
     });
   });
   view.querySelector("#another").addEventListener("click", () => showHome(view, { fresh: true }));
