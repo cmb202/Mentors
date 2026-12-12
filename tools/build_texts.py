@@ -425,6 +425,194 @@ def upanishads(body):
         take_next = None
     return out
 
+
+# ---------------------------------------------------------------- sacred-texts.com
+# sacred-texts.com blocks automated downloads, so its pages were saved once
+# from a browser into sources/sacred-texts.json: for each book, a list of
+# chapters {slug, title, html}, where html is the chapter's text area.
+
+from html.parser import HTMLParser
+
+
+class Blocks(HTMLParser):
+    BLOCK = {"p", "blockquote", "h1", "h2", "h3", "h4", "li", "div", "hr"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.cur, self.kind, self.skip, self.stack = [], [], "text", 0, []
+    def flush(self):
+        t = "".join(self.cur)
+        t = re.sub(r"[ \t\r\f\v]+", " ", t)
+        t = re.sub(r" *\n *", "\n", t).strip()
+        if t:
+            self.out.append((self.kind, t))
+        self.cur = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "sup":
+            self.skip += 1
+        elif tag == "br":
+            self.cur.append("\n")
+        elif tag in self.BLOCK:
+            self.flush()
+            self.stack.append(tag)
+            self.kind = tag if tag in ("h1", "h2", "h3", "h4", "blockquote") else "p"
+    def handle_endtag(self, tag):
+        if tag == "sup":
+            self.skip -= 1
+        elif tag in self.BLOCK:
+            self.flush()
+            if self.stack: self.stack.pop()
+            inner = [t for t in self.stack if t in ("blockquote",)]
+            self.kind = "blockquote" if inner else "p"
+    def handle_data(self, data):
+        if self.skip:
+            return
+        if re.fullmatch(r"\s*\{?p\. ?\d+\}?\s*", data) and self.lasttag == "a":
+            return                                     # a page number inside a paragraph
+        self.cur.append(data)
+
+def blocks(html):
+    b = Blocks(); b.feed(html); b.flush(); return b.out
+
+
+def section_name(h):
+    """'I. BRAHMA-GÂLA SUTTA.' -> 'Brahma-gâla Sutta'"""
+    h = re.sub(r"^[IVXLC]+\.\s*|^\d+\.\s*", "", h.strip()).strip(" .")
+    return " ".join(w[:1].upper() + w[1:].lower() if w.isupper() or w[:1].isupper() else w
+                    for w in h.split())
+
+
+def text_blocks(bl, skip_quotes=False):
+    """Drop page numbers, footnotes and markers; mend paragraphs split by a page break."""
+    # Footnotes can start mid-paragraph and run over several paragraphs, so
+    # cut them out of the whole chapter at once: {1. ... } and [1. ... ].
+    SEP = "\x00"
+    stream = SEP.join(f"{kind}\x01{t}" for kind, t in bl)
+    stream = re.sub(r"\{p\. *\d+\}", "", stream)       # page numbers first: they sit inside notes
+    stream = re.sub(r"\{Greek[^{}]*\}", "", stream)    # Greek words inside notes
+    stream = re.sub(r"\{[\dlI]+\s*\.[^{}]*\}", "", stream)   # ("l" and "I" are misprints for 1)
+    stream = re.sub(r"\[\d+\.[^\[\]]*\]", "", stream)
+    out = []
+    for item in stream.split(SEP):
+        if "\x01" not in item:
+            continue
+        kind, t = item.split("\x01", 1)
+        if re.fullmatch(r"\{?p\. *\d+\}?", t.strip()):  # page numbers
+            continue
+        if re.match(r"[{\[]\d+\s*\.", t) or (t.rstrip().endswith("}") and "{" not in t):
+            continue                                   # what is left of a note with a misprinted brace
+        if skip_quotes and kind == "blockquote":       # Fausbøll's summaries
+            continue
+        t = re.sub(r"\{[\dl]+\}", "", t)             # footnote markers
+        t = re.sub(r"\[\d+(, *\d+)*\]", "", t)       # note markers, Pali page references
+        t = re.sub(r"  +", " ", t)
+        t = re.sub(r" +([,.;:!?])", r"\1", t).strip()
+        if not t:
+            continue
+        if (out and kind == "p" and out[-1][0] == "p" and t[:1].islower()
+                and not re.search(r"[.?!:;'\"’”)\]]$", out[-1][1])):
+            out[-1] = ("p", out[-1][1] + " " + t)       # rejoin across a page break
+        else:
+            out.append((kind, t))
+    return out
+
+
+def sacred_body(chapters):
+    """The source text the passages are checked against: every word on the pages."""
+    return "\n\n".join(t for c in chapters for _, t in blocks(c["html"]))
+
+
+def dialogues(chapters):
+    out, n = [], 0
+    for c in chapters:
+        if not (c["slug"].startswith("text") or c["slug"] == "galiya-sutta"):
+            continue
+        n += 1
+        section, k = "", 0
+        for kind, t in text_blocks(blocks(c["html"])):
+            if kind.startswith("h"):
+                if not section and re.search(r"SUTTA", t):
+                    section = f"{section_name(t)} (DN {n})"
+                continue
+            if not section:
+                continue
+            k += 1
+            out.append({"id": f"dob-{n}-{k}", "ref": f"{section} ¶{k}", "section": section, "text": t})
+    return out
+
+
+def buddhist_suttas(chapters):
+    out, n = [], 0
+    for c in chapters:
+        bl = text_blocks(blocks(c["html"]))
+        starts = [i for i, (kind, t) in enumerate(bl)
+                  if kind.startswith("h") and re.fullmatch(r"[A-ZÂÎÛÑ-]+-SUTTA\.?", t.strip())]
+        if not starts:
+            continue
+        n += 1
+        section = section_name(bl[starts[-1]][1])
+        k = 0
+        for kind, t in bl[starts[-1] + 1:]:
+            if kind.startswith("h"):
+                continue
+            k += 1
+            out.append({"id": f"bs-{n}-{k}", "ref": f"{section} ¶{k}", "section": section, "text": t})
+    return out
+
+
+def sutta_nipata(chapters):
+    out = []
+    vaggas = [c for c in chapters if re.match(r"^(i|ii|iii|iv|v)-\w+vagga$", c["slug"])]
+    for v, c in enumerate(vaggas, 1):
+        section, s, k = "", 0, 0
+        for kind, t in text_blocks(blocks(c["html"]), skip_quotes=True):
+            if kind == "h1":
+                continue
+            if kind.startswith("h"):
+                s += 1
+                section = f"{section_name(t)} (Sn {v}.{s})"
+                k = 0
+                continue
+            if not section:
+                continue
+            k += 1
+            num = re.search(r"\((\d+)\)\.?\s*$", t)
+            text = re.sub(r"^\d+\.\s+", "", t[:num.start()] if num else t)
+            ref = f"Sutta Nipata {num.group(1)}" if num else f"{section} ¶{k}"
+            out.append({"id": f"sn-{v}-{s}-{k}", "ref": ref, "section": section, "text": clean(text)})
+    return out
+
+
+SE_SKIP = {"start-reading", "approbation-of-the-latin-texts", "preface", "general-note",
+           "prayer-of-father-diertins", "footnotes"}
+
+def spiritual_exercises(chapters):
+    out, n = [], 0
+    for c in chapters:
+        if c["slug"] in SE_SKIP:
+            continue
+        n += 1
+        section, k = section_name(c["title"]) or c["slug"], 0
+        for kind, t in text_blocks(blocks(c["html"])):
+            if kind.startswith("h"):
+                continue
+            k += 1
+            out.append({"id": f"se-{n}-{k}", "ref": f"Spiritual Exercises, {section} ¶{k}",
+                        "section": section, "text": t})
+    return out
+
+
+SACRED = [
+    # id, tradition, title, author, translator, year, book on sacred-texts.com, parser
+    ("sutta-nipata", "theravada", "Sutta Nipata", "", "V. Fausbøll", 1881,
+     "the-dhammapada-and-the-sutta-nipata", sutta_nipata),
+    ("buddhist-suttas", "theravada", "Buddhist Suttas", "", "T. W. Rhys Davids", 1881,
+     "buddhist-suttas", buddhist_suttas),
+    ("dialogues-1", "theravada", "Dialogues of the Buddha, Part I", "", "T. W. Rhys Davids", 1899,
+     "dialogues-of-the-buddha", dialogues),
+    ("spiritual-exercises", "ignatian", "Spiritual Exercises", "Ignatius of Loyola",
+     "Elder Mullan, SJ", 1914, "the-spiritual-exercises-of-st-ignatius-of-loyola", spiritual_exercises),
+]
+
 # ---------------------------------------------------------------- catalog
 
 TRADITIONS = [
@@ -452,30 +640,20 @@ TEXTS = [
 ]
 
 PENDING = [
-    {"id": "sutta-nipata", "tradition": "theravada", "title": "Sutta Nipata",
-     "translator": "V. Fausbøll", "year": 1881, "source": "https://sacred-texts.com/bud/sbe10/index.htm"},
-    {"id": "buddhist-suttas", "tradition": "theravada", "title": "Buddhist Suttas",
-     "translator": "T. W. Rhys Davids", "year": 1881, "source": "https://sacred-texts.com/bud/sbe11/index.htm"},
-    {"id": "dialogues-1", "tradition": "theravada", "title": "Dialogues of the Buddha, Part I",
-     "translator": "T. W. Rhys Davids", "year": 1899,
-     "source": "https://www.sacred-texts.com/bud/dob/index.htm"},
     {"id": "dialogues-2", "tradition": "theravada", "title": "Dialogues of the Buddha, Part II",
      "translator": "T. W. and C. A. F. Rhys Davids", "year": 1910,
-     "source": ""},  # includes the Maha-Satipatthana; source to be confirmed
-    {"id": "spiritual-exercises", "tradition": "ignatian", "title": "Spiritual Exercises",
-     "author": "Ignatius of Loyola", "translator": "Elder Mullan, SJ", "year": 1914,
-     "source": "https://www.sacred-texts.com/chr/seil/"},
+     "source": "https://archive.org/details/dialoguesofbuddh02davi"},
 ]
 
 
-def verify(passages, body, tid):
+def verify(passages, body, tid, gap=150):
     """Check that every passage is the translator's own words, in order.
 
     First try an exact match against the cleaned source. Where a passage
     was joined across a translator's note (Giles does this mid-sentence),
     fall back to checking that every word appears in order, allowing only
     short gaps where the note was left out."""
-    words = lambda t: re.findall(r"[\w’']+", t.lower())
+    words = lambda t: re.findall(r"\w[\w’']*", t.lower())
     norm = lambda t: re.sub(r"\s+", " ", t).strip()
     cleaned = clean(body)
     source = norm(cleaned)
@@ -485,13 +663,13 @@ def verify(passages, body, tid):
         index.setdefault(w, []).append(i)
 
     def in_order(text):
-        ws = words(text)
+        ws = words(clean(text))
         if not ws:
             return True
         for start in index.get(ws[0], []):
             pos, ok = start, True
             for w in ws[1:]:
-                nxt = next((j for j in index.get(w, []) if pos < j <= pos + 150), None)
+                nxt = next((j for j in index.get(w, []) if pos < j <= pos + gap), None)
                 if nxt is None:
                     ok = False
                     break
@@ -503,7 +681,7 @@ def verify(passages, body, tid):
     bad = []
     for p in passages:
         lines = [l for l in p["text"].split("\n") if l.strip()]
-        if all(norm(l) in source for l in lines):
+        if all(norm(clean(l)) in source for l in lines):
             continue
         if not in_order(p["text"]):
             bad.append(p["id"])
@@ -544,6 +722,25 @@ def main():
             json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
             encoding="utf-8")
         print(f"{tid:16} {len(passages):5} passages")
+    sacred = json.loads((ROOT / "sources" / "sacred-texts.json").read_text(encoding="utf-8"))
+    for tid, trad, title, author, translator, year, book, parser in SACRED:
+        chapters = sacred[book]
+        passages = parser(chapters)
+        ids = [p["id"] for p in passages]
+        assert len(ids) == len(set(ids)), f"duplicate passage ids in {tid}"
+        assert all(p["text"] for p in passages), f"empty passage in {tid}"
+        verify(passages, sacred_body(chapters), tid, gap=1500)   # long footnotes sit mid-sentence
+        meta = {"id": tid, "tradition": trad, "title": title, "author": author,
+                "translator": translator, "year": year,
+                "source": f"https://sacred-texts.com/book/{book}",
+                "license": "Public domain in the USA (sacred-texts.com)",
+                "passages": len(passages)}
+        catalog["texts"].append(meta)
+        (outdir / f"{tid}.json").write_text(
+            json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8")
+        print(f"{tid:16} {len(passages):5} passages")
+    catalog["texts"].sort(key=lambda t: [x["id"] for x in TRADITIONS].index(t["tradition"]))
     (ROOT / "data" / "catalog.json").write_text(
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

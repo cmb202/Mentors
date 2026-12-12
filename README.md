@@ -20,6 +20,7 @@ index.html             the page itself
 css/style.css          the look: neutral paper tone, serif only for passages
 js/app.js              decides which screen to show
 js/intro.js            the opening animation: the owl draws in, then blinks
+js/owl-mark.js         the header owl's occasional blink
 img/owl.svg            the owl, as a line drawing (also the browser tab icon)
 img/owl-mark.svg       the same owl with heavier lines, for the header
 img/owl-180.png        the owl as a home-screen icon
@@ -56,7 +57,9 @@ To rebuild the library:
 python3 tools/build_texts.py
 ```
 
-Five texts are still to come: the Sutta Nipata (Fausbøll), the Buddhist Suttas and Dialogues of the Buddha, Parts I and II (all Rhys Davids), and the Spiritual Exercises (Mullan). Most are hosted on sacred-texts.com, which blocks automated downloads.
+Four texts come from sacred-texts.com: the Sutta Nipata (Fausbøll), the Buddhist Suttas and Dialogues of the Buddha, Part I (both Rhys Davids), and the Spiritual Exercises (Mullan). That site blocks automated downloads, so their pages were saved once from a browser into `sources/sacred-texts.json`, and the build reads them from there. The translators' footnotes, page numbers and introductions are left out, and every passage is checked against the saved pages the same way.
+
+Still to come: Dialogues of the Buddha, Part II (Rhys Davids, 1910), which includes the great discourse on mindfulness.
 
 ## Previewing a change privately (Mac)
 

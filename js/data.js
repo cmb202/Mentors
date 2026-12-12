@@ -5,7 +5,10 @@ let pairings = null;
 const textCache = {};
 
 async function loadJSON(path) {
-  const res = await fetch(path);
+  // "no-cache" asks the server whether the file changed (a quick check)
+  // instead of trusting a copy the browser saved earlier, so new texts
+  // show up as soon as they're added.
+  const res = await fetch(path, { cache: "no-cache" });
   if (!res.ok) throw new Error(`Could not load ${path}`);
   return res.json();
 }

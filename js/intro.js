@@ -52,7 +52,7 @@ function glide() {
 async function start() {
   if (!intro) return;
   try {
-    const res = await fetch("img/owl.svg?v=4");
+    const res = await fetch("img/owl.svg?v=6");
     if (!res.ok) throw new Error();
     intro.innerHTML = await res.text();
   } catch {
