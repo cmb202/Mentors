@@ -287,7 +287,7 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
 h2 .trad-icon { width: 1.5em; height: 1.5em; vertical-align: -0.4em; margin-right: 0.35em; }
 h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-right: 0.35em; }
 .choice .trad-icon { width: 1.4em; height: 1.4em; margin-top: 0.05em; }
-.trad-taoist .flow { stroke-dasharray: 12 3; }
+.trad-taoist .flow { stroke-dasharray: 16 3.5; }
 
 /* Each icon's small movement, played now and then (js/icon-motion.js adds
    .move for a moment). Kept slight on purpose. */
@@ -304,8 +304,8 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-icon.move [class^="sway"] { animation: icon-sway 2.4s ease-in-out var(--delay, 0s); }
 @keyframes icon-sway {
   0%, 100% { transform: rotate(0); }
-  35% { transform: rotate(3deg); }
-  70% { transform: rotate(-1.5deg); }
+  35% { transform: rotate(3.9deg); }
+  70% { transform: rotate(-2deg); }
 }
 
 /* Flame: a slow swell outward, from just below its middle. */
@@ -313,7 +313,7 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-icon.move .swell { animation: icon-swell 2s ease-in-out; }
 @keyframes icon-swell {
   0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.07); }
+  45% { transform: scale(1.09); }
 }
 
 /* Water: the waves run along. */
@@ -322,7 +322,7 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-icon.move .f3 { animation-delay: 0.3s; }
 @keyframes icon-flow {
   from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -15; }
+  to { stroke-dashoffset: -19.5; }   /* one dash and gap, so it ends where it began */
 }
 
 /* Lamp: the flame flickers, its light dims and returns. */
@@ -331,14 +331,14 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-icon.move .glow { animation: icon-glow 1.6s ease-in-out; }
 @keyframes icon-flicker {
   0%, 100% { transform: scale(1) rotate(0); }
-  20% { transform: scale(0.92, 0.85) rotate(-4deg); }
-  40% { transform: scale(1.04, 1.08) rotate(3deg); }
-  60% { transform: scale(0.95, 0.9) rotate(-2deg); }
-  80% { transform: scale(1.02, 1.04) rotate(1deg); }
+  20% { transform: scale(0.9, 0.8) rotate(-5.2deg); }
+  40% { transform: scale(1.05, 1.1) rotate(3.9deg); }
+  60% { transform: scale(0.93, 0.87) rotate(-2.6deg); }
+  80% { transform: scale(1.03, 1.05) rotate(1.3deg); }
 }
 @keyframes icon-glow {
   0%, 100% { opacity: 1; }
-  20%, 60% { opacity: 0.25; }
-  40%, 80% { opacity: 0.8; }
+  20%, 60% { opacity: 0.05; }
+  40%, 80% { opacity: 0.75; }
 }
 /* (The lyre's string tremble lives in js/icons.js.) */
