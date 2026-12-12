@@ -19,6 +19,9 @@ Plain HTML, CSS and JavaScript, with no build step. What's in this folder is exa
 index.html             the page itself
 css/style.css          the look: neutral paper tone, serif only for passages
 js/app.js              decides which screen to show
+js/intro.js            the opening animation: the owl draws in, then blinks
+img/owl.svg            the owl, as a line drawing (also the browser tab icon)
+img/owl-180.png        the owl as a home-screen icon
 js/home.js             the home screen: prompts, the day's passage and echo, the mentor
 js/mentor.js           the daily pairing and the day's conversation
 js/prompt.js           the mentor's instructions, from the mentor template
