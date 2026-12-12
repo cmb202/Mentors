@@ -893,6 +893,20 @@ def main():
         encoding="utf-8")
     print(f"{'dialogues-2':16} {len(passages):5} passages")
     catalog["texts"].sort(key=lambda t: [x["id"] for x in TRADITIONS].index(t["tradition"]))
+    # data/daily.json lists the passages marked as able to stand alone as a
+    # daily reading. It was made once by reading every passage, so warn if
+    # a rebuild has renamed or removed any of them.
+    daily_path = ROOT / "data" / "daily.json"
+    if daily_path.exists():
+        daily = json.loads(daily_path.read_text(encoding="utf-8"))
+        for tid, ids in daily.items():
+            have = {p["id"] for p in json.loads((outdir / f"{tid}.json").read_text(encoding="utf-8"))["passages"]}
+            lost = [i for i in ids if i not in have]
+            if lost:
+                print(f"  WARNING daily.json: {len(lost)} marked passages no longer in {tid}: {lost[:5]}")
+        unmarked = [t["id"] for t in catalog["texts"] if not daily.get(t["id"])]
+        if unmarked:
+            print(f"  NOTE daily.json has no marks for {unmarked}; the daily pick uses all their passages")
     (ROOT / "data" / "catalog.json").write_text(
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

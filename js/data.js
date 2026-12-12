@@ -23,6 +23,17 @@ export async function getPairings() {
   return pairings;
 }
 
+// The passages marked as able to stand alone as a daily reading
+// (data/daily.json, made once by reading every passage). Transitions,
+// story steps and fragments are left out, so the daily pick draws only
+// from passages worth sitting with.
+let daily = null;
+export async function dailyIds(t) {
+  if (!daily) daily = await loadJSON("data/daily.json").catch(() => ({}));
+  const ids = daily[t.id];
+  return ids && ids.length ? ids : t.passages.map((p) => p.id);
+}
+
 export async function getText(id) {
   if (!textCache[id]) textCache[id] = await loadJSON(`data/texts/${id}.json`);
   return textCache[id];

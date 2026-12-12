@@ -5,7 +5,7 @@
 // highlighted and listed first; tap the other to switch.
 // The passages stay the same all day, unless you ask for another.
 
-import { getCatalog, getText, esc, passageHTML } from "./data.js";
+import { getCatalog, getText, dailyIds, esc, passageHTML } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
 import { choosePair, quotable, showConversation } from "./mentor.js";
@@ -34,7 +34,7 @@ async function randomRef(settings) {
   const tradition = pickRandom(settings.traditions);
   const text = pickRandom(catalog.texts.filter((t) => t.tradition === tradition));
   const t = await getText(text.id);
-  return { textId: t.id, passageId: pickRandom(t.passages).id };
+  return { textId: t.id, passageId: pickRandom(await dailyIds(t)) };
 }
 
 // Today's readings: the ones saved for today, or a new choice.

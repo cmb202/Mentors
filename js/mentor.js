@@ -4,7 +4,7 @@
 // "Close the day" offers to update the running summary of past
 // conversations; if a day is left open, the next morning asks about it.
 
-import { getCatalog, getText, esc } from "./data.js";
+import { getCatalog, getText, dailyIds, esc } from "./data.js";
 import { getMentor, getSummary, saveSummary, getConversation, saveConversation } from "./store.js";
 import { todayString, pickRandom, readingAt } from "./readings.js";
 import { ask, stream } from "./claude.js";
@@ -28,8 +28,7 @@ export async function quotable({ textId, passageId }) {
 
 async function randomFrom(textIds) {
   const t = await getText(pickRandom(textIds));
-  const p = pickRandom(t.passages);
-  return { textId: t.id, passageId: p.id };
+  return { textId: t.id, passageId: pickRandom(await dailyIds(t)) };
 }
 
 // A pool of random candidates, spread evenly over the person's traditions.

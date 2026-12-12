@@ -38,6 +38,7 @@ js/data.js             loading the texts, and small shared helpers
 data/pairings.json     the suggested tradition pairings shown at setup
 data/catalog.json      the list of traditions and texts
 data/texts/*.json      each text, split into numbered passages with citations
+data/daily.json       the passages marked as able to stand alone as a daily reading
 tools/build_texts.py   downloads the texts and builds data/
 ```
 
