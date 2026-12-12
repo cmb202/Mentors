@@ -188,19 +188,17 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
   .intro g { stroke: #a8a399; }
 }
 
-/* Draw-in: each stroke starts fully "dashed away" and slides into view.
+/* Draw-in: js/intro.js measures each stroke and sets it up as one long dash
+   pushed fully out of view. Here it slides back in, so the line is "inked".
    Strokes start one after another, top of the drawing first (--i runs 0 to 1).
    All drawn by 2s. */
-.intro.play path,
-.intro.play circle {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
+.intro.play path {
   animation: owl-draw 0.6s ease-out both;
   animation-delay: calc(var(--i) * 1.4s);
 }
 /* Hidden until its turn, so the rounded line ends don't show as dots. */
 @keyframes owl-draw {
-  from { stroke-dashoffset: 1; opacity: 0; }
+  from { opacity: 0; }
   2% { opacity: 1; }
   to { stroke-dashoffset: 0; opacity: 1; }
 }
