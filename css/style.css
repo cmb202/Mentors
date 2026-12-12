@@ -327,18 +327,20 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 
 /* Lamp: the flame flickers, its light dims and returns. */
 .trad-hindu .flicker { transform-origin: 50% 100%; }
-.trad-icon.move .flicker { animation: icon-flicker 1.6s ease-in-out; }
-.trad-icon.move .glow { animation: icon-glow 1.6s ease-in-out; }
+.trad-icon.move .flicker { animation: icon-flicker 2.2s ease-in-out; }
+.trad-icon.move .glow { animation: icon-glow 2.2s ease-in-out; }
 @keyframes icon-flicker {
   0%, 100% { transform: scale(1) rotate(0); }
-  20% { transform: scale(0.9, 0.8) rotate(-5.2deg); }
-  40% { transform: scale(1.05, 1.1) rotate(3.9deg); }
-  60% { transform: scale(0.93, 0.87) rotate(-2.6deg); }
-  80% { transform: scale(1.03, 1.05) rotate(1.3deg); }
+  12% { transform: scale(0.8, 0.65) rotate(-9deg); }
+  26% { transform: scale(1.15, 1.3) rotate(7deg); }
+  40% { transform: scale(0.85, 0.7) rotate(-6deg); }
+  55% { transform: scale(1.1, 1.22) rotate(5deg); }
+  70% { transform: scale(0.9, 0.8) rotate(-3deg); }
+  85% { transform: scale(1.04, 1.1) rotate(1.5deg); }
 }
 @keyframes icon-glow {
   0%, 100% { opacity: 1; }
-  20%, 60% { opacity: 0.05; }
-  40%, 80% { opacity: 0.75; }
+  12%, 40%, 70% { opacity: 0; }
+  26%, 55% { opacity: 1; }
 }
-/* (The lyre's string tremble lives in js/icons.js.) */
+/* (The lyre strings' tremble lives in js/icons.js.) */

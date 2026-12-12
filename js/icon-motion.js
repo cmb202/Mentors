@@ -21,8 +21,9 @@ function onScreen(el) {
 
 function play(icon) {
   icon.classList.add("move");
-  // The lyre string's tremble is drawn by an <animate> inside the icon.
-  icon.querySelectorAll("animate").forEach((a) => a.beginElement?.());
+  // The lyre strings' tremble is drawn by <animate>s inside the icon,
+  // each starting a moment apart (its data-delay, in seconds).
+  icon.querySelectorAll("animate").forEach((a) => a.beginElementAt?.(Number(a.dataset.delay || 0)));
   setTimeout(() => icon.classList.remove("move"), MOVE_MS);
 }
 

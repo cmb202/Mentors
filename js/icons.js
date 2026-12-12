@@ -8,7 +8,7 @@
 // iconHTML("stoic") gives the drawing to put in a page. Each one moves a
 // little now and then (see js/icon-motion.js and the end of css/style.css):
 // the laurel and lotus sway, the flame swells, the water flows, the lamp
-// flickers, and a lyre string trembles.
+// flickers, and the lyre's strings tremble.
 
 // A leaf: a pointed oval from (x, y), length len, turned by angle degrees.
 const leaf = (x, y, angle, len = 4.2, w = 1.1) =>
@@ -71,12 +71,18 @@ const DRAWINGS = {
     <path d="M15.6 20C19 18.6 20.2 14.4 18.8 10.6C17.8 8 16.6 6.6 17.2 4.8C17.6 3.7 18.8 3.5 19.4 4.2"/>
     <path d="M8.4 20H15.6"/>
     <path d="M5.6 9.2H18.4"/>
-    <path d="M9.6 9.2V20"/>
-    <path class="string" d="M12 9.2Q12 14.6 12 20">
-      <animate attributeName="d" begin="indefinite" dur="1.1s" fill="remove"
-        values="M12 9.2Q12 14.6 12 20;M12 9.2Q13.45 14.6 12 20;M12 9.2Q10.7 14.6 12 20;M12 9.2Q13.05 14.6 12 20;M12 9.2Q11.1 14.6 12 20;M12 9.2Q12.65 14.6 12 20;M12 9.2Q11.6 14.6 12 20;M12 9.2Q12 14.6 12 20"/>
+    <path class="string" d="M9.6 9.2Q9.6 14.6 9.6 20">
+      <animate attributeName="d" begin="indefinite" dur="1.3s" fill="remove" data-delay="0.15"
+        values="M9.6 9.2Q9.6 14.6 9.6 20;M9.6 9.2Q10.9 14.6 9.6 20;M9.6 9.2Q8.4 14.6 9.6 20;M9.6 9.2Q10.6 14.6 9.6 20;M9.6 9.2Q8.8 14.6 9.6 20;M9.6 9.2Q10.2 14.6 9.6 20;M9.6 9.2Q9.2 14.6 9.6 20;M9.6 9.2Q9.8 14.6 9.6 20;M9.6 9.2Q9.6 14.6 9.6 20"/>
     </path>
-    <path d="M14.4 9.2V20"/>`,
+    <path class="string" d="M12 9.2Q12 14.6 12 20">
+      <animate attributeName="d" begin="indefinite" dur="1.6s" fill="remove" data-delay="0"
+        values="M12 9.2Q12 14.6 12 20;M12 9.2Q14.2 14.6 12 20;M12 9.2Q10 14.6 12 20;M12 9.2Q13.7 14.6 12 20;M12 9.2Q10.5 14.6 12 20;M12 9.2Q13.2 14.6 12 20;M12 9.2Q11.1 14.6 12 20;M12 9.2Q12.6 14.6 12 20;M12 9.2Q11.7 14.6 12 20;M12 9.2Q12 14.6 12 20"/>
+    </path>
+    <path class="string" d="M14.4 9.2Q14.4 14.6 14.4 20">
+      <animate attributeName="d" begin="indefinite" dur="1.3s" fill="remove" data-delay="0.25"
+        values="M14.4 9.2Q14.4 14.6 14.4 20;M14.4 9.2Q13.1 14.6 14.4 20;M14.4 9.2Q15.6 14.6 14.4 20;M14.4 9.2Q13.4 14.6 14.4 20;M14.4 9.2Q15.2 14.6 14.4 20;M14.4 9.2Q13.8 14.6 14.4 20;M14.4 9.2Q14.8 14.6 14.4 20;M14.4 9.2Q14.2 14.6 14.4 20;M14.4 9.2Q14.4 14.6 14.4 20"/>
+    </path>`,
 };
 
 export function iconHTML(tradition, extraClass = "") {
