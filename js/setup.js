@@ -5,6 +5,7 @@
 // summary of past conversations.
 
 import { getCatalog, getPairings, esc } from "./data.js";
+import { iconHTML } from "./icons.js";
 import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
 import { VOICES } from "./prompt.js";
 import { dataSections, wireDataSections } from "./transfer.js";
@@ -39,7 +40,7 @@ export async function showSetup(view) {
           <label class="choice">
             <input type="checkbox" name="trad" value="${t.id}"
               ${current.traditions.includes(t.id) ? "checked" : ""}>
-            <span>${esc(t.name)}</span>
+            ${iconHTML(t.id)}<span>${esc(t.name)}</span>
           </label>`).join("")}
       </div>
       <p class="muted small" id="trad-count"></p>

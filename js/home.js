@@ -5,6 +5,7 @@
 // highlighted and listed first; tap the other to switch.
 // The passages stay the same all day, unless you ask for another.
 
+import { iconHTML } from "./icons.js";
 import { getCatalog, getText, dailyIds, esc, passageHTML } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
@@ -74,8 +75,15 @@ function readingHTML(r, tradName, plain) {
   const plainHTML = plain
     ? `<p class="plain"><span class="plain-label">In plain words · a paraphrase</span>${esc(plain)}</p>`
     : "";
-  return passageHTML(r.t, r.text, r.ref).replace('<div class="cite">',
-    `${plainHTML}<div class="cite">${esc(tradName)} · ${esc(r.title)} · `);
+  // The citation goes at the top of the card, with the tradition's icon.
+  const html = passageHTML(r.t, r.text, r.ref);
+  const cite = html.match(/<div class="cite">[\s\S]*?<\/div>/)[0]
+    .replace('<div class="cite">',
+      `<div class="cite cite-top">${iconHTML(r.tradition)}<span>${esc(tradName)} · ${esc(r.title)} · `)
+    .replace(/<\/div>$/, "</span></div>");
+  return html
+    .replace(/\s*<div class="cite">[\s\S]*?<\/div>/, plainHTML)
+    .replace(/(<article[^>]*>)/, `$1${cite}`);
 }
 
 export async function showHome(view, { fresh = false } = {}) {
