@@ -1,6 +1,6 @@
 // Everything the app remembers is kept in this browser only (localStorage).
-// Nothing is sent anywhere. PR 4 adds export and import, for backups and
-// moving to a new phone.
+// Nothing is sent anywhere. Settings can export it all to a backup file,
+// or show a QR code that copies it to another device.
 
 const KEY = "mentors.v1";
 
@@ -79,5 +79,29 @@ export function getConversation() {
 export function saveConversation(conversation) {
   const data = load();
   data.conversation = conversation;
+  save(data);
+}
+
+// Reminder times for the calendar file: { morning: "07:00", evening: "21:00" }
+export function getReminders() {
+  return { morning: "07:00", evening: "21:00", ...(load().reminders || {}) };
+}
+
+export function saveReminders(reminders) {
+  const data = load();
+  data.reminders = reminders;
+  save(data);
+}
+
+// Everything, for a backup file or a move to another device.
+export function exportAll() {
+  return load();
+}
+
+// Replace everything with what came from a backup or another device.
+export function importAll(data) {
+  if (!data || typeof data !== "object" || !data.settings || !Array.isArray(data.settings.traditions)) {
+    throw new Error("That doesn't look like a Mentors backup.");
+  }
   save(data);
 }

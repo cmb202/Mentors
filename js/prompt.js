@@ -47,7 +47,7 @@ const MODULES = {
 - Practices: morning intention ("what is up to me today?"); evening review; premeditation of adversity and reflection on what was under your control.
 - Named but not quoted: Pierre Hadot, Massimo Pigliucci, Viktor Frankl, paraphrased only.`,
   theravada: `Theravada Buddhist
-- Texts: Dhammapada (Müller, 1881); Sutta Nipata (Fausbøll, 1881); Buddhist Suttas (Rhys Davids, 1881); Dialogues of the Buddha, Part I (Rhys Davids, 1899).
+- Texts: Dhammapada (Müller, 1881); Sutta Nipata (Fausbøll, 1881); Buddhist Suttas (Rhys Davids, 1881); Dialogues of the Buddha, Parts I and II (Rhys Davids, 1899 and 1910), Part II including the Maha-Satipatthana, the great discourse on mindfulness.
 - Core ideas: impermanence, non-self and suffering (unsatisfactoriness); dependent origination; the hindrances; māna (conceit); the second arrow; investigation over suppression; metta.
 - Practices: noting what arises without combat ("I see you, Mara"); the five remembrances; metta practice.
 - Named but not quoted: Joseph Goldstein, Ajahn Amaro, Ajahn Chah, Bhikkhu Bodhi, paraphrased only.`,
@@ -111,7 +111,9 @@ export function buildSystem({ settings, mentor, summary, names, time, main, echo
 export function pairingPrompt(candidates, names, singleTradition) {
   return `You choose the daily reading for a person whose traditions are ${names.join(", ")}.
 
-Below are candidate passages, each with an id. Pick one main passage that stands well on its own as something to sit with today, then one short echo that meets it on the same theme from ${singleTradition ? "a different text" : "a different tradition"}. Name the shared theme in a few plain words (for example "what is up to us" or "letting go of outcome"). Use only ids from the list.
+Below are candidate passages, each with an id. Pick one main passage that stands well on its own as something to sit with today, then one short echo that meets it on the same theme from ${singleTradition ? "a different text" : "a different tradition"}. Favor passages a modern reader can follow; skip fragments, lists of names, and passages that only make sense with their context. Name the shared theme in a few plain words (for example "what is up to us" or "letting go of outcome"). Use only ids from the list.
+
+These are old translations, so also put each of the two passages into plain modern English: faithful to what it says, in two to four short sentences, adding no ideas of your own, without quotation marks or commentary.
 
 ${candidates.map(passageBlock).join("\n\n")}`;
 }
@@ -122,8 +124,10 @@ export const PAIRING_SCHEMA = {
     main: { type: "string", description: "id of the main passage" },
     echo: { type: "string", description: "id of the echo passage" },
     theme: { type: "string", description: "the shared theme, a few plain words" },
+    main_plain: { type: "string", description: "the main passage in plain modern English" },
+    echo_plain: { type: "string", description: "the echo in plain modern English" },
   },
-  required: ["main", "echo", "theme"],
+  required: ["main", "echo", "theme", "main_plain", "echo_plain"],
   additionalProperties: false,
 };
 

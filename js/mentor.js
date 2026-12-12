@@ -65,7 +65,12 @@ export async function choosePair(settings) {
   const echo = pool.find((c) => c.id === pick.echo && c.id !== pick.main);
   if (!main) throw new Error("The choice didn't match a passage.");
   const ref = (c) => ({ textId: c.textId, passageId: c.passageId });
-  return { main: ref(main), echo: echo ? ref(echo) : null, theme: pick.theme, pool: pool.map(ref) };
+  return {
+    main: { ...ref(main), plain: pick.main_plain },
+    echo: echo ? { ...ref(echo), plain: pick.echo_plain } : null,
+    theme: pick.theme,
+    pool: pool.map(ref),
+  };
 }
 
 // ---------- Showing the mentor's words ----------
