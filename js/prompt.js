@@ -75,11 +75,10 @@ const MODULES = {
 
 function today(time, depth) {
   if (time === "morning") {
-    return "It is morning for the person. Begin, if they have not brought something else, from the question of what is up to them today.";
+    return "It is morning for the person. The app shows them the Morning Intention: \"What is up to you today? What isn't? How will you meet it?\" Begin, if they have not brought something else, from that question.";
   }
-  return depth === "deep"
-    ? "It is evening for the person. Begin, if they have not brought something else, from a brief examen: where was there consolation today, and where desolation?"
-    : "It is evening for the person. Begin, if they have not brought something else, from a brief look back: what gave them life today, and what drained it?";
+  return "It is evening for the person. The app shows them the Evening Examen: \"What was present today? How did you meet it? What's next?\" Begin, if they have not brought something else, from that question."
+    + (depth === "deep" ? " At this depth you may use Ignatius's own terms, consolation and desolation, as you look back over the day." : "");
 }
 
 // A passage as the mentor sees it: id, citation, and the exact words.

@@ -27,7 +27,7 @@ export async function showSetup(view) {
 
     <section class="note">
       <p><strong>What this is.</strong> A daily practice of reading and reflection, drawn from
-      traditions you choose, and a mentor to talk it through with, using your own Claude API key.</p>
+      traditions you choose, and a tradition-informed space to talk it through, using your own Claude API key.</p>
       <p><strong>What it isn't.</strong> This is not therapy or medical advice. If you're
       struggling or in crisis, please reach out to someone you trust or a local crisis line.</p>
     </section>
