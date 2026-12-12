@@ -1,11 +1,14 @@
 // The home screen (#/): the morning and evening prompts, the day's passage
 // and its echo, and the conversation with the mentor.
 //
-// Both prompts are always shown. The one that fits the time of day is
-// highlighted and listed first; tap the other to switch.
+// At the top, two icons: a sun for the Morning Intention and a moon for
+// the Evening Examen. The one that fits the time of day is highlighted.
+// Tapping one glides down past the passage to the conversation, where that
+// prompt's box sits just above "What's on your mind?". Before any tap, the
+// box shown there is the one that fits the time of day.
 // The passages stay the same all day, unless you ask for another.
 
-import { iconHTML } from "./icons.js";
+import { iconHTML, timeIconHTML } from "./icons.js";
 import { getCatalog, getText, dailyIds, esc, passageHTML } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
@@ -20,6 +23,41 @@ const PROMPTS = {
 
 function promptFor(time) {
   return PROMPTS[time];
+}
+
+// The prompt's box, exactly as it has always looked.
+function promptBoxHTML(k) {
+  return `
+    <div class="prompt current">
+      <span class="prompt-title">${promptFor(k).title}</span>
+      <span class="prompt-question">${esc(promptFor(k).question)}</span>
+      <span class="prompt-help muted small">${esc(promptFor(k).help)}</span>
+    </div>`;
+}
+
+// Glide down to an element slowly and gently (the browser's own smooth
+// scroll is quick). GLIDE_MS sets how long it takes. A touch, wheel or key
+// press stops it, so it never fights someone who starts scrolling.
+const GLIDE_MS = 1600;
+function glideTo(el) {
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  const end = Math.min(el.getBoundingClientRect().top + scrollY - margin,
+    document.documentElement.scrollHeight - innerHeight);
+  const start = scrollY;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, end);
+  const t0 = performance.now();
+  let stopped = false;
+  const stop = () => { stopped = true; };
+  const events = ["wheel", "touchstart", "keydown"];
+  events.forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  (function step(now) {
+    const t = Math.min((now - t0) / GLIDE_MS, 1);
+    if (stopped) return;
+    scrollTo(0, start + (end - start) * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+    else events.forEach((e) => removeEventListener(e, stop));
+  })(t0);
 }
 
 let chosenTime = null;   // a tap on the other prompt lasts until the app reloads
@@ -71,9 +109,10 @@ let pairingError = "";
 
 // A passage card: the translator's exact words, then (once the mentor has
 // written one) a plain-English version, clearly labeled as a paraphrase.
+// The plain version stays folded away until tapped.
 function readingHTML(r, tradName, plain) {
   const plainHTML = plain
-    ? `<p class="plain"><span class="plain-label">In plain words · a paraphrase</span>${esc(plain)}</p>`
+    ? `<details class="plain"><summary class="plain-label">In plain words · a paraphrase</summary><p>${esc(plain)}</p></details>`
     : "";
   // The citation goes at the top of the card, with the tradition's icon.
   const html = passageHTML(r.t, r.text, r.ref);
@@ -90,7 +129,6 @@ export async function showHome(view, { fresh = false } = {}) {
   const settings = getSettings();
   const mentor = getMentor();
   const now = chosenTime || likelyTime();
-  const order = now === "morning" ? ["morning", "evening"] : ["evening", "morning"];
   const catalog = await getCatalog();
   const tradName = (id) => catalog.traditions.find((x) => x.id === id).name;
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
@@ -102,12 +140,12 @@ export async function showHome(view, { fresh = false } = {}) {
   view.innerHTML = `
     <p class="muted small date">${esc(date)}</p>
 
-    <div class="prompts">
-      ${order.map((k) => `
-        <button type="button" class="prompt ${k === now ? "current" : ""}" data-time="${k}">
-          <span class="prompt-title">${promptFor(k).title}</span>
-          <span class="prompt-question">${esc(promptFor(k).question)}</span>
-          ${k === now ? `<span class="prompt-help muted small">${esc(promptFor(k).help)}</span>` : ""}
+    <h2 class="times-title">Where are you in the day?</h2>
+    <div class="times">
+      ${["morning", "evening"].map((k) => `
+        <button type="button" class="time ${k === now ? "current" : ""}" data-time="${k}">
+          ${timeIconHTML(k)}
+          <span class="time-label">${promptFor(k).title}</span>
         </button>`).join("")}
     </div>
 
@@ -119,6 +157,8 @@ export async function showHome(view, { fresh = false } = {}) {
     <p><button type="button" id="another">Another passage</button></p>
     ${pairingError ? `<p class="error small">Couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
 
+    <div class="prompts" id="prompt-box">${promptBoxHTML(now)}</div>
+
     <h2 id="talk">What's on your mind?</h2>
     <div id="conversation">
       ${mentor.apiKey ? "" : `
@@ -127,10 +167,15 @@ export async function showHome(view, { fresh = false } = {}) {
           <a href="#/setup">Settings</a>.</p>`}
     </div>`;
 
-  view.querySelectorAll(".prompt").forEach((b) => {
+  // Tapping an icon: highlight it, put its box above the conversation, and
+  // glide down to it. The passage stays where it is, above.
+  view.querySelectorAll(".time").forEach((b) => {
     b.addEventListener("click", () => {
       chosenTime = b.dataset.time;
-      showHome(view);
+      view.querySelectorAll(".time").forEach((x) => x.classList.toggle("current", x === b));
+      const box = view.querySelector("#prompt-box");
+      box.innerHTML = promptBoxHTML(chosenTime);
+      glideTo(box);
     });
   });
   view.querySelector("#another").addEventListener("click", () => showHome(view, { fresh: true }));

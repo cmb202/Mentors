@@ -85,6 +85,62 @@ const DRAWINGS = {
     </path>`,
 };
 
+// The two times of day on the home screen, in the same style.
+// Morning: a sun half risen over the horizon, its rays attached. Now and
+// then it slowly rises in one piece, so the low rays come up from behind
+// the horizon with it, then it settles back.
+// Evening: a crescent moon that tilts now and then, with a few stars
+// (simple points) that slowly come and go beside it; js/icon-motion.js
+// moves each star to a new random spot while it's out of sight.
+// The sky beside the moon is split into four patches, one star in each,
+// so the stars never bunch up.
+export const STAR_PATCHES = [
+  { x: [15.5, 19], y: [0, 3.5] },
+  { x: [19.5, 23.5], y: [0, 3.5] },
+  { x: [20, 24], y: [4.5, 8.5] },
+  { x: [16.5, 19.5], y: [4.5, 7.5] },
+];
+export function placeStar(el) {
+  const patch = STAR_PATCHES[el.dataset.patch];
+  const r = ([lo, hi]) => (lo + Math.random() * (hi - lo)).toFixed(1);
+  el.setAttribute("cx", r(patch.x));
+  el.setAttribute("cy", r(patch.y));
+}
+const star = (i) => {
+  const { x, y } = STAR_PATCHES[i];
+  const r = ([lo, hi]) => (lo + Math.random() * (hi - lo)).toFixed(1);
+  return `<circle class="star" data-patch="${i}" r="0.7" cx="${r(x)}" cy="${r(y)}"/>`;
+};
+
+const TIMES = {
+  morning: `
+    <clipPath id="sun-sky"><rect x="-4" y="-6" width="32" height="23"/></clipPath>
+    <g clip-path="url(#sun-sky)">
+      <g class="rise">
+        <circle cx="12" cy="17" r="5.6"/>
+        <path d="M6.40 17.00L2.80 17.00"/>
+        <path d="M7.15 14.20L4.03 12.40"/>
+        <path d="M9.20 12.15L7.40 9.03"/>
+        <path d="M12.00 11.40L12.00 7.80"/>
+        <path d="M14.80 12.15L16.60 9.03"/>
+        <path d="M16.85 14.20L19.97 12.40"/>
+        <path d="M17.60 17.00L21.20 17.00"/>
+        <path d="M16.85 19.80L19.97 21.60"/>
+        <path d="M7.15 19.80L4.03 21.60"/>
+      </g>
+    </g>
+    <path d="M0.5 17H23.5"/>`,
+
+  evening: `
+    <path class="tilt" d="M13.6 4.2A8.6 8.6 0 1 0 20.4 17.4A7 7 0 0 1 13.6 4.2Z"/>
+    ${[0, 1, 2, 3].map(star).join("")}`,
+};
+
+export function timeIconHTML(time) {
+  return `<svg class="trad-icon time-icon trad-${time}" viewBox="0 0 24 24" aria-hidden="true"
+    fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${TIMES[time]}</svg>`;
+}
+
 export function iconHTML(tradition, extraClass = "") {
   const drawing = DRAWINGS[tradition];
   if (!drawing) return "";

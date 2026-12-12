@@ -70,6 +70,7 @@ html { scroll-padding-top: 5rem; }
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
+  font-size: 1.35rem;   /* larger than the menu words */
   letter-spacing: 0.02em;
   color: var(--ink);
 }
@@ -87,7 +88,17 @@ html { scroll-padding-top: 5rem; }
 }
 /* While the opening animation runs, the big owl stands in for this one. */
 .intro-on .brand-owl { visibility: hidden; }
+.top nav { white-space: nowrap; }
 .top nav a { margin-left: 0.9rem; font-size: 0.95rem; }
+/* Narrow phones: tighten the menu so it stays on one line beside the name. */
+@media (max-width: 380px) {
+  .top nav a { margin-left: 0.6rem; }
+  .brand { font-size: 1.25rem; gap: 0.4rem; }
+}
+@media (max-width: 340px) {
+  .top nav a { margin-left: 0.5rem; font-size: 0.85rem; }
+  .brand { font-size: 1.1rem; }
+}
 
 h1 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.25rem; }
 h2 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
@@ -157,6 +168,8 @@ button.primary { background: var(--accent); color: var(--paper); border-color: v
   text-align: left;
   color: var(--muted);
   padding: 0.7rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
 .prompt-title { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .prompt-question { display: block; }
@@ -197,9 +210,14 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
 
 /* Plain version, devices, reminders */
 .plain { margin: 0.25rem 0 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); font-size: 0.95rem; }
-.plain-label { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.plain p { margin: 0.3rem 0 0; }
+details.plain { border-bottom: 0; }
+summary.plain-label { cursor: pointer; margin-bottom: 0; padding: 0; font-weight: 400; }
+summary.plain-label::marker { color: var(--accent); }
+.plain-label { display: list-item; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
 .qr { background: #fff; padding: 0.5rem; border-radius: 6px; width: min(100%, 22rem); }
 .qr svg { display: block; width: 100%; height: auto; }
+.times-title { text-align: center; margin: 0.5rem 0 0.25rem; }
 .times { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
 .times input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.3rem 0.5rem; margin-left: 0.4rem; }
 
@@ -351,3 +369,43 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
   26%, 55% { opacity: 1; }
 }
 /* (The lyre strings' tremble lives in js/icons.js.) */
+
+/* ---------- Morning and evening icons at the top of Today ---------- */
+
+.times-title { text-align: center; margin: 0.5rem 0 0.25rem; }
+.times { display: flex; justify-content: center; gap: 2.5rem; margin: 0.5rem 0 1.25rem; }
+.time {
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  border: 0; padding: 0.4rem 0.6rem; color: var(--muted);
+}
+.time .trad-icon { width: 3.2rem; height: 3.2rem; vertical-align: 0; }
+.time-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.time.current { color: var(--ink); }
+.time.current .time-label { border-bottom: 1px solid var(--accent); padding-bottom: 0.15rem; }
+.time.current .trad-icon { stroke: var(--accent); }
+.time:not(.current) .time-label { border-bottom: 1px solid transparent; padding-bottom: 0.15rem; }
+/* Leave room above the box for the header when gliding down to it. */
+#prompt-box { scroll-margin-top: 5rem; margin-top: 1.75rem; }
+
+/* Sun: it slowly rises in one piece, rays and all, then settles back. */
+.trad-icon.move .rise { animation: sun-rise 4.4s ease-in-out; }
+@keyframes sun-rise {
+  0%, 100% { transform: translateY(0); }
+  42%, 66% { transform: translateY(-3.5px); }
+}
+
+/* Moon: it tilts, then settles. */
+.trad-evening .tilt { transform-box: fill-box; transform-origin: 50% 50%; }
+.trad-icon.move .tilt { animation: moon-tilt 2.6s ease-in-out; }
+@keyframes moon-tilt {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(6deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+/* Stars: simple points that fade in and out (js/icon-motion.js). */
+.star { fill: currentColor; stroke: none; transition: opacity 1.6s ease-in-out; }
+.trad-evening { color: var(--line); }
+.time.current .trad-evening { color: var(--accent); }
+.star.out { opacity: 0; }
