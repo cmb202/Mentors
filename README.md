@@ -59,7 +59,7 @@ python3 tools/build_texts.py
 
 Four texts come from sacred-texts.com: the Sutta Nipata (Fausbøll), the Buddhist Suttas and Dialogues of the Buddha, Part I (both Rhys Davids), and the Spiritual Exercises (Mullan). That site blocks automated downloads, so their pages were saved once from a browser into `sources/sacred-texts.json`, and the build reads them from there. The translators' footnotes, page numbers and introductions are left out, and every passage is checked against the saved pages the same way.
 
-Still to come: Dialogues of the Buddha, Part II (Rhys Davids, 1910), which includes the great discourse on mindfulness.
+Dialogues of the Buddha, Part II (T. W. and C. A. F. Rhys Davids, 1910), which includes the great discourse on mindfulness, exists online only as a scanned book. `sources/dialogues-2.txt` is the scan's text layer from [archive.org](https://archive.org/details/dialoguesofbuddh02davi). The build keeps the ten suttas, leaves out the introductions, page headings, tables and footnotes, repairs words broken across lines and the most common misread Pali names, and drops the few paragraphs the scan garbled. Some small scan errors remain in the text.
 
 ## Previewing a change privately (Mac)
 

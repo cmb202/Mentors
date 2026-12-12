@@ -104,6 +104,17 @@
       "passages": 1426
     },
     {
+      "id": "dialogues-2",
+      "tradition": "theravada",
+      "title": "Dialogues of the Buddha, Part II",
+      "author": "",
+      "translator": "T. W. and C. A. F. Rhys Davids",
+      "year": 1910,
+      "source": "https://archive.org/details/dialoguesofbuddh02davi",
+      "license": "Public domain in the USA (published 1910; scan at archive.org)",
+      "passages": 1330
+    },
+    {
       "id": "autobiography",
       "tradition": "ignatian",
       "title": "Autobiography",
@@ -192,14 +203,5 @@
       "passages": 2461
     }
   ],
-  "pending": [
-    {
-      "id": "dialogues-2",
-      "tradition": "theravada",
-      "title": "Dialogues of the Buddha, Part II",
-      "translator": "T. W. and C. A. F. Rhys Davids",
-      "year": 1910,
-      "source": "https://archive.org/details/dialoguesofbuddh02davi"
-    }
-  ]
+  "pending": []
 }
