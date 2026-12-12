@@ -15,4 +15,13 @@ echo "Opening http://localhost:$PORT  (close this window to stop)"
 echo
 
 ( sleep 1; open "http://localhost:$PORT" ) &
-python3 -m http.server "$PORT" --bind 127.0.0.1
+# Serve with "don't keep a copy" headers, so the browser always shows the
+# files as they are now, never an older saved copy from a previous branch.
+python3 - "$PORT" <<'PY'
+import sys, http.server
+class NoCache(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), NoCache).serve_forever()
+PY
