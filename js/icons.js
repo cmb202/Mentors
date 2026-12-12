@@ -86,10 +86,9 @@ const DRAWINGS = {
 };
 
 // The two times of day on the home screen, in the same style.
-// Morning: a sun half risen over the horizon; now and then it slowly rises,
-// the rays above it lengthen, and at the top two more rays appear low on
-// either side, from the part that had been below the horizon. Then it
-// settles back.
+// Morning: a sun half risen over the horizon, its rays attached. Now and
+// then it slowly rises in one piece, so the low rays come up from behind
+// the horizon with it, then it settles back.
 // Evening: a crescent moon that tilts now and then, with a few stars
 // (simple points) that slowly come and go beside it; js/icon-motion.js
 // moves each star to a new random spot while it's out of sight.
@@ -119,13 +118,15 @@ const TIMES = {
     <g clip-path="url(#sun-sky)">
       <g class="rise">
         <circle cx="12" cy="17" r="5.6"/>
-        <path class="ray" pathLength="10" d="M5.05 14.47L0.72 12.90"/>
-        <path class="ray" pathLength="10" d="M7.76 10.94L5.12 7.17"/>
-        <path class="ray" pathLength="10" d="M12.00 9.60L12.00 5.00"/>
-        <path class="ray" pathLength="10" d="M16.24 10.94L18.88 7.17"/>
-        <path class="ray" pathLength="10" d="M18.95 14.47L23.28 12.90"/>
-        <path class="ray new-ray" pathLength="10" d="M4.67 18.03L0.12 18.67"/>
-        <path class="ray new-ray" pathLength="10" d="M19.33 18.03L23.88 18.67"/>
+        <path d="M6.40 17.00L2.80 17.00"/>
+        <path d="M7.15 14.20L4.03 12.40"/>
+        <path d="M9.20 12.15L7.40 9.03"/>
+        <path d="M12.00 11.40L12.00 7.80"/>
+        <path d="M14.80 12.15L16.60 9.03"/>
+        <path d="M16.85 14.20L19.97 12.40"/>
+        <path d="M17.60 17.00L21.20 17.00"/>
+        <path d="M16.85 19.80L19.97 21.60"/>
+        <path d="M7.15 19.80L4.03 21.60"/>
       </g>
     </g>
     <path d="M0.5 17H23.5"/>`,
