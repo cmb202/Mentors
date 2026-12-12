@@ -370,14 +370,18 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 /* Leave room above the box for the header when gliding down to it. */
 #prompt-box { scroll-margin-top: 5rem; margin-top: 1.75rem; }
 
-/* Sun: the rays stretch out and turn a little. */
-.trad-morning .rays { transform-box: view-box; transform-origin: 12px 12px; }
-.trad-icon.move .rays { animation: sun-rays 2.4s ease-in-out; }
+/* Sun: it rises a little above the horizon while its rays lengthen
+   (each ray is drawn longer than shown; more of it is revealed). */
+.trad-morning .ray { stroke-dasharray: 5.5 10; }
+.trad-icon.move .rise { animation: sun-rise 2.6s ease-in-out; }
+.trad-icon.move .ray { animation: sun-rays 2.6s ease-in-out; }
+@keyframes sun-rise {
+  0%, 100% { transform: translateY(0); }
+  45%, 60% { transform: translateY(-2.2px); }
+}
 @keyframes sun-rays {
-  0%, 100% { transform: scale(1) rotate(0); }
-  30% { transform: scale(1.22) rotate(14deg); }
-  60% { transform: scale(0.94) rotate(6deg); }
-  80% { transform: scale(1.08) rotate(2deg); }
+  0%, 100% { stroke-dasharray: 5.5 10; }
+  45%, 60% { stroke-dasharray: 10 10; }
 }
 
 /* Moon: it tilts, then settles. */

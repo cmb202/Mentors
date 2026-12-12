@@ -86,7 +86,8 @@ const DRAWINGS = {
 };
 
 // The two times of day on the home screen, in the same style.
-// Morning: a sun whose rays stretch and turn now and then.
+// Morning: a sun half risen over the horizon; now and then it rises a
+// little and the rays above it lengthen, then it settles back.
 // Evening: a crescent moon that tilts now and then, with a few stars
 // (simple points) that slowly come and go beside it; js/icon-motion.js
 // moves each star to a new random spot while it's out of sight.
@@ -112,11 +113,18 @@ const star = (i) => {
 
 const TIMES = {
   morning: `
-    <circle cx="12" cy="12" r="4.3"/>
-    <g class="rays">
-      ${[0, 45, 90, 135, 180, 225, 270, 315].map((a) =>
-        `<path d="M12 4.6V2.2" transform="rotate(${a} 12 12)"/>`).join("")}
-    </g>`,
+    <clipPath id="sun-sky"><rect x="-4" y="-6" width="32" height="23"/></clipPath>
+    <g clip-path="url(#sun-sky)">
+      <g class="rise">
+        <circle cx="12" cy="17" r="5.6"/>
+        <path class="ray" pathLength="10" d="M5.05 14.47L0.72 12.90"/>
+        <path class="ray" pathLength="10" d="M7.76 10.94L5.12 7.17"/>
+        <path class="ray" pathLength="10" d="M12.00 9.60L12.00 5.00"/>
+        <path class="ray" pathLength="10" d="M16.24 10.94L18.88 7.17"/>
+        <path class="ray" pathLength="10" d="M18.95 14.47L23.28 12.90"/>
+      </g>
+    </g>
+    <path d="M0.5 17H23.5"/>`,
 
   evening: `
     <path class="tilt" d="M13.6 4.2A8.6 8.6 0 1 0 20.4 17.4A7 7 0 0 1 13.6 4.2Z"/>
