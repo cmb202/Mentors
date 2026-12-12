@@ -60,7 +60,13 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
 }
 .brand:hover { text-decoration: none; }
-.brand-owl { height: 2rem; width: auto; }
+.brand-owl { height: 2rem; width: calc(2rem * 880 / 945); }  /* the drawing's shape */
+/* An occasional blink (js/owl-mark.js adds and removes the class). */
+.brand-owl.blink .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owl-blink 0.28s ease-in-out;
+}
 @media (prefers-color-scheme: dark) {
   /* Lighten the grey lines for a dark page (keeps their warm tint). */
   .brand-owl { filter: invert(1) hue-rotate(180deg); }
