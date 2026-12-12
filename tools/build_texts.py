@@ -11,7 +11,7 @@ are removed, and the translator's own footnotes and commentary are left out.
 
 Usage:  python3 tools/build_texts.py [--cache DIR]
 """
-import argparse, json, re, sys, urllib.request
+import argparse, json, re, statistics, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -613,6 +613,147 @@ SACRED = [
      "Elder Mullan, SJ", 1914, "the-spiritual-exercises-of-st-ignatius-of-loyola", spiritual_exercises),
 ]
 
+# ---------------------------------------------------------------- archive.org scan
+# Dialogues of the Buddha, Part II (1910) exists online only as a scanned
+# book. sources/dialogues-2.txt is archive.org's text layer (OCR) of that scan
+# (https://archive.org/details/dialoguesofbuddh02davi, "Full text").
+# The parser keeps the ten suttantas, leaves out the translators'
+# introductions, running heads, tables and footnotes, repairs line-break
+# hyphens and common misreadings, and drops the paragraphs the scan garbled.
+
+DN2_SUTTAS = [  # DN number, name
+    (14, "Mahapadana Suttanta"), (15, "Maha-Nidana Suttanta"), (16, "Maha-Parinibbana Suttanta"),
+    (17, "Maha-Sudassana Suttanta"), (18, "Janavasabha Suttanta"), (19, "Maha-Govinda Suttanta"),
+    (20, "Maha-Samaya Suttanta"), (21, "Sakka-Panha Suttanta"), (22, "Maha-Satipatthana Suttanta"),
+    (23, "Payasi Suttanta"),
+]
+DN2_TERMINAL = r"[.?!:;'\"’”)\]]$"
+DN2_JUNK = re.compile(r"[«<>{}|^~\\/#■;?][A-Za-z]|[a-z]\d|\d[a-z]{2}")
+
+# Pali names whose dotted letters the scan misread (italic letters came out as / ^ ; « etc.)
+NAMES = {
+    "Pindika": r"Pi[/^;?«]+ika", "Alara": r"A[/^]ara", "Pataligama": r"Pa[/^]ali[gor]+[ae]?ma",
+    "Pataliputta": r"Pa[/^]ali-putta", "Vasetthas": r"Vase[/^#]+as", "Virulhaka": r"Viru[/^]haka",
+    "Jatila": r"Ja[/^]ila", "Khanda": r"Kha[/^;w]+a", "Upavana": r"Upava[/^z]+a",
+    "Dhatarattha": r"Dhatara[/^]+a", "Sanankumara": r"Sana[/^]kumara", "Ambasanda": r"Ambasa[w;]?[/^]+a", "Simsapa": r"Si[/^w]sapa", "Vamsas": r"Va[;?z]+sas",
+    "Ambalatthika": r"Ambal[a-z]?[/^]+[A-Za-z/^]*ika", "Kutagara": r"Ku[/^]agara", "Nikata": r"Nika[/^]a",
+    "Kotigama": r"Ko[/^]i[ge]+ama", "Tavatimsa": r"Tavati[;/^]+sa", "Samyutta": r"Sa[?«/^]+yutta",
+    "Tathagata": r"Tatha\^ata", "Brahmanas": r"Brahma[z/^]+as", "Kakuttha": r"Kaku[/^]+a",
+    "Sattapanni": r"Sattapa[«;]+i", "Ukkattha": r"Ukka[/^7]+a",
+}
+def fix_names(t):
+    for good, pat in NAMES.items():
+        t = re.sub(pat, good, t)
+    t = re.sub(r"(?<=[a-z.])[/^](?=[\s,.;:!?'’\"]|$)", "", t)    # stray marks after a word
+    return t.replace("■", "")
+
+def is_header(line):
+    c = re.sub(r"\s+", " ", line).strip()
+    return (len(c) < 90 and re.search(r"\b(ii|11|il)\.\s*\S", c)
+            and len(re.findall(r"\b[A-Z]{3,}\b", c)) >= 2)
+
+def tidy(t):
+    """Mechanical fixes for the scan's text layer, used for passages and the source alike."""
+    t = re.sub(r"(?m)^[ \t]*(\d)[ \t]+(\d+[a-z]?\.)", r"\1\2", t)   # section numbers: "1 6." is 16.
+    t = re.sub(r"(?m)^[ \t]*i\.(?=\s)", "1.", t)
+    t = re.sub(r"(?m)^[ \t]*1[ \t]+(?=[A-Z])", "' ", t)        # an opening quote read as 1
+    t = re.sub(r"(?m)^[ \t]*1[ \t]*(?=\")", "'", t)
+    t = re.sub(r"([a-z])-[ \t]*\n\s*([a-z])", r"\1\2", t)     # words broken across lines
+    t = re.sub(r"-[ \t]*\n\s*", "-", t)
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\[[0-9lISOaios]{1,3}[=.,]?\]\s*", "", t)       # Pali text page numbers
+    t = re.sub(r"(?<=[A-Za-z])\d{1,2}(?=[\s.,;:!?'’\")]|$)", "", t)   # footnote markers
+    t = re.sub(r"(?<=[.,;:!?'’])\d(?=\s|$)", "", t)
+    t = t.replace("*", "").replace(" \\ ", " ")
+    t = re.sub(r"(?<=\s)0(?= [A-Z])", "O", t)
+    t = re.sub(r"(?<=\s)1(?= [a-z])", "I", t)
+    t = re.sub(r"(?<=[a-z,;]) \d(?=[\s.,;:!?'’])", "", t)         # markers set apart
+    t = re.sub(r"(?<=\d\.) \d(?= [A-Z])", "", t)
+    t = re.sub(r"\bJ eta\b", "Jeta", t)
+    t = re.sub(r"\b111\b", "Ill", t)
+    t = fix_names(t)
+    t = re.sub(r"(?<=\d\.) ?(['\"‘“]) (?=[A-Z])", r" \1", t)   # 12. ' The
+    t = re.sub(r"^\s*(['\"‘“]) (?=[A-Z])", r"\1", t)
+    t = re.sub(r"(?<=[,:—]) (['\"‘“]) (?=[A-Z])", r" \1", t)    # saying, ' Bhikkhus
+    t = re.sub(r"(?<=[\w.,!?;:—)]) (['\"’”])(?=\s|$|[,.;:!?)—])", r"\1", t)  # spaces the scan put
+    t = re.sub(r"(^|[\s(—])(['\"‘“]) (?=[\w(])", r"\1\2", t)   # inside quotation marks
+    t = re.sub(r"\s+([,.;:!?])", r"\1", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+def ranges(lines):
+    intro = [i for i, l in enumerate(lines) if l.strip() == "INTRODUCTION"]
+    end = next(i for i, l in enumerate(lines) if re.match(r"INDEX\s+I\s*\.?\s*$", l.strip()))
+    out = []
+    for k, i in enumerate(intro):
+        start = next(j for j in range(i, end) if re.search(r"Thus\s+have\s+I\s+heard", lines[j]))
+        stop = intro[k + 1] if k + 1 < len(intro) else end
+        out.append((start, stop))
+    assert len(out) == len(DN2_SUTTAS), len(out)
+    return out
+
+def body_blocks(lines):
+    """Yield the blocks of translation text, page by page, leaving out
+    running heads, tables and footnotes (set in smaller, wider type)."""
+    page, pages = [], []
+    for l in lines:
+        if is_header(l):
+            pages.append(page); page = []
+        else:
+            page.append(l)
+    pages.append(page)
+    for page in pages:
+        blocks, cur = [], []
+        for l in page + [""]:
+            if l.strip():
+                cur.append(re.sub(r"\s+", " ", l).strip())
+            elif cur:
+                blocks.append(cur); cur = []
+        for i, b in enumerate(blocks):
+            width = statistics.median(len(x) for x in (b[:-1] if len(b) > 1 else b))
+            note = (width > 57                                   # set in smaller type
+                    or re.search(r"\bpp?\.\s*\d|\bCy\.|\bVol\.|§", " ".join(b))
+                    or (re.match(r"\d{1,2}\s+[^\d.\s]", b[0]) and len(b) <= 3
+                        and i >= len(blocks) - 3))
+            if note:
+                break                       # footnotes: the rest of the page
+            yield b
+
+def dialogues_2(text):
+    lines = text.split("\n")
+    out = []
+    for (dn, name), (a, b) in zip(DN2_SUTTAS, ranges(lines)):
+        section = f"{name} (DN {dn})"
+        paras = []
+        for blk in body_blocks(lines[a:b]):
+            width = max(len(x) for x in blk)
+            raw = "\n".join(blk)
+            cont = paras and not re.search(DN2_TERMINAL, paras[-1].rstrip())
+            if paras and re.fullmatch(r"\W*Thus have I heard\.", tidy(paras[-1])):
+                cont = True                 # the opening words stand alone in some suttas
+            if width < 22 and not cont and "Thus have I heard" not in raw:
+                continue                    # table cells, headings
+            if re.fullmatch(r"[A-Z\s.,'’\-\[\]]+", raw) and not cont:
+                continue                    # headings in capitals
+            if cont or (paras and raw[:1].islower()):
+                paras[-1] += "\n" + raw
+            else:
+                paras.append(raw)
+        k = 0
+        for p in paras:
+            t = tidy(p)
+            if len(t) < 40 or DN2_JUNK.search(t):
+                continue
+            k += 1
+            out.append({"id": f"dob-{dn}-{k}", "ref": f"{section} ¶{k}", "section": section, "text": t})
+    return out
+
+def dialogues_2_body(text):
+    """The scan's text with running heads and footnotes taken out, so that a
+    word broken across a page ("Ban- ... dhumati") can be checked as one word."""
+    lines = text.split("\n")
+    return "\n\n".join("\n".join(blk) for a, b in ranges(lines) for blk in body_blocks(lines[a:b]))
+
+
 # ---------------------------------------------------------------- catalog
 
 TRADITIONS = [
@@ -639,11 +780,7 @@ TEXTS = [
     ("psalms", "psalms", "Psalms (King James Version)", "", "King James translators", 1611, 8019, psalms),
 ]
 
-PENDING = [
-    {"id": "dialogues-2", "tradition": "theravada", "title": "Dialogues of the Buddha, Part II",
-     "translator": "T. W. and C. A. F. Rhys Davids", "year": 1910,
-     "source": "https://archive.org/details/dialoguesofbuddh02davi"},
-]
+PENDING = []   # texts still to come appear in the library as "coming soon"
 
 
 def verify(passages, body, tid, gap=150):
@@ -740,7 +877,36 @@ def main():
             json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
             encoding="utf-8")
         print(f"{tid:16} {len(passages):5} passages")
+    scan = (ROOT / "sources" / "dialogues-2.txt").read_text(encoding="utf-8")
+    passages = dialogues_2(scan)
+    ids = [p["id"] for p in passages]
+    assert len(ids) == len(set(ids)), "duplicate passage ids in dialogues-2"
+    verify(passages, tidy(scan) + "\n\n" + tidy(dialogues_2_body(scan)), "dialogues-2", gap=1500)
+    meta = {"id": "dialogues-2", "tradition": "theravada", "title": "Dialogues of the Buddha, Part II",
+            "author": "", "translator": "T. W. and C. A. F. Rhys Davids", "year": 1910,
+            "source": "https://archive.org/details/dialoguesofbuddh02davi",
+            "license": "Public domain in the USA (published 1910; scan at archive.org)",
+            "passages": len(passages)}
+    catalog["texts"].append(meta)
+    (outdir / "dialogues-2.json").write_text(
+        json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    print(f"{'dialogues-2':16} {len(passages):5} passages")
     catalog["texts"].sort(key=lambda t: [x["id"] for x in TRADITIONS].index(t["tradition"]))
+    # data/daily.json lists the passages marked as able to stand alone as a
+    # daily reading. It was made once by reading every passage, so warn if
+    # a rebuild has renamed or removed any of them.
+    daily_path = ROOT / "data" / "daily.json"
+    if daily_path.exists():
+        daily = json.loads(daily_path.read_text(encoding="utf-8"))
+        for tid, ids in daily.items():
+            have = {p["id"] for p in json.loads((outdir / f"{tid}.json").read_text(encoding="utf-8"))["passages"]}
+            lost = [i for i in ids if i not in have]
+            if lost:
+                print(f"  WARNING daily.json: {len(lost)} marked passages no longer in {tid}: {lost[:5]}")
+        unmarked = [t["id"] for t in catalog["texts"] if not daily.get(t["id"])]
+        if unmarked:
+            print(f"  NOTE daily.json has no marks for {unmarked}; the daily pick uses all their passages")
     (ROOT / "data" / "catalog.json").write_text(
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

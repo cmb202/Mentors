@@ -6,15 +6,15 @@
 // The passages stay the same all day, unless you ask for another.
 
 import { iconHTML } from "./icons.js";
-import { getCatalog, getText, esc, passageHTML } from "./data.js";
+import { getCatalog, getText, dailyIds, esc, passageHTML } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
 import { choosePair, quotable, showConversation } from "./mentor.js";
 
 const PROMPTS = {
-  morning: { title: "Morning Intention", question: "What is up to you today? What isn't? How will you meet it?",
-    help: "Set an intention: what is in your power today, and what isn't." },
-  evening: { title: "Evening Examen", question: "What was present today? How did you meet it? What's next?",
+  morning: { title: "Morning Intention", question: "What's ahead today? How will you meet it?",
+    help: "What is in your power today? What isn't? Set an intention and act." },
+  evening: { title: "Evening Examen", question: "How did you meet the day? What did you notice? What's next?",
     help: "A brief look back over the day, without judging it." },
 };
 
@@ -35,7 +35,7 @@ async function randomRef(settings) {
   const tradition = pickRandom(settings.traditions);
   const text = pickRandom(catalog.texts.filter((t) => t.tradition === tradition));
   const t = await getText(text.id);
-  return { textId: t.id, passageId: pickRandom(t.passages).id };
+  return { textId: t.id, passageId: pickRandom(await dailyIds(t)) };
 }
 
 // Today's readings: the ones saved for today, or a new choice.
