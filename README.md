@@ -20,6 +20,7 @@ index.html             the page itself
 css/style.css          the look: neutral paper tone, serif only for passages
 js/app.js              decides which screen to show
 js/intro.js            the opening animation: the owl draws in, then blinks
+js/owl-mark.js         the header owl's occasional blink
 img/owl.svg            the owl, as a line drawing (also the browser tab icon)
 img/owl-mark.svg       the same owl with heavier lines, for the header
 img/owl-180.png        the owl as a home-screen icon
