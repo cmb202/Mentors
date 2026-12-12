@@ -11,9 +11,9 @@ import { todayString, pickRandom } from "./readings.js";
 import { choosePair, quotable, showConversation } from "./mentor.js";
 
 const PROMPTS = {
-  morning: { title: "Morning Intention", question: "What is up to you today? What isn't? How will you meet it?",
-    help: "Set an intention: what is in your power today, and what isn't." },
-  evening: { title: "Evening Examen", question: "What was present today? How did you meet it? What's next?",
+  morning: { title: "Morning Intention", question: "What's ahead today? How will you meet it?",
+    help: "What is in your power today? What isn't? Set an intention and act." },
+  evening: { title: "Evening Examen", question: "How did you meet the day? What did you notice? What's next?",
     help: "A brief look back over the day, without judging it." },
 };
 
