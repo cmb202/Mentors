@@ -301,19 +301,22 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-theravada .sway-r { transform-origin: 0% 100%; }
 .trad-theravada .sway-c { --delay: 0.1s; }
 .trad-theravada .sway-r { --delay: 0.2s; }
-.trad-icon.move [class^="sway"] { animation: icon-sway 2.4s ease-in-out var(--delay, 0s); }
+.trad-icon.move [class^="sway"] { animation: icon-sway 2.6s ease-in-out var(--delay, 0s); }
 @keyframes icon-sway {
   0%, 100% { transform: rotate(0); }
-  35% { transform: rotate(3.9deg); }
-  70% { transform: rotate(-2deg); }
+  25% { transform: rotate(8deg); }
+  50% { transform: rotate(-4.5deg); }
+  75% { transform: rotate(2.5deg); }
 }
 
 /* Flame: a slow swell outward, from just below its middle. */
 .trad-ignatian .swell { transform-origin: 50% 62%; }
-.trad-icon.move .swell { animation: icon-swell 2s ease-in-out; }
+.trad-icon.move .swell { animation: icon-swell 2.2s ease-in-out; }
 @keyframes icon-swell {
   0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.09); }
+  30% { transform: scale(1.18); }
+  55% { transform: scale(1.03); }
+  75% { transform: scale(1.12); }
 }
 
 /* Water: the waves run along. */
@@ -322,7 +325,7 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-icon.move .f3 { animation-delay: 0.3s; }
 @keyframes icon-flow {
   from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -19.5; }   /* one dash and gap, so it ends where it began */
+  to { stroke-dashoffset: -39; }   /* two dashes and gaps, so it ends where it began */
 }
 
 /* Lamp: the flame flickers, its light dims and returns. */
