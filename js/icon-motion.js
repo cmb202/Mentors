@@ -10,6 +10,8 @@
 // Nothing moves for people who have asked their device for reduced motion,
 // or while the tab is in the background.
 
+import { placeStar } from "./icons.js";
+
 const MIN_MS = 12000;
 const MAX_MS = 24000;
 const MOVE_MS = 2600;   // long enough for the slowest movement to finish
@@ -38,4 +40,29 @@ function next() {
   }, wait);
 }
 
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) next();
+// The stars beside the evening moon come and go on their own, more often
+// than the icons move: every 1.5 to 4 seconds one star fades out, moves to
+// a new random spot in its own patch of sky beside the moon, and fades back in a little
+// later.
+const FADE_MS = 1700;
+
+function twinkle() {
+  setTimeout(() => {
+    const stars = [...document.querySelectorAll(".trad-evening .star:not(.out)")]
+      .filter((s) => onScreen(s.ownerSVGElement));
+    if (!document.hidden && stars.length) {
+      const s = stars[Math.floor(Math.random() * stars.length)];
+      s.classList.add("out");
+      setTimeout(() => {
+        placeStar(s);
+        setTimeout(() => s.classList.remove("out"), 400 + Math.random() * 2000);
+      }, FADE_MS);
+    }
+    twinkle();
+  }, 1500 + Math.random() * 2500);
+}
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  next();
+  twinkle();
+}
