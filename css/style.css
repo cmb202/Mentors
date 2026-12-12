@@ -46,12 +46,27 @@ a:hover { text-decoration: underline; }
 .top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   padding-top: 1.25rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
 }
-.brand { font-weight: 600; letter-spacing: 0.02em; color: var(--ink); }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.brand:hover { text-decoration: none; }
+.brand-owl { height: 2rem; width: auto; }
+@media (prefers-color-scheme: dark) {
+  /* Lighten the grey lines for a dark page (keeps their warm tint). */
+  .brand-owl { filter: invert(1) hue-rotate(180deg); }
+}
+/* While the opening animation runs, the big owl stands in for this one. */
+.intro-on .brand-owl { visibility: hidden; }
 .top nav a { margin-left: 0.9rem; font-size: 0.95rem; }
 
 h1 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.25rem; }
@@ -183,6 +198,19 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
 }
 .intro svg { width: min(60vw, 15rem); height: auto; }
 .intro.done { opacity: 0; pointer-events: none; }
+
+/* Glide: the paper behind the owl fades to show the page, and the owl
+   shrinks onto the small one in the header (js/intro.js sets the move). */
+.intro svg { transform-origin: 0 0; transition: transform 0.9s ease-in-out; }
+.intro svg g { transition: stroke-width 0.9s ease-in-out; }
+/* Lines thicken as the owl shrinks, to match img/owl-mark.svg (the header
+   copy, drawn with heavier lines so it stays clear when small). */
+.intro.gliding svg g { stroke-width: 28; }
+.intro.gliding {
+  opacity: 1;
+  background: transparent;
+  transition: background-color 0.9s ease;
+}
 
 @media (prefers-color-scheme: dark) {
   .intro g { stroke: #a8a399; }
