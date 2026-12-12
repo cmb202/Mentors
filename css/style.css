@@ -284,6 +284,10 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
 /* The moving parts turn and grow around a point given as a % of the part itself. */
 .trad-icon :is([class^="sway"], .swell, .flicker) { transform-box: fill-box; }
 .cite .trad-icon { width: 1.6em; height: 1.6em; vertical-align: -0.5em; margin-right: 0.3em; }
+/* On the day's passages, the citation sits above the words, beside a
+   larger icon. */
+.cite-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+.cite-top .trad-icon { width: 2.6rem; height: 2.6rem; margin: 0; vertical-align: 0; }
 h2 .trad-icon { width: 1.5em; height: 1.5em; vertical-align: -0.4em; margin-right: 0.35em; }
 h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-right: 0.35em; }
 .choice .trad-icon { width: 1.4em; height: 1.4em; margin-top: 0.05em; }
