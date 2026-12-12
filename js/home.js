@@ -84,9 +84,10 @@ let pairingError = "";
 
 // A passage card: the translator's exact words, then (once the mentor has
 // written one) a plain-English version, clearly labeled as a paraphrase.
+// The plain version stays folded away until tapped.
 function readingHTML(r, tradName, plain) {
   const plainHTML = plain
-    ? `<p class="plain"><span class="plain-label">In plain words · a paraphrase</span>${esc(plain)}</p>`
+    ? `<details class="plain"><summary class="plain-label">In plain words · a paraphrase</summary><p>${esc(plain)}</p></details>`
     : "";
   // The citation goes at the top of the card, with the tradition's icon.
   const html = passageHTML(r.t, r.text, r.ref);

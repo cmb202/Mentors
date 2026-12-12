@@ -199,7 +199,11 @@ button.link { border: 0; padding: 0; text-decoration: underline; font-size: inhe
 
 /* Plain version, devices, reminders */
 .plain { margin: 0.25rem 0 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); font-size: 0.95rem; }
-.plain-label { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.plain p { margin: 0.3rem 0 0; }
+details.plain { border-bottom: 0; }
+summary.plain-label { cursor: pointer; margin-bottom: 0; padding: 0; font-weight: 400; }
+summary.plain-label::marker { color: var(--accent); }
+.plain-label { display: list-item; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
 .qr { background: #fff; padding: 0.5rem; border-radius: 6px; width: min(100%, 22rem); }
 .qr svg { display: block; width: 100%; height: auto; }
 .times { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
