@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Mentors</title>
+  <link rel="icon" href="img/owl.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/owl-180.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Opening animation: js/intro.js puts the owl in here, then removes it. -->
+  <div id="intro" class="intro" aria-hidden="true"></div>
+
   <header class="top">
     <a href="#/" class="brand">Mentors</a>
     <nav><a href="#/">Today</a> <a href="#/library">Library</a> <a href="#/setup">Settings</a></nav>
@@ -22,6 +27,7 @@
     Every text here is in the public domain. Quotations are the translators' own words.
   </footer>
 
+  <script src="js/intro.js" type="module"></script>
   <script src="js/app.js" type="module"></script>
 </body>
 </html>
