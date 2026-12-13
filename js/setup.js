@@ -63,6 +63,14 @@ export async function showSetup(view) {
           </label>`).join("")}
       </div>
 
+      <h2>Daily passages</h2>
+      <div class="choices">
+        <label class="choice">
+          <input type="checkbox" id="different-views" ${current.differentViews === false ? "" : "checked"}>
+          <span>Sometimes show a different view<span class="muted small block">Most days the second passage agrees with the first. About once a week (twice at Deep) it may disagree instead, when two passages genuinely do.</span></span>
+        </label>
+      </div>
+
       ${getSettings() ? mentorSection() : `
         <p class="muted small">Once you've begun, you can add your Claude API key in Settings to start conversations.</p>`}
 
@@ -108,6 +116,7 @@ export async function showSetup(view) {
     saveSettings({
       traditions: boxes.filter((b) => b.checked).map((b) => b.value),
       depth: form.querySelector('input[name="depth"]:checked')?.value || "practicing",
+      differentViews: form.querySelector("#different-views").checked,
       disclaimerSeen: true,
     });
     location.hash = "#/";
