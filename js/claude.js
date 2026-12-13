@@ -11,6 +11,8 @@
 // library, because the app has no build step and loads no code from other
 // sites.
 
+import { addUsage } from "./store.js";
+
 const API = "https://api.anthropic.com/v1/messages";
 const VERSION = "2026-10-21";
 
@@ -81,6 +83,7 @@ export async function ask({ apiKey, model, system, messages, maxTokens = 2000, e
   }
   if (!res.ok) throw await explain(res);
   const msg = await res.json();
+  addUsage(model, msg.usage);   // for the cost estimate in Settings
   checkStop(msg.stop_reason);
   const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   return schema ? JSON.parse(text) : text;
@@ -108,6 +111,7 @@ export async function stream({ apiKey, model, system, messages, maxTokens = 4000
   let buffer = "";
   let text = "";
   let stop = null;
+  let usage = null;   // what Anthropic reports this reply used, for Settings
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -117,16 +121,20 @@ export async function stream({ apiKey, model, system, messages, maxTokens = 4000
     for (const line of lines) {
       if (!line.startsWith("data:")) continue;
       const event = JSON.parse(line.slice(5));
-      if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+      if (event.type === "message_start") {
+        usage = { ...event.message.usage };
+      } else if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
         text += event.delta.text;
         onText?.(text);
       } else if (event.type === "message_delta") {
         stop = event.delta.stop_reason;
+        if (event.usage) usage = { ...usage, ...event.usage };
       } else if (event.type === "error") {
         throw new MentorError("Claude stopped partway through. Please try again.");
       }
     }
   }
+  addUsage(model, usage);
   checkStop(stop);
   return text;
 }

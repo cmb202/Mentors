@@ -45,10 +45,21 @@ export function saveToday(today) {
 
 // The mentor's settings: { apiKey, model, voice, profile, notes }.
 // The API key stays in this browser and is sent only to Anthropic.
+//
+// price: Anthropic's list prices in US dollars per million tokens (a token is
+// about three quarters of a word), as of December 2026. Used only for the
+// rough cost estimate in Settings; update them here if Anthropic's prices
+// change (https://www.anthropic.com/pricing#api).
+//   input: words sent to Claude; output: words Claude writes;
+//   cacheWrite / cacheRead: the long instructions, stored briefly by
+//   Anthropic and reused for the next reply at a lower price.
 export const MODELS = [
-  { id: "claude-sonnet-5-5", name: "Sonnet", note: "Balanced. The default." },
-  { id: "claude-haiku-5-5", name: "Haiku", note: "Fastest and cheapest; lighter conversation." },
-  { id: "claude-opus-5-5", name: "Opus", note: "Most capable; slower and costs more." },
+  { id: "claude-sonnet-5-5", name: "Sonnet", note: "Balanced. The default.",
+    price: { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 } },
+  { id: "claude-haiku-5-5", name: "Haiku", note: "Fastest and cheapest; lighter conversation.",
+    price: { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 } },
+  { id: "claude-opus-5-5", name: "Opus", note: "Most capable; slower and costs more.",
+    price: { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 } },
 ];
 
 export function getMentor() {
@@ -80,6 +91,35 @@ export function getConversation() {
 export function saveConversation(conversation) {
   const data = load();
   data.conversation = conversation;
+  save(data);
+}
+
+// Usage, counted on this device from what Anthropic reports with each reply,
+// by month and model: { "2026-12": { "claude-sonnet-5-5": { requests,
+// input, output, cacheWrite, cacheRead } } }. Only for the estimate in
+// Settings; Anthropic's Console has the exact bill.
+export function addUsage(model, usage) {
+  if (!usage) return;
+  const data = load();
+  const month = new Date().toISOString().slice(0, 7);
+  data.usage ??= {};
+  data.usage[month] ??= {};
+  const u = (data.usage[month][model] ??= { requests: 0, input: 0, output: 0, cacheWrite: 0, cacheRead: 0 });
+  u.requests += 1;
+  u.input += usage.input_tokens || 0;
+  u.output += usage.output_tokens || 0;
+  u.cacheWrite += usage.cache_creation_input_tokens || 0;
+  u.cacheRead += usage.cache_read_input_tokens || 0;
+  save(data);
+}
+
+export function getUsage() {
+  return load().usage || {};
+}
+
+export function clearUsage() {
+  const data = load();
+  delete data.usage;
   save(data);
 }
 

@@ -9,6 +9,7 @@ import { iconHTML } from "./icons.js";
 import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
 import { VOICES } from "./prompt.js";
 import { checkKey } from "./claude.js";
+import { usageSection, wireUsage } from "./usage.js";
 import { dataSections, wireDataSections } from "./transfer.js";
 
 const DEPTHS = [
@@ -70,7 +71,7 @@ export async function showSetup(view) {
       <p><button type="submit" class="primary" id="save">${getSettings() ? "Save" : "Save and begin"}</button></p>
     </form>
     ${getSettings() ? dataSections() : ""}`;
-  if (getSettings()) wireDataSections(view);
+  if (getSettings()) { wireDataSections(view); wireUsage(view); }
 
   const form = view.querySelector("#setup");
   const boxes = [...form.querySelectorAll('input[name="trad"]')];
@@ -188,6 +189,8 @@ function mentorSection() {
           <span>${esc(x.name)}<span class="muted small block">${esc(x.note)}</span></span>
         </label>`).join("")}
     </div>
+
+    ${usageSection()}
 
     <h3>Voice</h3>
     <div class="choices">
