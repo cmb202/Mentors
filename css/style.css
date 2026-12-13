@@ -409,3 +409,8 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 .trad-evening { color: var(--line); }
 .time.current .trad-evening { color: var(--accent); }
 .star.out { opacity: 0; }
+
+/* Settings: the key check message and "What's sent where" */
+#key-msg:empty { display: none; }
+details.sent-where { border: 0; border-left: 3px solid var(--rule); padding-left: 0.9rem; margin: 0.8rem 0; }
+details.sent-where summary { padding: 0.2rem 0; }

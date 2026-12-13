@@ -8,6 +8,7 @@ import { getCatalog, getPairings, esc } from "./data.js";
 import { iconHTML } from "./icons.js";
 import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
 import { VOICES } from "./prompt.js";
+import { checkKey } from "./claude.js";
 import { dataSections, wireDataSections } from "./transfer.js";
 
 const DEPTHS = [
@@ -93,12 +94,42 @@ export async function showSetup(view) {
     });
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const keyMsg = view.querySelector("#key-msg");
+    let stay = false;   // stay on this page to show a note about the key
     if (form.querySelector("#api-key")) {
+      const apiKey = form.querySelector("#api-key").value.trim();
+      const model = form.querySelector('input[name="model"]:checked')?.value || MODELS[0].id;
+      // A new key, or a new model, is checked with Anthropic before it's saved.
+      const before = getMentor();
+      if (apiKey && (apiKey !== before.apiKey || model !== before.model)) {
+        saveBtn.disabled = true;
+        keyMsg.className = "small";
+        keyMsg.textContent = "Checking your key with Anthropic…";
+        try {
+          if (await checkKey({ apiKey, model }) === "unchecked") {
+            keyMsg.textContent = "Saved. The key couldn't be checked just now (no connection, or " +
+              "Claude is busy); it will be tried when you next talk.";
+            stay = true;
+          } else {
+            keyMsg.textContent = "Your key works.";
+          }
+        } catch (err) {
+          keyMsg.className = "small error";
+          keyMsg.textContent = err.message.replace(" Check it in Settings.", " Check you copied all of it.") +
+            " Nothing was saved.";
+          saveBtn.disabled = false;
+          form.querySelector("#api-key").focus();
+          return;
+        }
+        saveBtn.disabled = false;
+      } else if (!apiKey) {
+        keyMsg.textContent = "";
+      }
       saveMentor({
-        apiKey: form.querySelector("#api-key").value.trim(),
-        model: form.querySelector('input[name="model"]:checked')?.value || MODELS[0].id,
+        apiKey,
+        model,
         voice: form.querySelector('input[name="voice"]:checked')?.value || "default",
         profile: form.querySelector("#profile").value,
         notes: form.querySelector("#notes").value,
@@ -110,7 +141,9 @@ export async function showSetup(view) {
       depth: form.querySelector('input[name="depth"]:checked')?.value || "practicing",
       disclaimerSeen: true,
     });
-    location.hash = "#/";
+    if (stay) return;
+    // A moment to read "Your key works." before going to Today.
+    setTimeout(() => { location.hash = "#/"; }, keyMsg?.textContent ? 900 : 0);
   });
 
   refresh();
@@ -125,10 +158,27 @@ function mentorSection() {
     <label class="field" for="api-key">Claude API key</label>
     <input type="password" id="api-key" autocomplete="off" spellcheck="false"
       placeholder="sk-ant-…" value="${esc(m.apiKey)}">
+    <p class="small" id="key-msg" role="status"></p>
     <p class="muted small">Conversations run on Claude. To get a key, follow
-      <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Anthropic's guide</a>
-      (you pay Anthropic for what you use: with Sonnet, roughly a few cents per message).
-      The key is kept on this device only, and sent only to Anthropic.</p>
+      <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Anthropic's guide</a>.
+      You pay Anthropic for what you use: with Sonnet, roughly a few cents per message.</p>
+    <p class="muted small">We suggest a key used only for this app. In the Claude Console, make a
+      workspace called "Mentors", give it a monthly spending limit (a few dollars is plenty to
+      start), and create the key inside it. Then the app can never cost more than that limit, and
+      if the key is ever exposed you can delete it without affecting anything else.</p>
+
+    <details class="sent-where small">
+      <summary>What's sent where</summary>
+      <p>Mentors has no server of its own and no accounts. Everything you enter is kept in this
+        browser, on this device. GitHub sends the app's pages to your browser, but doesn't see
+        anything you type.</p>
+      <p>Each time Claude replies or picks the day's passages, the app sends Anthropic what Claude
+        needs for that reply: your API key, your traditions and depth, your profile and notes, the
+        summary of past conversations, today's passages, and today's conversation so far. It goes
+        straight from this device to Anthropic, who handle it under their
+        <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <p>Nothing else leaves this device unless you make a backup file or a QR code yourself.</p>
+    </details>
 
     <h3>Model</h3>
     <div class="choices">

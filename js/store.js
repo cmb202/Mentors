@@ -1,6 +1,7 @@
 // Everything the app remembers is kept in this browser only (localStorage).
-// Nothing is sent anywhere. Settings can export it all to a backup file,
-// or show a QR code that copies it to another device.
+// There is no server of ours: what Claude needs for a reply (see claude.js)
+// goes straight from here to Anthropic. Settings can export it all to a
+// backup file, or show a QR code that copies it to another device.
 
 const KEY = "mentors.v1";
 
@@ -93,9 +94,19 @@ export function saveReminders(reminders) {
   save(data);
 }
 
-// Everything, for a backup file or a move to another device.
-export function exportAll() {
-  return load();
+// Everything, for a backup file or a move to another device. The API key is
+// left out unless withKey is true.
+export function exportAll({ withKey = true } = {}) {
+  const data = load();
+  if (!withKey && data.mentor) data.mentor = { ...data.mentor, apiKey: "" };
+  return data;
+}
+
+// Incoming data without a key keeps the key already on this device.
+export function keepKey(data) {
+  const here = getMentor().apiKey;
+  if (data.mentor && !data.mentor.apiKey && here) data.mentor = { ...data.mentor, apiKey: here };
+  return data;
 }
 
 // Replace everything with what came from a backup or another device.
