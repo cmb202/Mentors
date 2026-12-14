@@ -338,6 +338,16 @@
      "avot-4-28",
      "avot-5-19",
      "avot-5-23"
+    ],
+    "gateless-gate": [
+     "gg-2",
+     "gg-5",
+     "gg-47"
+    ],
+    "genjokoan": [
+     "genjo-1",
+     "genjo-5",
+     "genjo-8"
     ]
    }
   },
@@ -1194,6 +1204,10 @@
      "avot-3-17",
      "avot-3-18",
      "avot-5-16"
+    ],
+    "gateless-gate": [
+     "gg-28",
+     "gg-43"
     ]
    }
   },
@@ -1816,6 +1830,9 @@
     ],
     "avot": [
      "avot-6-5"
+    ],
+    "genjokoan": [
+     "genjo-3"
     ]
    }
   },
@@ -2137,6 +2154,13 @@
      "avot-1-18",
      "avot-3-16",
      "avot-4-20"
+    ],
+    "gateless-gate": [
+     "gg-36",
+     "gg-41"
+    ],
+    "faith-in-mind": [
+     "xxm-7"
     ]
    }
   },
@@ -2864,6 +2888,9 @@
      "avot-4-27",
      "avot-4-28",
      "avot-6-5"
+    ],
+    "faith-in-mind": [
+     "xxm-9"
     ]
    }
   },
@@ -3314,6 +3341,9 @@
      "avot-4-1",
      "avot-4-23",
      "avot-4-24"
+    ],
+    "gateless-gate": [
+     "gg-32"
     ]
    }
   },
@@ -4093,6 +4123,12 @@
      "avot-5-10",
      "avot-6-1",
      "avot-6-5"
+    ],
+    "gateless-gate": [
+     "gg-12"
+    ],
+    "faith-in-mind": [
+     "xxm-6"
     ]
    }
   },
@@ -4244,6 +4280,18 @@
     ],
     "avot": [
      "avot-2-6"
+    ],
+    "gateless-gate": [
+     "gg-28"
+    ],
+    "faith-in-mind": [
+     "xxm-2",
+     "xxm-3",
+     "xxm-4"
+    ],
+    "genjokoan": [
+     "genjo-6",
+     "genjo-8"
     ]
    }
   },
@@ -4546,6 +4594,15 @@
      "avot-4-21",
      "avot-4-22",
      "avot-6-1"
+    ],
+    "gateless-gate": [
+     "gg-1",
+     "gg-33",
+     "gg-47"
+    ],
+    "genjokoan": [
+     "genjo-6",
+     "genjo-11"
     ]
    }
   },
@@ -4816,6 +4873,13 @@
      "avot-1-5",
      "avot-3-13",
      "avot-5-10"
+    ],
+    "gateless-gate": [
+     "gg-24",
+     "gg-43"
+    ],
+    "genjokoan": [
+     "genjo-5"
     ]
    }
   },
@@ -5091,6 +5155,25 @@
     ],
     "avot": [
      "avot-1-3"
+    ],
+    "gateless-gate": [
+     "gg-1",
+     "gg-2",
+     "gg-15",
+     "gg-16",
+     "gg-19",
+     "gg-41"
+    ],
+    "faith-in-mind": [
+     "xxm-1",
+     "xxm-5",
+     "xxm-6",
+     "xxm-8"
+    ],
+    "genjokoan": [
+     "genjo-1",
+     "genjo-2",
+     "genjo-6"
     ]
    }
   },
@@ -5635,6 +5718,14 @@
     ],
     "ecclesiastes": [
      "eccl-9-5"
+    ],
+    "gateless-gate": [
+     "gg-1",
+     "gg-5",
+     "gg-12",
+     "gg-23",
+     "gg-28",
+     "gg-47"
     ]
    }
   }

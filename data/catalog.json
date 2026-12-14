@@ -31,6 +31,10 @@
     {
       "id": "hebrew-wisdom",
       "name": "Hebrew wisdom"
+    },
+    {
+      "id": "zen",
+      "name": "Zen"
     }
   ],
   "texts": [
@@ -286,6 +290,85 @@
       "source": "https://www.gutenberg.org/ebooks/8547",
       "license": "Public domain in the USA (Project Gutenberg)",
       "passages": 128
+    },
+    {
+      "id": "gateless-gate",
+      "tradition": "zen",
+      "title": "The Gateless Gate (Wumenguan)",
+      "author": "Wumen Huikai (Japanese: Mumon Ekai)",
+      "translator": "Claude",
+      "year": 2026,
+      "translation": "Claude's translation from the Chinese",
+      "noteLabel": "About this translation",
+      "about": "Names are given in their Chinese form. Many English Zen books use the Japanese readings: Wumen is Mumon, Zhaozhou is Jōshū, Nanquan is Nansen, Yunmen is Unmon, Baizhang is Hyakujō, Mazu is Baso, Dongshan is Tōzan, Deshan is Tokusan, Huineng (the Sixth Ancestor) is Enō, Bodhidharma is Daruma. The Gateless Gate is the Mumonkan.",
+      "source": "https://cbetaonline.dila.edu.tw/T2005",
+      "license": "Chinese text: Taishō canon T48 no. 2005 (1928), public domain, digitized by CBETA (free for non-commercial use); Claude's translation made for this app",
+      "versions": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "label": "Claude's translation from the Chinese"
+        },
+        {
+          "id": "zh",
+          "name": "中文",
+          "label": "the original Chinese",
+          "lang": "zh-Hant"
+        }
+      ],
+      "passages": 50
+    },
+    {
+      "id": "faith-in-mind",
+      "tradition": "zen",
+      "title": "Faith in Mind (Xinxinming)",
+      "author": "attributed to Sengcan, the Third Ancestor",
+      "translator": "Claude",
+      "year": 2026,
+      "translation": "Claude's translation from the Chinese",
+      "noteLabel": "About this translation",
+      "source": "https://cbetaonline.dila.edu.tw/T2010",
+      "license": "Chinese text: Taishō canon T48 no. 2010 (1928), public domain, digitized by CBETA (free for non-commercial use); Claude's translation made for this app",
+      "versions": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "label": "Claude's translation from the Chinese"
+        },
+        {
+          "id": "zh",
+          "name": "中文",
+          "label": "the original Chinese",
+          "lang": "zh-Hant"
+        }
+      ],
+      "passages": 9
+    },
+    {
+      "id": "genjokoan",
+      "tradition": "zen",
+      "title": "Genjōkōan (from the Shōbōgenzō)",
+      "author": "Dōgen",
+      "translator": "Claude",
+      "year": 2026,
+      "translation": "Claude's translation from the Japanese",
+      "noteLabel": "About this translation",
+      "source": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/T2582.html",
+      "license": "Japanese text: Dōgen (1233), Taishō canon T82 no. 2582, public domain, read on the SAT database; Claude's translation made for this app",
+      "versions": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "label": "Claude's translation from the Japanese"
+        },
+        {
+          "id": "ja",
+          "name": "日本語",
+          "label": "the original Japanese",
+          "lang": "ja"
+        }
+      ],
+      "passages": 11
     }
   ],
   "pending": []

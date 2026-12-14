@@ -7,12 +7,14 @@
 //   Confucian  bell with a wooden clapper (Analects 3.24: "Heaven is going
 //              to use your Master as its wooden-tongued bell")
 //   Hebrew wisdom  scroll
+//   Zen        ensō, the circle drawn in one brush stroke
 //
 // iconHTML("stoic") gives the drawing to put in a page. Each one moves a
 // little now and then (see js/icon-motion.js and the end of css/style.css):
 // the laurel and lotus sway, the flame swells, the water flows, the lamp
 // flickers, the bell swings and its clapper strikes, the lyre's strings
-// tremble, and the scroll's lines are read again, one after another.
+// tremble, and the scroll's lines are read again, one after another, and the ensō is
+// drawn again with the brush.
 
 // A leaf: a pointed oval from (x, y), length len, turned by angle degrees.
 const leaf = (x, y, angle, len = 4.2, w = 1.1) =>
@@ -108,6 +110,45 @@ const DRAWINGS = {
     <path class="read" pathLength="10" d="M9.5 9H14.5"/>
     <path class="read r2" pathLength="10" d="M9.5 12H14.5"/>
     <path class="read r3" pathLength="10" d="M9.5 15H13"/>`,
+
+  // The ensō: one brush stroke, drawn as a core line with thinner
+  // brushlines beside it that run out at different points, the way a dry
+  // brush splits at the end of a stroke. Its movement is a full redraw:
+  // the circle fades, then the brush draws it again from the start, each
+  // brushline appearing as the brush reaches it.
+  zen: `
+    <g class="enso">
+    <path class="brush" pathLength="1" stroke-width="1.1"
+      d="M18.48 6.94C18.09 6.59 17.00 5.39 16.11 4.88C15.22 4.37 14.16 4.04 13.14 3.88C12.12 3.73 11.01 3.74 9.99 3.94C8.97 4.15 7.88 4.54 7.01 5.13C6.13 5.71 5.28 6.55 4.72 7.45C4.17 8.35 3.81 9.49 3.69 10.53C3.57 11.58 3.72 12.71 4.00 13.70C4.28 14.69 4.79 15.65 5.38 16.47C5.97 17.29 6.72 18.05 7.54 18.61C8.37 19.17 9.36 19.63 10.34 19.83C11.31 20.03 12.42 20.02 13.38 19.81C14.34 19.59 15.30 19.12 16.10 18.56C16.90 18.01 17.60 17.26 18.16 16.48C18.73 15.70 19.20 14.80 19.49 13.87C19.78 12.94 19.83 11.39 19.90 10.89">
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="3.2s" fill="remove"
+        values="0;0;1;1;0;0" keyTimes="0;0.14;0.15;0.164;0.800;1"/>
+    </path>
+    <path class="brush b2" pathLength="1" stroke-width="0.5"
+      d="M17.59 7.14C17.21 6.84 16.18 5.74 15.34 5.32C14.49 4.89 13.48 4.68 12.53 4.61C11.58 4.53 10.57 4.61 9.63 4.86C8.69 5.11 7.66 5.49 6.90 6.10C6.13 6.70 5.42 7.60 5.01 8.49C4.60 9.38 4.45 10.47 4.44 11.44C4.44 12.41 4.64 13.43 4.98 14.31C5.32 15.19 5.87 16.05 6.49 16.74C7.12 17.42 7.92 18.01 8.74 18.43C9.57 18.86 10.53 19.20 11.44 19.26C12.36 19.33 13.39 19.17 14.23 18.84C15.08 18.51 15.85 17.88 16.50 17.27C17.16 16.65 17.89 15.50 18.17 15.14">
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="3.2s" fill="remove"
+        values="0;0;1;1;0;0" keyTimes="0;0.14;0.15;0.170;0.733;1"/>
+    </path>
+    <path class="brush b3" pathLength="1" stroke-width="0.5"
+      d="M18.98 6.34C18.54 5.97 17.31 4.65 16.30 4.10C15.30 3.54 14.11 3.15 12.97 3.02C11.83 2.88 10.58 3.00 9.46 3.29C8.33 3.59 7.16 4.08 6.21 4.78C5.27 5.48 4.33 6.44 3.78 7.47C3.23 8.50 2.95 9.82 2.91 10.98C2.86 12.14 3.14 13.36 3.51 14.43C3.88 15.51 4.44 16.57 5.15 17.44C5.85 18.30 6.78 19.09 7.75 19.62C8.73 20.15 9.89 20.50 10.99 20.61C12.08 20.72 13.30 20.63 14.33 20.30C15.37 19.96 16.39 19.33 17.20 18.62C18.01 17.92 18.67 16.99 19.20 16.06C19.74 15.13 20.22 13.54 20.42 13.03">
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="3.2s" fill="remove"
+        values="0;0;1;1;0;0" keyTimes="0;0.14;0.15;0.166;0.771;1"/>
+    </path>
+    <path class="brush b4" pathLength="1" stroke-width="0.38"
+      d="M16.68 7.16C16.33 6.94 15.32 6.16 14.57 5.83C13.81 5.51 12.97 5.27 12.14 5.22C11.32 5.16 10.41 5.25 9.61 5.50C8.80 5.75 7.98 6.19 7.32 6.73C6.66 7.27 6.01 7.99 5.63 8.75C5.24 9.52 5.02 10.47 5.00 11.31C4.99 12.16 5.25 13.05 5.55 13.83C5.84 14.60 6.27 15.33 6.77 15.97C7.26 16.62 7.85 17.25 8.53 17.68C9.21 18.12 10.46 18.41 10.84 18.55">
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="3.2s" fill="remove"
+        values="0;0;1;1;0;0" keyTimes="0;0.14;0.15;0.179;0.592;1"/>
+    </path>
+    <path class="brush b5" pathLength="1" stroke-width="0.38"
+      d="M19.04 5.21C18.50 4.86 16.97 3.60 15.82 3.13C14.66 2.65 13.35 2.39 12.09 2.35C10.83 2.30 9.46 2.43 8.27 2.86C7.08 3.29 5.87 4.04 4.96 4.93C4.05 5.83 3.27 7.03 2.82 8.22C2.36 9.41 2.15 10.81 2.23 12.06C2.31 13.31 2.75 14.61 3.30 15.71C3.85 16.81 4.65 17.82 5.53 18.66C6.40 19.50 7.45 20.29 8.57 20.74C9.68 21.19 11.02 21.41 12.21 21.34C13.40 21.26 15.11 20.47 15.70 20.30">
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="3.2s" fill="remove"
+        values="0;0;1;1;0;0" keyTimes="0;0.14;0.15;0.175;0.657;1"/>
+    </path>
+    <path class="brush head" pathLength="1" stroke-width="1.2"
+      d="M18.97 6.93C18.54 6.55 17.34 5.22 16.35 4.66C15.37 4.09 14.21 3.72 13.09 3.55C11.96 3.38 10.18 3.62 9.60 3.63">
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="3.2s" fill="remove"
+        values="0;0;1;1;0;0" keyTimes="0;0.14;0.15;0.160;0.295;1"/>
+    </path>
+    </g>`,
 };
 
 // The two times of day on the home screen, in the same style.

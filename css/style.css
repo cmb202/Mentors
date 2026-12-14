@@ -422,6 +422,16 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
   45% { stroke-dashoffset: 10; }
 }
 
+/* Ensō: a full redraw. The circle fades, then the brush draws it again
+   (the drawing itself is the <animate>s in js/icons.js). */
+.trad-zen .brush { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.trad-icon.move .enso { animation: enso-fade 3.2s ease-in-out; }
+@keyframes enso-fade {
+  0% { opacity: 1; }
+  13%, 16% { opacity: 0; }
+  17%, 100% { opacity: 1; }
+}
+
 /* ---------- Morning and evening icons at the top of Today ---------- */
 
 .times-title { text-align: center; margin: 0.5rem 0 0.25rem; }

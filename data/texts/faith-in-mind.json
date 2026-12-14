@@ -1,0 +1,109 @@
+{
+ "id": "faith-in-mind",
+ "tradition": "zen",
+ "title": "Faith in Mind (Xinxinming)",
+ "author": "attributed to Sengcan, the Third Ancestor",
+ "translator": "Claude",
+ "year": 2026,
+ "translation": "Claude's translation from the Chinese",
+ "noteLabel": "About this translation",
+ "source": "https://cbetaonline.dila.edu.tw/T2010",
+ "license": "Chinese text: Taishō canon T48 no. 2010 (1928), public domain, digitized by CBETA (free for non-commercial use); Claude's translation made for this app",
+ "versions": [
+  {
+   "id": "claude",
+   "name": "Claude",
+   "label": "Claude's translation from the Chinese"
+  },
+  {
+   "id": "zh",
+   "name": "中文",
+   "label": "the original Chinese",
+   "lang": "zh-Hant"
+  }
+ ],
+ "passages": [
+  {
+   "id": "xxm-1",
+   "ref": "Faith in Mind 1: The Way is not difficult",
+   "section": "Faith in Mind",
+   "text": "The perfect Way is not difficult;\nit only dislikes picking and choosing.\nJust don't love or hate,\nand it is wide open and clear.\nMiss by a hair,\nand heaven and earth are set far apart.\nIf you want it to appear before you,\nhold no views for or against.\nSetting what you like against what you dislike:\nthis is the sickness of the mind.\nNot knowing the deep meaning,\nyou labor in vain to still your thoughts.",
+   "versions": {
+    "zh": "至道無難，唯嫌揀擇；\n但莫憎愛，洞然明白。\n毫釐有差，天地懸隔；\n欲得現前，莫存順逆。\n違順相爭，是為心病；\n不識玄旨，徒勞念靜。"
+   }
+  },
+  {
+   "id": "xxm-2",
+   "ref": "Faith in Mind 2: Nothing lacking, nothing extra",
+   "section": "Faith in Mind",
+   "text": "It is round and whole like vast space,\nwith nothing lacking and nothing extra.\nIt is only by grasping and rejecting\nthat you are not at one with it.\nDon't chase after things,\nand don't dwell in emptiness.\nIn the oneness of an even mind,\nthese vanish of themselves.\nStop movement to return to stillness,\nand the stopping moves all the more.\nAs long as you stay stuck at either side,\nhow will you know the oneness?\nIf you don't get through to the oneness,\nboth sides lose their power.\nPush away being, and you sink into being;\nfollow emptiness, and you turn your back on it.\nThe more you talk and think,\nthe further you are from it.\nCut off talking and thinking,\nand there is nowhere you cannot go.",
+   "versions": {
+    "zh": "圓同太虛，無欠無餘；\n良由取捨，所以不如。\n莫逐有緣，勿住空忍；\n一種平懷，泯然自盡。\n止動歸止，止更彌動；\n唯滯兩邊，寧知一種。\n一種不通，兩處失功；\n遣有沒有，從空背空。\n多言多慮，轉不相應；\n絕言絕慮，無處不通。"
+   }
+  },
+  {
+   "id": "xxm-3",
+   "ref": "Faith in Mind 3: Turning the light around",
+   "section": "Faith in Mind",
+   "text": "Return to the root and you find the meaning;\nfollow the reflections and you lose the source.\nTurn the light around for even a moment,\nand you go beyond the emptiness before you.\nThe changes in that emptiness\nall come from deluded views.\nDon't look for the truth;\njust let your views come to rest.\nDon't settle in either view;\ntake care not to chase after them.\nAs soon as there is right and wrong,\nthe mind is lost in confusion.",
+   "versions": {
+    "zh": "歸根得旨，隨照失宗；\n須臾返照，勝却前空。\n前空轉變，皆由妄見；\n不用求真，唯須息見。\n二見不住，慎勿追尋；\n纔有是非，紛然失心。"
+   }
+  },
+  {
+   "id": "xxm-4",
+   "ref": "Faith in Mind 4: Two exist because of one",
+   "section": "Faith in Mind",
+   "text": "Two exist because of one;\ndon't hold on to the one either.\nWhen one mind does not arise,\nthe ten thousand things are without fault.\nWithout fault, there are no things;\nnot arising, there is no mind.\nThe subject disappears with its objects;\nthe objects sink away with the subject.\nObjects are objects because of the subject;\nthe subject is the subject because of objects.\nIf you want to know the two,\nthey are at root one emptiness.\nThe one emptiness is the same as the two,\nand holds the ten thousand forms alike.\nIf you don't see fine and coarse,\nhow could you take one side?",
+   "versions": {
+    "zh": "二由一有，一亦莫守；\n一心不生，萬法無咎。\n無咎無法，不生不心；\n能隨境滅，境逐能沈。\n境由能境，能由境能；\n欲知兩段，元是一空。\n一空同兩，齊含萬像；\n不見精麁，寧有偏黨。"
+   }
+  },
+  {
+   "id": "xxm-5",
+   "ref": "Faith in Mind 5: The great Way is wide",
+   "section": "Faith in Mind",
+   "text": "The great Way is wide in its substance,\nneither easy nor difficult.\nNarrow views are fox-like and doubtful:\nthe more you hurry, the slower you go.\nCling to it and you lose all measure;\nthe mind takes a wrong road.\nLet it go, and things are as they are;\nits substance neither goes nor stays.\nTrust your nature and you are at one with the Way,\nwandering free, beyond trouble.\nTie down your thoughts and you turn from the truth,\nsinking into a dull fog that is no good.\nIt is no good to wear out the spirit.\nWhy hold some close and keep others away?\nIf you want to take the one vehicle,\ndon't dislike the six sense-worlds.",
+   "versions": {
+    "zh": "大道體寬，無易無難；\n小見狐疑，轉急轉遲。\n執之失度，心入邪路；\n放之自然，體無去住。\n任性合道，逍遙絕惱；\n繫念乖真，沈惛不好。\n不好勞神，何用疎親；\n欲趣一乘，勿惡六塵。"
+   }
+  },
+  {
+   "id": "xxm-6",
+   "ref": "Faith in Mind 6: Dreams and flowers in the air",
+   "section": "Faith in Mind",
+   "text": "Not disliking the six sense-worlds\nis itself true awakening.\nThe wise do nothing;\nthe foolish tie themselves up.\nThings are not different from one another;\nwe cling to them out of delusion.\nTo use mind to work on mind:\nisn't that the greatest mistake?\nDelusion breeds stillness and disturbance;\nawakening has no liking or disliking.\nAll the pairs of opposites\ncome from our own confused weighing.\nDreams, illusions, flowers in the air:\nwhy struggle to grab hold of them?\nGain and loss, right and wrong:\nlet them all go at once.",
+   "versions": {
+    "zh": "六塵不惡，還同正覺；\n智者無為，愚人自縛。\n法無異法，妄自愛著；\n將心用心，豈非大錯。\n迷生寂亂，悟無好惡；\n一切二邊，妄自斟酌。\n夢幻空華，何勞把捉；\n得失是非，一時放却。"
+   }
+  },
+  {
+   "id": "xxm-7",
+   "ref": "Faith in Mind 7: If the eye does not sleep",
+   "section": "Faith in Mind",
+   "text": "If the eye does not sleep,\nall dreams end of themselves.\nIf the mind makes no distinctions,\nthe ten thousand things are one suchness.\nThe substance of one suchness is deep;\nstill and unmoving, it forgets all conditions.\nSee the ten thousand things as equal,\nand they return to what they naturally are.\nWipe out the reasons for things,\nand there is nothing to compare them with.\nStop movement, and there is no movement;\nset stillness moving, and there is no stillness.\nSince two cannot be established,\nhow could there be even one?\nIn the very end, at the farthest point,\nthere are no rules or standards left.",
+   "versions": {
+    "zh": "眼若不眠，諸夢自除；\n心若不異，萬法一如。\n一如體玄，兀爾忘緣；\n萬法齊觀，歸復自然。\n泯其所以，不可方比；\n止動無動，動止無止。\n兩既不成，一何有爾；\n究竟窮極，不存軌則。"
+   }
+  },
+  {
+   "id": "xxm-8",
+   "ref": "Faith in Mind 8: Not two",
+   "section": "Faith in Mind",
+   "text": "Make the mind even and equal,\nand all striving comes to rest.\nDoubts are cleared away completely,\nand true faith is made straight.\nNothing is kept back,\nnothing to remember.\nEmpty and bright, natural,\nit takes no effort of the mind.\nIt is a place beyond thinking,\nwhich knowing and feeling can hardly fathom.\nIn the true dharma world of suchness,\nthere is no other and no self.\nIf you want to be at one with it right away,\njust say \"not two\".\nNot two, all things are the same,\nand nothing is left out.\nThe wise of the ten directions\nall enter this teaching.",
+   "versions": {
+    "zh": "啟心平等，所作俱息；\n狐疑盡淨，正信調直。\n一切不留，無可記憶；\n虛明自然，不勞心力。\n非思量處，識情難測；\n真如法界，無他無自。\n要急相應，唯言不二；\n不二皆同，無不包容。\n十方智者，皆入此宗。"
+   }
+  },
+  {
+   "id": "xxm-9",
+   "ref": "Faith in Mind 9: Faith in mind is not two",
+   "section": "Faith in Mind",
+   "text": "This teaching is neither short nor long:\none moment is ten thousand years.\nNot here, not not here,\nthe ten directions are right before your eyes.\nThe smallest is the same as the largest,\nwhen the bounds of objects are forgotten.\nThe largest is the same as the smallest,\nwith no edges to be seen.\nBeing is non-being;\nnon-being is being.\nIf it is not like this,\ndon't hold on to it.\nOne is all,\nall is one.\nIf you can just be like this,\nwhy worry about not being complete?\nFaith in mind is not two;\nwhat is not two is faith in mind.\nHere the way of words is cut off:\nnot past, not future, not present.",
+   "versions": {
+    "zh": "宗非促延，一念萬年；\n無在不在，十方目前。\n極小同大，妄絕境界；\n極大同小，不見邊表。\n有即是無，無即是有；\n若不如是，必不須守。\n一即一切，一切即一；\n但能如是，何慮不畢。\n信心不二，不二信心；\n言語道斷，非去來今。"
+   },
+   "note": "Where the Taishō prints \"一念萬年萬年一念\" as a small note, the line is given here in its usual form, 一念萬年 (\"one moment is ten thousand years\")."
+  }
+ ]
+}

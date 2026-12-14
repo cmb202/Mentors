@@ -7,5 +7,7 @@
   {"traditions": ["stoic", "hebrew-wisdom"], "note": "Brevity of life and doing your part: Marcus beside Ecclesiastes and Avot"},
   {"traditions": ["stoic", "hindu"], "note": "Duty without attachment to outcome, from two directions"},
   {"traditions": ["confucian", "stoic"], "note": "Duty in your roles, and daily self-examination"},
-  {"traditions": ["confucian", "taoist"], "note": "Two Chinese ways in tension: cultivation and yielding"}
+  {"traditions": ["confucian", "taoist"], "note": "Two Chinese ways in tension: cultivation and yielding"},
+  {"traditions": ["zen", "taoist"], "note": "Zen grew up in China beside Zhuangzi: not forcing, not picking and choosing"},
+  {"traditions": ["zen", "theravada"], "note": "Two Buddhist paths: patient seeing, and the koan's sudden turn"}
 ]

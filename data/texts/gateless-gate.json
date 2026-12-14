@@ -1,0 +1,487 @@
+{
+ "id": "gateless-gate",
+ "tradition": "zen",
+ "title": "The Gateless Gate (Wumenguan)",
+ "author": "Wumen Huikai (Japanese: Mumon Ekai)",
+ "translator": "Claude",
+ "year": 2026,
+ "translation": "Claude's translation from the Chinese",
+ "noteLabel": "About this translation",
+ "about": "Names are given in their Chinese form. Many English Zen books use the Japanese readings: Wumen is Mumon, Zhaozhou is Jōshū, Nanquan is Nansen, Yunmen is Unmon, Baizhang is Hyakujō, Mazu is Baso, Dongshan is Tōzan, Deshan is Tokusan, Huineng (the Sixth Ancestor) is Enō, Bodhidharma is Daruma. The Gateless Gate is the Mumonkan.",
+ "source": "https://cbetaonline.dila.edu.tw/T2005",
+ "license": "Chinese text: Taishō canon T48 no. 2005 (1928), public domain, digitized by CBETA (free for non-commercial use); Claude's translation made for this app",
+ "versions": [
+  {
+   "id": "claude",
+   "name": "Claude",
+   "label": "Claude's translation from the Chinese"
+  },
+  {
+   "id": "zh",
+   "name": "中文",
+   "label": "the original Chinese",
+   "lang": "zh-Hant"
+  }
+ ],
+ "passages": [
+  {
+   "id": "gg-preface",
+   "ref": "Gateless Gate, Wumen's preface",
+   "section": "Wumen's preface",
+   "text": "The Buddha's words make mind the essence, and make no-gate the gate of the teaching. Since there is no gate, how will you pass through? Haven't you heard it said, \"What comes in through the gate is not the family treasure; what is gained through conditions begins and ends, forms and falls apart\"? Talk like this is already raising waves where there is no wind, cutting a wound into healthy flesh. How much worse to cling to words and phrases and go looking for understanding: that is swinging a stick at the moon, scratching an itch through your boot. What does it have to do with anything?\n\nIn the summer of 1228, I was leading the assembly at Longxiang temple in Dongjia. When the monks asked for instruction, I took up the cases of the ancients as tiles to knock on the gate, and guided the students as each occasion called for. Without meaning to, I wrote them down, and they became a collection. I did not arrange them in any order. There are forty-eight in all, and together they are called the Gateless Gate.\n\nIf you are the real thing, you will go straight in with a single sword, not caring whether you live or die, and even the eight-armed Nata could not stop you. Even the twenty-eight ancestors of India and the six of China would only beg for their lives at the sight of you. But if you hesitate, it is like watching a horse gallop past through a crack in the window: in the blink of an eye it is gone.\n\nThe verse:\nThe great Way has no gate;\nthere are a thousand roads to it.\nPass through this barrier\nand you walk alone between heaven and earth.",
+   "versions": {
+    "zh": "佛語心為宗，無門為法門。既是無門，且作麼生透？豈不見道：「從門入者，不是家珍；從緣得者，始終成壞。」恁麼說話，大似無風起浪、好肉剜瘡，何況滯言句、覓解會，掉棒打月、隔靴爬痒，有甚交涉？慧開紹定戊子夏，首眾于東嘉龍翔，因衲子請益，遂將古人公案作敲門瓦子，隨機引導學者，竟爾抄錄，不覺成集。初不以前後敘列，共成四十八則，通曰「無門關」。若是箇漢，不顧危亡、單刀直入，八臂那吒攔他不住。縱使西天四七、東土二三，只得望風乞命。設或躊躇，也似隔窓看馬騎，眨得眼來早已蹉過。頌曰：\n\n大道無門、\n千差有路，\n透得此關，\n乾坤獨步。"
+   }
+  },
+  {
+   "id": "gg-1",
+   "ref": "Gateless Gate, case 1: Zhaozhou's dog",
+   "section": "Cases 1–12",
+   "text": "A monk asked Zhaozhou, \"Does a dog have Buddha nature, or not?\"\nZhaozhou said, \"Mu.\"\n\nWumen says: To practice Zen you must pass through the barrier of the ancestors. To awaken wonderfully, you must exhaust the road of the mind until it is cut off. If you do not pass the barrier and the road of the mind is not cut off, you are a ghost clinging to grass and trees. So tell me, what is the barrier of the ancestors? Just this one word, Mu. It is the one barrier of our school, and so I call it the Gateless Gate of Zen. Whoever passes through it will not only see Zhaozhou face to face, but walk hand in hand with all the ancestors, eyebrows tangled with theirs, seeing with the same eyes and hearing with the same ears. Wouldn't that be a joy?\n\nIs there anyone who wants to pass through? Then with your three hundred and sixty bones and eighty-four thousand pores, with your whole body, raise up a mass of doubt and take up this one word, Mu. Hold it day and night. Don't take it as nothingness. Don't take it as \"yes\" or \"no\". It is like swallowing a red-hot iron ball: you try to spit it out and can't. Wipe away all the wrong knowing and wrong feeling you have had until now. Keep at it a long, long time, until it ripens of itself and inside and outside become one piece. Then you will be like someone who cannot speak and has had a dream: only you know it.\n\nSuddenly it bursts open and shakes heaven and earth. It is like seizing the great sword of General Guan: meeting a buddha, you kill the buddha; meeting an ancestor, you kill the ancestor. At the very edge of life and death you are wholly free, and among the six realms and the four kinds of birth you play in samadhi.\n\nSo how do you hold it? Put all the strength of your life into this one word, Mu. If you keep at it without a break, it is like a lamp in the dharma hall: one touch of flame and it is lit.\n\nThe verse:\nThe dog, the Buddha nature:\nthe whole command is given.\nThe moment you get into \"yes\" or \"no\",\nyou lose your body and your life.",
+   "versions": {
+    "zh": "趙州狗子\n\n趙州和尚因僧問：「狗子還有佛性也無？」州云：「無。」\n\n無門曰：參禪須透祖師關，妙悟要窮心路絕。祖關不透、心路不絕，盡是依草附木精靈。且道如何是祖師關？只者一箇「無」字，乃宗門一關也。遂目之曰「禪宗無門關」。透得過者，非但親見趙州，便可與歷代祖師把手共行、眉毛廝結，同一眼見、同一耳聞，豈不慶快？莫有要透關底麼？將三百六十骨節、八萬四千毫竅，通身起箇疑團、參箇「無」字，晝夜提撕，莫作虛無會、莫作有無會，如吞了箇熱鐵丸相似，吐又吐不出，蕩盡從前惡知惡覺，久久純熟，自然內外打成一片，如啞子得夢只許自知。驀然打發，驚天動地，如奪得關將軍大刀入手，逢佛殺佛、逢祖殺祖，於生死岸頭得大自在，向六道四生中遊戲三昧。且作麼生提撕？盡平生氣力舉箇「無」字若不間斷，好似法燭一點便著。\n\n頌曰：\n狗子佛性，\n全提正令，\n纔涉有無，\n喪身失命。"
+   },
+   "note": "無 (Mu) means \"no\", \"not\" or \"nothing\". In this case it is left untranslated, as most English versions do, because Wumen asks the student to hold the word itself, not its meaning."
+  },
+  {
+   "id": "gg-2",
+   "ref": "Gateless Gate, case 2: Baizhang's fox",
+   "section": "Cases 1–12",
+   "text": "Whenever Baizhang gave a talk, an old man came and listened with the monks. When the monks left, he left too. One day he did not leave. Baizhang asked him, \"Who is this standing in front of me?\"\n\nThe old man said, \"Yes, I am not a human being. Long ago, in the time of the past buddha Kashyapa, I lived on this mountain as its teacher. A student asked me, 'Does a person of great practice still fall into cause and effect, or not?' I answered, 'They do not fall into cause and effect.' For that I have been reborn as a fox for five hundred lives. Now I ask you, teacher, to give a turning word in my place, so that I may be released from the fox's body.\" Then he asked, \"Does a person of great practice still fall into cause and effect, or not?\"\n\nBaizhang said, \"They are not blind to cause and effect.\"\n\nAt these words the old man was greatly awakened. He bowed and said, \"I am released from the fox's body. It lies on the far side of the mountain. May I ask you, teacher, to bury it as you would a monk who has died?\"\n\nBaizhang had the head of the hall strike the sounding block and announce, \"After the meal we will hold a funeral for a monk.\" The monks talked among themselves: \"Everyone is well, and no one is sick in the infirmary. What is this about?\" After the meal, Baizhang led them to the foot of a rock behind the mountain, poked out a dead fox with his staff, and had it cremated.\n\nThat evening Baizhang took the high seat and told the whole story. Huangbo asked, \"The old man gave one wrong answer and fell into a fox's body for five hundred lives. If he had not answered wrongly at every turn, what would he have become?\"\n\nBaizhang said, \"Come closer, and I'll tell you.\"\n\nHuangbo came closer and slapped him. Baizhang clapped his hands and laughed: \"I thought the foreigner's beard was red, and here is a red-bearded foreigner.\"\n\nWumen says: Not falling into cause and effect: why did he become a fox? Not blind to cause and effect: why was he released from the fox? If you have one eye for this, you will know that the former teacher of this mountain enjoyed five hundred lives of grace.\n\nThe verse:\nNot falling, not blind:\ntwo faces of one die.\nNot blind, not falling:\na thousand mistakes, ten thousand mistakes.",
+   "versions": {
+    "zh": "百丈野狐\n\n百丈和尚凡參次，有一老人常隨眾聽法，眾人退，老人亦退。忽一日不退，師遂問：「面前立者復是何人？」老人云：「諾！某甲非人也。於過去迦葉佛時曾住此山，因學人問：『大修行底人還落因果也無？』某甲對云：『不落因果。』五百生墮野狐身。今請和尚代一轉語，貴脫野狐。」遂問：「大修行底人還落因果也無？」師云：「不昧因果。」老人於言下大悟，作禮云：「某甲已脫野狐身，住在山後。敢告和尚，乞依亡僧事例。」師令維那白槌告眾：「食後送亡僧。」大眾言議：「一眾皆安，涅槃堂又無人病，何故如是？」食後只見師領眾至山後巖下，以杖挑出一死野狐，乃依火葬。師至晚上堂，舉前因緣，黃蘗便問：「古人錯祇對一轉語，墮五百生野狐身，轉轉不錯合作箇甚麼？」師云：「近前來與伊道。」黃蘗遂近前與師一掌。師拍手笑云：「將謂胡鬚赤，更有赤鬚胡。」\n\n無門曰：不落因果，為甚墮野狐？不昧因果，為甚脫野狐？若向者裏著得一隻眼，便知得前百丈贏得風流五百生。\n\n頌曰：\n不落不昧，\n兩采一賽，\n不昧不落，\n千錯萬錯。"
+   },
+   "note": "不落因果 \"not falling into cause and effect\" and 不昧因果 \"not blind to cause and effect\" differ by one character. 昧 can also be read \"not obscuring\", \"not ignoring\" or \"in harmony with\"."
+  },
+  {
+   "id": "gg-3",
+   "ref": "Gateless Gate, case 3: Juzhi raises a finger",
+   "section": "Cases 1–12",
+   "text": "Whenever Juzhi was asked a question, he just raised one finger. Later, a boy who attended him was asked by a visitor, \"What does your teacher teach?\" The boy also raised a finger. When Juzhi heard of this, he cut off the boy's finger with a knife. The boy ran out screaming in pain. Juzhi called him back. The boy turned his head, and Juzhi raised his finger. The boy suddenly understood.\n\nWhen Juzhi was about to die, he said to the assembly, \"I received this one-finger Zen from Tianlong, and I have used it all my life without using it up.\" Having said this, he died.\n\nWumen says: Where Juzhi and the boy awakened was not on the finger. If you can see this, Tianlong, Juzhi, the boy and you yourself are all strung on one thread.\n\nThe verse:\nJuzhi made a fool of old Tianlong;\nwith a sharp blade alone he tested the boy.\nThe mountain god lifts a hand, with no great effort,\nand splits Mount Hua's thousand ridges in two.",
+   "versions": {
+    "zh": "俱胝竪指\n\n俱胝和尚凡有詰問，唯舉一指。後有童子因外人問：「和尚說何法要？」童子亦竪指頭。胝聞，遂以刃斷其指，童子負痛號哭而去，胝復召之，童子迴首，胝却竪起指，童子忽然領悟。胝將順世，謂眾曰：「吾得天龍一指頭禪，一生受用不盡。」言訖示滅。\n\n無門曰：俱胝并童子悟處不在指頭上。若向者裏見得，天龍同俱胝并童子與自己一串穿却。\n\n頌曰：\n俱胝鈍置老天龍，\n利刃單提勘小童，\n巨靈擡手無多子，\n分破華山千萬重。"
+   }
+  },
+  {
+   "id": "gg-4",
+   "ref": "Gateless Gate, case 4: The foreigner has no beard",
+   "section": "Cases 1–12",
+   "text": "Huoan said, \"Why does the foreigner from the West have no beard?\"\n\nWumen says: Practice must be real practice, and awakening must be real awakening. You must meet this foreigner face to face, once, to get it. But to speak of meeting face to face is already to make two.\n\nThe verse:\nIn front of a fool,\ndon't tell your dream.\nThe foreigner has no beard:\nclarity added to confusion.",
+   "versions": {
+    "zh": "胡子無鬚\n\n或庵曰：「西天胡子因甚無鬚？」\n\n無門曰：參須實參、悟須實悟。者箇胡子直須親見一回始得。說親見，早成兩箇。\n\n頌曰：\n癡人面前，\n不可說夢，\n胡子無鬚，\n惺惺添懵。"
+   }
+  },
+  {
+   "id": "gg-5",
+   "ref": "Gateless Gate, case 5: Xiangyan up a tree",
+   "section": "Cases 1–12",
+   "text": "Xiangyan said, \"It is like someone up a tree, holding a branch in their teeth, hands not grasping a branch, feet not touching the tree. Someone under the tree asks, 'Why did Bodhidharma come from the West?' If they don't answer, they fail the one who asks. If they answer, they fall and lose their life. At just such a moment, how will they answer?\"\n\nWumen says: Even if your eloquence flows like a river, it is no use here. Even if you can expound the whole of the scriptures, it is no use. If you can answer this rightly, you bring to life the road that was dead until now, and put to death the road that was alive until now. If not, wait for Maitreya, the buddha to come, and ask him.\n\nThe verse:\nXiangyan is truly making things up;\nhis malice has no end.\nHe stops the mouths of monks,\nand their whole bodies burst out in demon's eyes.",
+   "versions": {
+    "zh": "香嚴上樹\n\n香嚴和尚云：「如人上樹，口啣樹枝，手不攀枝，脚不踏樹，樹下有人，問西來意。不對，即違他所問；若對，又喪身失命。正恁麼時，作麼生對？」\n\n無門曰：縱有懸河之辨總用不著，說得一大藏教亦用不著。若向者裏對得著，活却從前死路頭，死却從前活路頭；其或未然，直待當來問彌勒。\n\n頌曰：\n香嚴真杜撰，\n惡毒無盡限，\n啞却衲僧口，\n通身迸鬼眼。"
+   }
+  },
+  {
+   "id": "gg-6",
+   "ref": "Gateless Gate, case 6: The Buddha holds up a flower",
+   "section": "Cases 1–12",
+   "text": "Long ago, on Vulture Peak, the World-Honored One held up a flower before the assembly. Everyone was silent. Only the venerable Kashyapa broke into a smile.\n\nThe World-Honored One said, \"I have the treasury of the true dharma eye, the wondrous mind of nirvana, the true form that is without form, the subtle gate of the teaching. It does not rest on words and letters, and is passed on outside the scriptures. I entrust it to Mahakashyapa.\"\n\nWumen says: Yellow-faced Gautama acts as if no one else were there. He forces good people into slavery, hangs up a sheep's head and sells dog meat. He seems to think this is something special. But suppose the whole assembly had smiled: how then would he have passed on the treasury of the true dharma eye? Or suppose Kashyapa had not smiled: how then would he have passed it on? If you say the treasury of the true dharma eye can be handed on, the yellow-faced old man is cheating the villagers. If you say it cannot, why did he approve Kashyapa alone?\n\nThe verse:\nHolding up a flower,\nthe tail is already showing.\nKashyapa breaks into a smile,\nand no one in heaven or earth knows what to do.",
+   "versions": {
+    "zh": "世尊拈花\n\n世尊昔在靈山會上拈花示眾，是時眾皆默然，惟迦葉尊者破顏微笑。世尊云：「吾有正法眼藏、涅槃妙心，實相無相，微妙法門，不立文字，教外別傳，付囑摩訶迦葉。」\n\n無門曰：黃面瞿曇傍若無人，壓良為賤，懸羊頭賣狗肉，將謂多少奇特。只如當時大眾都笑，正法眼藏作麼生傳？設使迦葉不笑，正法眼藏又作麼生傳？若道正法眼藏有傳授，黃面老子誑謼閭閻；若道無傳授，為甚麼獨許迦葉？\n\n頌曰：\n拈起花來，\n尾巴已露，\n迦葉破顏，\n人天罔措。"
+   },
+   "note": "\"The treasury of the true dharma eye\" (正法眼藏) is also the title Dōgen gave his Shōbōgenzō."
+  },
+  {
+   "id": "gg-7",
+   "ref": "Gateless Gate, case 7: Zhaozhou: wash your bowl",
+   "section": "Cases 1–12",
+   "text": "A monk said to Zhaozhou, \"I have just entered the monastery. Please, teacher, give me some instruction.\"\nZhaozhou said, \"Have you eaten your rice porridge?\"\nThe monk said, \"I have.\"\nZhaozhou said, \"Then go wash your bowl.\"\nThe monk had an insight.\n\nWumen says: Zhaozhou opens his mouth and shows his gall, lays bare his heart and liver. If this monk did not truly hear it, he would call the bell a jar.\n\nThe verse:\nBecause it is so very plain,\nit takes you all the longer to get.\nHad you known the lamp was fire,\nyour rice would have been cooked long ago.",
+   "versions": {
+    "zh": "趙州洗鉢\n\n趙州因僧問：「某甲乍入叢林，乞師指示。」州云：「喫粥了也未？」僧云：「喫粥了也。」州云：「洗鉢盂去。」其僧有省。\n\n無門曰：趙州開口見膽，露出心肝；者僧聽事不真，喚鐘作甕。\n\n頌曰：\n只為分明極，\n翻令所得遲，\n早知燈是火，\n飯熟已多時。"
+   }
+  },
+  {
+   "id": "gg-8",
+   "ref": "Gateless Gate, case 8: Xizhong makes a cart",
+   "section": "Cases 1–12",
+   "text": "The priest Yuean asked a monk, \"Xizhong made a cart of a hundred spokes. Take off both wheels and remove the axle: what does that make clear?\"\n\nWumen says: If you can see it clearly at once, your eye is like a shooting star and your response like a flash of lightning.\n\nThe verse:\nWhere the wheel of the mind turns,\neven the masters are lost.\nThe four directions, above and below,\nsouth and north, east and west.",
+   "versions": {
+    "zh": "奚仲造車\n\n月庵和尚問僧：「奚仲造車一百輻，拈却兩頭去却軸，明甚麼邊事？」\n\n無門曰：若也直下明得，眼似流星、機如掣電。\n\n頌曰：\n機輪轉處，\n達者猶迷，\n四維上下，\n南北東西。"
+   }
+  },
+  {
+   "id": "gg-9",
+   "ref": "Gateless Gate, case 9: The buddha of great penetration",
+   "section": "Cases 1–12",
+   "text": "A monk asked Rang of Xingyang, \"The buddha Great Penetration and Supreme Wisdom sat in meditation for ten aeons, but the dharma did not appear to him and he did not attain the Buddha Way. How was that?\"\nRang said, \"Your question is exactly right.\"\nThe monk said, \"He sat in meditation all that time. Why didn't he attain the Buddha Way?\"\nRang said, \"Because he did not become a buddha.\"\n\nWumen says: I allow that the old foreigner knows it; I don't allow that he understands it. If an ordinary person knows it, they are a sage. If a sage understands it, they are an ordinary person.\n\nThe verse:\nRather than freeing the body, free the mind and rest;\nonce the mind is free, the body has no worries.\nIf body and mind are both completely free,\nwhy should an immortal still want to be made a lord?",
+   "versions": {
+    "zh": "大通智勝\n\n興陽讓和尚因僧問：「大通智勝佛，十劫坐道場，佛法不現前，不得成佛道時如何？」讓曰：「其問甚諦當！」僧云：「既是坐道場，為甚麼不得成佛道？」讓曰：「為伊不成佛。」\n\n無門曰：只許老胡知，不許老胡會。凡夫若知即是聖人，聖人若會即是凡夫。\n\n頌曰：\n了身何似了心休，\n了得心兮身不愁，\n若也身心俱了了，\n神仙何必更封侯。"
+   }
+  },
+  {
+   "id": "gg-10",
+   "ref": "Gateless Gate, case 10: Qingshui, alone and poor",
+   "section": "Cases 1–12",
+   "text": "A monk said to Caoshan, \"I, Qingshui, am alone and poor. Please, teacher, give me something.\"\nCaoshan said, \"Venerable Shui!\"\nQingshui said, \"Yes?\"\nCaoshan said, \"You have drunk three cups of the Bai family's wine from Qingyuan, and you still say you haven't wet your lips.\"\n\nWumen says: Qingshui gave himself away. What was going on in his mind? Caoshan had the eye to see right through him. Even so, tell me: where did Venerable Shui drink the wine?\n\nThe verse:\nPoor as Fan Dan,\nspirited as Xiang Yu;\nwith nothing to live on,\nhe dares to compete with the rich.",
+   "versions": {
+    "zh": "清稅孤貧\n\n曹山和尚因僧問云：「清稅孤貧，乞師賑濟。」山云：「稅闍梨！」稅應：「諾！」山曰：「青原白家酒三盞，喫了猶道未沾唇。」\n\n無門曰：清稅輸機，是何心行？曹山具眼，深辨來機。然雖如是，且道那裏是稅闍梨喫酒處？\n\n頌曰：\n貧似范丹、\n氣如項羽，\n活計雖無，\n敢與鬪富。"
+   }
+  },
+  {
+   "id": "gg-11",
+   "ref": "Gateless Gate, case 11: Zhaozhou tests the hermits",
+   "section": "Cases 1–12",
+   "text": "Zhaozhou went to a hermit's hut and asked, \"Anything here? Anything here?\" The hermit raised a fist. Zhaozhou said, \"The water is too shallow to anchor a boat,\" and left. He went to another hermit's hut and asked, \"Anything here? Anything here?\" This hermit also raised a fist. Zhaozhou said, \"Free to give, free to take away, free to kill, free to bring to life,\" and bowed.\n\nWumen says: Both raised a fist. Why did he approve one and not the other? Tell me, where is the trick? If you can give a turning word here, you will see that Zhaozhou's tongue has no bone in it: he lifts up and knocks down with perfect freedom. Even so, what about this: the two hermits saw right through Zhaozhou. If you say one hermit was better than the other, you don't yet have the eye of study. If you say there was no difference between them, you don't yet have the eye of study either.\n\nThe verse:\nAn eye like a shooting star,\na response like lightning:\na sword that kills,\na sword that gives life.",
+   "versions": {
+    "zh": "州勘庵主\n\n趙州到一庵主處，問：「有麼？有麼？」主竪起拳頭。州云：「水淺不是泊舡處。」便行。又到一庵主處云：「有麼？有麼？」主亦竪起拳頭，州云：「能縱能奪、能殺能活。」便作禮。\n\n無門曰：一般竪起拳頭，為甚麼肯一箇、不肯一箇？且道誵訛在甚處？若向者裏下得一轉語，便見趙州舌頭無骨，扶起放倒得大自在。雖然如是，爭奈趙州却被二庵主勘破。若道二庵主有優劣，未具參學眼；若道無優劣，亦未具參學眼。\n\n頌曰：\n眼流星、\n機掣電，\n殺人刀、\n活人劍。"
+   }
+  },
+  {
+   "id": "gg-12",
+   "ref": "Gateless Gate, case 12: Ruiyan calls \"Master\"",
+   "section": "Cases 1–12",
+   "text": "Every day the priest Ruiyan called to himself, \"Master!\" and answered himself, \"Yes?\" Then he said, \"Wake up!\" \"Yes.\" \"From now on, don't be fooled by anyone.\" \"Yes, yes.\"\n\nWumen says: Old Ruiyan buys from himself and sells to himself, and puts on a whole show of gods' heads and demons' masks. Why? One who calls, one who answers; one who is awake, one who won't be fooled. If you hold on to any of them, you are still wrong. If you imitate him, it is all a fox's understanding.\n\nThe verse:\nStudents of the Way don't know what is real\nbecause they take the knowing mind to be it.\nThis is the root of birth and death since beginningless time,\nand fools call it the original self.",
+   "versions": {
+    "zh": "巖喚主人\n\n瑞巖彥和尚每日自喚「主人公」，復自應：「諾。」乃云：「惺惺著！」「喏！」「他時異日莫受人瞞。」「喏喏！」\n\n無門曰：瑞巖老子自買自賣，弄出許多神頭鬼面。何故𦗚？一箇喚底、一箇應底；一箇惺惺底、一箇不受人瞞底。認著依前還不是；若也俲他，總是野狐見解。\n\n頌曰：\n學道之人不識真，\n只為從前認識神，\n無量劫來生死本，\n癡人喚作本來人。"
+   }
+  },
+  {
+   "id": "gg-13",
+   "ref": "Gateless Gate, case 13: Deshan carries his bowl",
+   "section": "Cases 13–24",
+   "text": "One day Deshan went down to the dining hall carrying his bowl. Xuefeng saw him and said, \"Old man, the bell hasn't rung and the drum hasn't sounded. Where are you going with your bowl?\" Deshan went straight back to his room.\n\nXuefeng told Yantou about it. Yantou said, \"Great Deshan as he is, he doesn't yet understand the last word.\"\n\nDeshan heard of this and sent his attendant for Yantou. He asked him, \"Don't you approve of this old monk?\" Yantou whispered what he meant, and Deshan let it be.\n\nThe next day Deshan took the high seat, and his talk was not like any other day. Yantou went to the front of the monks' hall, clapped his hands and laughed: \"Wonderful! The old man understands the last word. From now on, no one in the world can do anything with him.\"\n\nWumen says: As for the last word, neither Yantou nor Deshan has seen it even in a dream. Look closely, and they are like a row of puppets on a stage.\n\nThe verse:\nIf you understand the first word,\nyou understand the last word.\nThe last and the first:\nit isn't this one word.",
+   "versions": {
+    "zh": "德山托鉢\n\n德山一日托鉢下堂，見雪峯問：「者老漢鐘未鳴、鼓未響，托鉢向甚處去？」山便回方丈。峯舉似巖頭，頭云：「大、小德山未會末後句。」山聞，令侍者喚巖頭來，問曰：「汝不肯老僧那？」巖頭密啟其意，山乃休去。明日陞座，果與尋常不同。巖頭至僧堂前拊掌大笑云：「且喜得老漢會末後句，他後天下人不奈伊何！」\n\n無門曰：若是末後句，巖頭、德山俱未夢見在。撿點將來，好似一棚傀儡。\n\n頌曰：\n識得最初句，\n便會末後句，\n末後與最初，\n不是者一句。"
+   }
+  },
+  {
+   "id": "gg-14",
+   "ref": "Gateless Gate, case 14: Nanquan kills the cat",
+   "section": "Cases 13–24",
+   "text": "The monks of the east and west halls were quarreling over a cat. Nanquan held the cat up and said, \"Everyone! If you can say a word, I will save it. If you can't, I will cut it in two.\" No one could answer, and Nanquan cut it in two.\n\nThat evening Zhaozhou came back from outside, and Nanquan told him what had happened. Zhaozhou took off his sandal, put it on his head, and walked out.\n\nNanquan said, \"If you had been there, you would have saved the cat.\"\n\nWumen says: Tell me, what did Zhaozhou mean by putting his sandal on his head? If you can give a turning word here, you will see that Nanquan's command was not carried out in vain. If not: danger!\n\nThe verse:\nHad Zhaozhou been there,\nhe would have turned the command around:\nsnatched away the knife,\nand Nanquan would have begged for his life.",
+   "versions": {
+    "zh": "南泉斬猫\n\n南泉和尚因東西堂爭猫兒，泉乃提起云：「大眾！道得即救，道不得即斬却也。」眾無對，泉遂斬之。晚，趙州外歸，泉舉似州，州乃脫履安頭上而出。泉云：「子若在即救得猫兒。」\n\n無門曰：且道趙州頂草鞋意作麼生？若向者裏下得一轉語，便見南泉令不虛行；其或未然，險！\n\n頌曰：\n趙州若在，\n倒行此令，\n奪却刀子，\n南泉乞命。"
+   },
+   "note": "A shocking case, and it should be. Traditional readings take the cut not as a lesson in cruelty but as a test: the monks' quarrel, and their silence, cost a life. Zhaozhou's sandal on his head is usually read as turning the whole affair upside down."
+  },
+  {
+   "id": "gg-15",
+   "ref": "Gateless Gate, case 15: Dongshan's sixty blows",
+   "section": "Cases 13–24",
+   "text": "Dongshan came to study with Yunmen. Yunmen asked him, \"Where have you come from?\"\nDongshan said, \"From Chadu.\"\nYunmen said, \"Where did you spend the summer?\"\nDongshan said, \"At Baoci, in Hunan.\"\nYunmen said, \"When did you leave there?\"\nDongshan said, \"On the twenty-fifth of the eighth month.\"\nYunmen said, \"I spare you sixty blows of the stick.\"\n\nThe next day Dongshan came back and asked, \"Yesterday you spared me sixty blows of the stick. I don't know where my fault was.\"\nYunmen said, \"You rice bag! Wandering about like that, west of the river, south of the lake!\"\nAt this Dongshan had a great awakening.\n\nWumen says: Yunmen fed him real fodder right then, and gave Dongshan a living path of his own, so that the house would not grow lonely. Dongshan spent a whole night in the sea of right and wrong, and came back at dawn, and Yunmen broke it open for him again. Even though Dongshan awakened on the spot, he was not quick.\n\nNow let me ask you all: did Dongshan deserve the sixty blows or not? If you say he did, then every plant and tree and every monastery deserves a beating. If you say he didn't, then Yunmen was lying. If you can see clearly here, you will breathe one breath together with Dongshan.\n\nThe verse:\nThe lion teaches its cub by pushing it off a cliff;\nthe cub leaps and is already back on its feet.\nWithout reason he struck a second time, square on:\nthe first arrow was light, the second went deep.",
+   "versions": {
+    "zh": "洞山三頓\n\n雲門因洞山參次，門問曰：「近離甚處？」山云：「査渡。」門曰：「夏在甚處？」山云：「湖南報慈。」門曰：「幾時離彼？」山云：「八月二十五。」門曰：「放汝三頓棒。」山至明日却上問訊：「昨日蒙和尚放三頓棒，不知過在甚麼處？」門曰：「飯袋子！江西、湖南便恁麼去。」山於此大悟。\n\n無門曰：雲門當時便與本分草料，使洞山別有生機一路，家門不致寂寥。一夜在是非海裏著到，直待天明再來，又與他注破。洞山直下悟去，未是性燥。且問諸人：「洞山三頓棒合喫不合喫？」若道合喫，草木叢林皆合喫棒；若道不合喫，雲門又成誑語。向者裏明得，方與洞山出一口氣。\n\n頌曰：\n獅子教兒迷子訣，\n擬前跳躑早翻身，\n無端再敘當頭著，\n前箭猶輕後箭深。"
+   },
+   "note": "三頓棒 is literally \"three rounds of the stick\". In Chan usage a round was twenty blows, so the case is often called \"Dongshan's sixty blows\"."
+  },
+  {
+   "id": "gg-16",
+   "ref": "Gateless Gate, case 16: The bell and the robe",
+   "section": "Cases 13–24",
+   "text": "Yunmen said, \"The world is so wide. Why do you put on your robe at the sound of the bell?\"\n\nWumen says: In studying Zen and learning the Way, never follow after sounds or chase after forms. Even awakening to the Way on hearing a sound, or seeing into the mind on seeing a form, is nothing out of the ordinary. You don't realize that a true monk rides on sound and covers form, clear in every single thing, wondrous at every step. Even so, tell me: does the sound come to the ear, or does the ear go to the sound? Even if sound and silence are both forgotten, how will you understand this? If you listen with the ear, it will be hard to understand. Only when you hear the sound with the eye do you come close.\n\nThe verse:\nIf you understand, things are one family;\nif you don't, there are ten thousand differences.\nIf you don't understand, things are one family;\nif you do, there are ten thousand differences.",
+   "versions": {
+    "zh": "鐘聲七條\n\n雲門曰：「世界恁麼廣闊，因甚向鐘聲裏披七條？」\n\n無門曰：大凡參禪學道，切忌隨聲逐色，縱使聞聲悟道、見色明心也是尋常。殊不知衲僧家騎聲蓋色，頭頭上明、著著上妙。然雖如是，且道聲來耳畔？耳往聲邊？直饒響寂双忘，到此如何話會？若將耳聽應難會，眼處聞聲方始親。\n\n頌曰：\n會則事同一家，\n不會萬別千差；\n不會事同一家，\n會則萬別千差。"
+   }
+  },
+  {
+   "id": "gg-17",
+   "ref": "Gateless Gate, case 17: The National Teacher calls three times",
+   "section": "Cases 13–24",
+   "text": "The National Teacher called his attendant three times, and three times the attendant answered. The National Teacher said, \"I thought I was failing you. It turns out you are failing me.\"\n\nWumen says: The National Teacher called three times, and his tongue fell to the ground. The attendant answered three times, and gave back the light with his answer. The National Teacher is old and lonely; he pushes the ox's head down to make it eat grass. The attendant won't take it on: fine food does not tempt someone who is full. Tell me, where is the failing? When a country is at peace, the gifted are valued; when a family is rich, the children are spoiled.\n\nThe verse:\nAn iron collar with no hole, and he wants someone to wear it;\nthe trouble falls on his heirs, and it is no small thing.\nIf you want to hold up the gate and support the house,\nyou must climb a mountain of knives in your bare feet.",
+   "versions": {
+    "zh": "國師三喚\n\n國師三喚侍者，侍者三應，國師云：「將謂吾辜負汝，元來却是汝辜負吾。」\n\n無門曰：國師三喚舌頭墮地，侍者三應和光吐出。國師年老心孤，按牛頭喫草；侍者未肯承當，美食不中飽人飡。且道那裏是他辜負處？國清才子貴，家富小兒嬌。\n\n頌曰：\n鐵枷無孔要人擔，\n累及兒孫不等閑，\n欲得撑門并拄戶，\n更須赤脚上刀山。"
+   }
+  },
+  {
+   "id": "gg-18",
+   "ref": "Gateless Gate, case 18: Dongshan's three pounds of flax",
+   "section": "Cases 13–24",
+   "text": "A monk asked Dongshan, \"What is Buddha?\"\nDongshan said, \"Three pounds of flax.\"\n\nWumen says: Old Dongshan has learned a little clam Zen: he opens the two halves of his shell a crack and shows his liver and guts. Even so, tell me, where do you see Dongshan?\n\nThe verse:\nOut comes \"three pounds of flax\":\nthe words are close, the meaning closer.\nWhoever comes to talk about right and wrong\nis a person of right and wrong.",
+   "versions": {
+    "zh": "洞山三斤\n\n洞山和尚因僧問：「如何是佛？」山云：「麻三斤！」\n\n無門曰：洞山老人參得些蚌蛤禪，纔開兩片，露出肝膓。然雖如是，且道向甚處見洞山？\n\n頌曰：\n突出麻三斤，\n言親意更親，\n來說是非者，\n便是是非人。"
+   }
+  },
+  {
+   "id": "gg-19",
+   "ref": "Gateless Gate, case 19: Ordinary mind is the Way",
+   "section": "Cases 13–24",
+   "text": "Zhaozhou asked Nanquan, \"What is the Way?\"\nNanquan said, \"Ordinary mind is the Way.\"\nZhaozhou said, \"Should I aim toward it?\"\nNanquan said, \"The moment you aim, you veer away.\"\nZhaozhou said, \"If I don't aim, how will I know it is the Way?\"\nNanquan said, \"The Way does not belong to knowing or not knowing. Knowing is false perception; not knowing is mere blankness. If you truly reach the Way that needs no aiming, it is like vast space, wide open and clear. How could you force it into yes and no?\"\nAt these words Zhaozhou awakened.\n\nWumen says: Asked by Zhaozhou, Nanquan's answer crumbled like a tile and melted like ice, and he could not explain himself. Even if Zhaozhou awakened, he will need thirty more years of study before he gets it.\n\nThe verse:\nSpring has its hundred flowers, autumn its moon,\nsummer its cool breeze, winter its snow.\nIf no idle concern hangs on your mind,\nthis is the best season of your life.",
+   "versions": {
+    "zh": "平常是道\n\n南泉因趙州問：「如何是道？」泉云：「平常心是道。」州云：「還可趣向否？」泉云：「擬向即乖。」州云：「不擬，爭知是道？」泉云：「道不屬知、不屬不知，知是妄覺、不知是無記。若真達不擬之道，猶如太虛廓然洞豁，豈可強是非也？」州於言下頓悟。\n\n無門曰：南泉被趙州發問，直得瓦解氷消分疎不下。趙州縱饒悟去，更參三十年始得。\n\n頌曰：\n春有百花秋有月，\n夏有涼風冬有雪，\n若無閑事挂心頭，\n便是人間好時節。"
+   }
+  },
+  {
+   "id": "gg-20",
+   "ref": "Gateless Gate, case 20: The person of great strength",
+   "section": "Cases 13–24",
+   "text": "Songyuan said, \"Why can't a person of great strength lift their leg?\" And he said, \"Speaking is not done with the tongue.\"\n\nWumen says: Songyuan has, you could say, emptied out his guts and turned over his belly. It is just that no one takes it up. And even if someone took it up at once, they would be just right to come to me and get a painful beating. Why? To know true gold, look at it in the fire.\n\nThe verse:\nLifting a leg, they kick over the fragrant ocean;\nlowering their head, they look down on the four heavens of meditation.\nThere is no place to put this whole body.\nPlease add a line yourself.",
+   "versions": {
+    "zh": "大力量人\n\n松源和尚云：「大力量人因甚擡脚不起？」又云：「開口不在舌頭上。」\n\n無門曰：松源可謂傾膓倒腹，只是欠人承當。縱饒直下承當，正好來無門處喫痛棒。何故𦗚？要識真金火裏看。\n\n頌曰：\n擡脚踏翻香水海，\n低頭俯視四禪天，\n一箇渾身無處著，\n請續一句！"
+   }
+  },
+  {
+   "id": "gg-21",
+   "ref": "Gateless Gate, case 21: Yunmen's dried dung stick",
+   "section": "Cases 13–24",
+   "text": "A monk asked Yunmen, \"What is Buddha?\"\nYunmen said, \"A dried dung stick.\"\n\nWumen says: Yunmen, you could say, is too poor to provide plain food, and too busy to write a neat hand. At the slightest thing he props up the gate with a dung stick. You can see how the Buddha's teaching rises and falls.\n\nThe verse:\nA flash of lightning,\na spark from a struck stone.\nBlink your eyes,\nand you've missed it.",
+   "versions": {
+    "zh": "雲門屎橛\n\n雲門因僧問：「如何是佛？」門云：「乾屎橛！」\n\n無門曰：雲門可謂家貧難辨素食、事忙不及草書，動便將屎橛來撑門拄戶，佛法興衰可見。\n\n頌曰：\n閃電光、\n擊石火，\n眨得眼，\n已蹉過。"
+   }
+  },
+  {
+   "id": "gg-22",
+   "ref": "Gateless Gate, case 22: Kashyapa's flagpole",
+   "section": "Cases 13–24",
+   "text": "Ananda asked Kashyapa, \"Besides the golden robe, what else did the World-Honored One pass on to you?\"\nKashyapa called, \"Ananda!\"\nAnanda answered, \"Yes?\"\nKashyapa said, \"Take down the flagpole in front of the gate.\"\n\nWumen says: If you can give a turning word here that hits home, you will see that the gathering on Vulture Peak is still in session and has not broken up. If not: the ancient buddha Vipashyin set his mind on this long ago, and to this day has not got the wonder of it.\n\nThe verse:\nHow does the question compare with the answer, which is closer?\nHow many people's eyes have strained over this?\nElder brother calls, younger answers, airing the family shame:\na spring that belongs to neither yin nor yang.",
+   "versions": {
+    "zh": "迦葉剎竿\n\n迦葉因阿難問云：「世尊傳金襴袈裟外別傳何物？」葉喚云：「阿難！」難應：「諾！」葉云：「倒却門前剎竿著。」\n\n無門曰：若向者裏下得一轉語親切，便見靈山一會儼然未散；其或未然，毘婆尸佛早留心，直至而今不得妙。\n\n頌曰：\n問處何如答處親，\n幾人於此眼生筋？\n兄呼弟應揚家醜，\n不屬陰陽別是春。"
+   }
+  },
+  {
+   "id": "gg-23",
+   "ref": "Gateless Gate, case 23: Think neither good nor evil",
+   "section": "Cases 13–24",
+   "text": "The senior monk Ming chased the Sixth Ancestor as far as the Dayu mountains. When the ancestor saw Ming arrive, he threw down the robe and bowl on a rock and said, \"This robe stands for trust. How can it be fought over by force? Take it, if you like.\"\n\nMing tried to lift it, but it was as immovable as a mountain. Hesitating and trembling, Ming said, \"I came for the teaching, not for the robe. Please, brother, teach me.\"\n\nThe ancestor said, \"Think neither good nor evil. At just this moment, what is the original face of the senior monk Ming?\"\n\nAt that moment Ming had a great awakening. Sweat poured from his whole body. Weeping, he bowed and asked, \"Apart from these secret words and secret meanings, is there any further meaning?\"\n\nThe ancestor said, \"What I have told you is not secret. If you turn the light back and look at your own face, the secret is on your side.\"\n\nMing said, \"Although I was among the monks at Huangmei, I never truly saw my own face. Now that you have shown me the way in, I am like someone who drinks water and knows for themselves whether it is cold or warm. From now on you are my teacher.\"\n\nThe ancestor said, \"If that is how it is, then you and I have the same teacher, Huangmei. Take good care of it.\"\n\nWumen says: The Sixth Ancestor, you could say, acted out of urgency, with a grandmother's kindness. It is like peeling a fresh lychee, taking out the stone, and putting it in your mouth: all you have to do is swallow.\n\nThe verse:\nIt can't be described, it can't be drawn,\nit can't be praised: stop trying to get it.\nThe original face has nowhere to hide;\nwhen the world is destroyed, it does not decay.",
+   "versions": {
+    "zh": "不思善惡\n\n六祖因明上座趁至大庾嶺。祖見明至，即擲衣鉢於石上云：「此衣表信，可力爭耶？任君將去。」明遂舉之，如山不動，踟蹰悚慄。明曰：「我來求法，非為衣也，願行者開示。」祖云：「不思善、不思惡，正與麼時，那箇是明上座本來面目？」明當下大悟，遍體汗流，泣淚作禮問曰：「上來密語密意外，還更有意旨否？」祖曰：「我今為汝說者即非密也，汝若返照自己面目，密却在汝邊。」明云：「某甲雖在黃梅隨眾，實未省自己面目，今蒙指授入處，如人飲水冷暖自知。今行者即是某甲師也。」祖云：「汝若如是，則吾與汝同師黃梅，善自護持。」\n\n無門曰：六祖可謂是事出急家、老婆心切。譬如新荔支剝了殼、去了核，送在爾口裏，只要爾嚥一嚥。\n\n頌曰：\n描不成兮畫不就，\n贊不及兮休生受，\n本來面目沒處藏，\n世界壞時渠不朽。"
+   }
+  },
+  {
+   "id": "gg-24",
+   "ref": "Gateless Gate, case 24: Leaving words behind",
+   "section": "Cases 13–24",
+   "text": "A monk asked Fengxue, \"Speech and silence both stray into separation and subtlety. How can I get through without offending either?\"\nFengxue said, \"I always remember Jiangnan in the third month:\nwhere the partridges call, the hundred flowers are fragrant.\"\n\nWumen says: Fengxue's response is like lightning: when he sees the road, he takes it. But what can he do about sitting on the tongues of those who came before? If you can see this clearly, you will have a way out of your own. Leaving behind the samadhi of words, say a line!\n\nThe verse:\nHe doesn't show the bones of his words;\nbefore speaking, he has already handed it over.\nIf you go on chattering,\nknow that you are completely lost.",
+   "versions": {
+    "zh": "離却語言\n\n風穴和尚因僧問：「語默涉離微，如何通不犯？」穴云：「長憶江南三月裏，鷓鴣啼處百花香。」\n\n無門曰：風穴機如掣電，得路便行，爭奈坐前人舌頭不斷？若向者裏見得親切，自有出身之路。且離却語言三昧，道將一句來！\n\n頌曰：\n不露風骨句，\n未語先分付，\n進步口喃喃，\n知君大罔措。"
+   }
+  },
+  {
+   "id": "gg-25",
+   "ref": "Gateless Gate, case 25: Preaching from the third seat",
+   "section": "Cases 25–36",
+   "text": "Yangshan dreamed that he went to the place of Maitreya and was given the third seat. A venerable one struck the sounding block and announced, \"Today the one in the third seat will preach.\" Yangshan rose, struck the block and said, \"The teaching of the Great Vehicle is beyond the four propositions and cuts off the hundred negations. Listen well, listen well!\"\n\nWumen says: Tell me, did he preach or didn't he? Open your mouth and you've lost it. Shut your mouth and you've lost it too. Neither open nor shut, and you are a hundred and eight thousand miles away.\n\nThe verse:\nIn broad daylight, under a blue sky,\nhe tells a dream inside a dream.\nMaking things up, making things up,\nhe fools the whole assembly.",
+   "versions": {
+    "zh": "三座說法\n\n仰山和尚夢見往彌勒所安第三座，有一尊者白槌云：「今日當第三座說法。」山乃起白槌云：「摩訶衍法，離四句、絕百非。諦聽諦聽！」\n\n無門曰：且道是說法不說法？開口即失、閉口又喪，不開不閉，十萬八千。\n\n頌曰：\n白日青天，\n夢中說夢，\n揑怪揑怪，\n誑謼一眾。"
+   }
+  },
+  {
+   "id": "gg-26",
+   "ref": "Gateless Gate, case 26: Two monks roll up the blinds",
+   "section": "Cases 25–36",
+   "text": "Before the midday meal, the monks came to Fayan of Qingliang for instruction. Fayan pointed at the bamboo blinds with his hand. Two monks went over together and rolled them up. Fayan said, \"One gains, one loses.\"\n\nWumen says: Tell me, who gains and who loses? If you have one eye for this, you will know where the National Teacher of Qingliang failed. Even so, beware of weighing it up in terms of gain and loss.\n\nThe verse:\nRolled up, it is bright and clear, open to the great sky,\nbut the great sky still doesn't match our way.\nBetter to let go of even the sky,\nso close and fine that no wind gets through.",
+   "versions": {
+    "zh": "二僧卷簾\n\n清涼大法眼因僧齋前上參，眼以手指簾，時有二僧同去卷簾，眼曰：「一得一失。」\n\n無門曰：且道是誰得誰失？若向者裏著得一隻眼，便知清涼國師敗闕處。然雖如是，切忌向得失裏商量。\n\n頌曰：\n卷起明明徹太空，\n太空猶未合吾宗，\n爭似從空都放下，\n綿綿密密不通風。"
+   }
+  },
+  {
+   "id": "gg-27",
+   "ref": "Gateless Gate, case 27: Not mind, not buddha",
+   "section": "Cases 25–36",
+   "text": "A monk asked Nanquan, \"Is there a teaching that has never been taught to anyone?\"\nNanquan said, \"There is.\"\nThe monk said, \"What is the teaching that has never been taught to anyone?\"\nNanquan said, \"It is not mind, it is not buddha, it is not a thing.\"\n\nWumen says: Asked this one question, Nanquan spent his whole fortune at once, and was left rather the worse for it.\n\nThe verse:\nSaying too much spoils your virtue;\nno words is what truly works.\nEven if the blue sea turns into fields,\nit will never be passed on to you.",
+   "versions": {
+    "zh": "不是心佛\n\n南泉和尚因僧問云：「還有不與人說底法麼？」泉云：「有。」僧云：「如何是不與人說底法？」泉云：「不是心、不是佛、不是物。」\n\n無門曰：南泉被者一問，直得揣盡家私，郎當不少。\n\n頌曰：\n叮嚀損君德，\n無言真有功，\n任從滄海變，\n終不為君通。"
+   }
+  },
+  {
+   "id": "gg-28",
+   "ref": "Gateless Gate, case 28: Longtan blows out the candle",
+   "section": "Cases 25–36",
+   "text": "Deshan came to Longtan for instruction and stayed until late at night. Longtan said, \"It is late. Why don't you go?\" Deshan said goodnight, lifted the blind and went out. Seeing how dark it was outside, he came back and said, \"It's dark outside.\" Longtan lit a paper candle and handed it to him. As Deshan reached for it, Longtan blew it out. At that, Deshan suddenly understood, and bowed.\n\nLongtan said, \"What have you seen?\"\nDeshan said, \"From today on, I will not doubt the words of the old teachers anywhere in the world.\"\n\nThe next day Longtan took the high seat and said, \"Among you there is one fellow with teeth like a forest of swords and a mouth like a bowl of blood. Hit him with a stick and he won't even turn his head. Some day he will stand on a solitary peak and set up my Way there.\"\n\nThen Deshan took out his commentaries on the Diamond Sutra, carried them to the front of the dharma hall, held up a torch and said, \"Exhausting every subtle argument is like putting a single hair into the great sky. Mastering every key to the world is like dropping a single drop of water into a vast canyon.\" And he burned his commentaries, bowed, and left.\n\nWumen says: Before Deshan left his home region, his mind was burning and his mouth was full of arguments. He came south intending to wipe out this teaching of a transmission outside the scriptures. On the road to Lizhou, he asked an old woman to sell him some refreshments. The old woman said, \"Venerable sir, what are those writings in your cart?\"\n\nDeshan said, \"Commentaries on the Diamond Sutra.\"\n\nThe old woman said, \"The sutra says, 'The past mind cannot be grasped, the present mind cannot be grasped, the future mind cannot be grasped.' Which mind does the venerable sir wish to refresh?\"\n\nAt this one question, Deshan's mouth was shut as tight as a carrying pole. Even so, he would not die at the old woman's words. He asked her, \"Is there a teacher near here?\" She said, \"Five miles from here there is the priest Longtan.\"\n\nWhen he reached Longtan, he lost everything he had. You could say his later words did not match his earlier ones. And Longtan was like a parent so fond of a child that they don't see its faults: seeing a little spark of fire in him, he hurriedly poured dirty water over his head and put it out. Seen in a cool light, it is all rather funny.\n\nThe verse:\nHearing the name is not as good as seeing the face;\nseeing the face is not as good as hearing the name.\nHe may have saved his nose,\nbut what about the eyes he lost?",
+   "versions": {
+    "zh": "久響龍潭\n\n龍潭因德山請益抵夜。潭云：「夜深，子何不下去？」山遂珍重，揭簾而出。見外面黑，却回，云：「外面黑。」潭乃點紙燭度與。山擬接，潭便吹滅。山於此忽然有省，便作禮。潭云：「子見箇甚麼道理？」山云：「某甲從今日去，不疑天下老和尚舌頭也。」至明日，龍潭陞堂云：「可中有箇漢，牙如劍樹、口似血盆，一棒打不回頭，他時異日向孤峯頂上立吾道在。」山遂取疏抄，於法堂前將一炬火，提起云：「窮諸玄辨，若一毫致於太虛；竭世樞機，似一滴投於巨壑。」將疏抄便燒，於是禮辭。\n\n無門曰：德山未出關時，心憤憤、口悱悱，得得來南方要滅却教外別傳之旨。及到澧州路上，問婆子買點心，婆云：「大德！車子內是甚麼文字？」山云：「《金剛經》抄疏。」婆云：「只如經中道：『過去心不可得，見在心不可得，未來心不可得。』大德要點那箇心？」德山被者一問，直得口似匾檐。然雖如是，未肯向婆子句下死却，遂問婆子：「近處有甚麼宗師？」婆云：「五里外有龍潭和尚。」及到龍潭，納盡敗闕，可謂是前言不應後語。龍潭大似憐兒不覺醜，見他有些子火種，郎忙將惡水驀頭一澆澆殺，冷地看來一場好笑。\n\n頌曰：\n聞名不如見面，\n見面不如聞名，\n雖然救得鼻孔，\n爭奈瞎却眼睛。"
+   },
+   "note": "The old woman's question is a pun. 點心 means \"refreshments\" (the word later became \"dim sum\"), but its two characters read literally as \"dot the mind\"."
+  },
+  {
+   "id": "gg-29",
+   "ref": "Gateless Gate, case 29: Not the wind, not the flag",
+   "section": "Cases 25–36",
+   "text": "The wind was flapping the temple flag, and two monks were arguing about it. One said, \"The flag is moving.\" The other said, \"The wind is moving.\" They went back and forth and never reached the truth of it. The Sixth Ancestor said, \"It is not the wind moving, and not the flag moving. It is your minds moving, good sirs.\" The two monks were struck with awe.\n\nWumen says: It is not the wind moving, not the flag moving, not the mind moving. Where do you see the ancestor? If you see this clearly, you will know that the two monks bought iron and got gold. The ancestor could not hold back his laughter, and gave the whole thing away.\n\nThe verse:\nWind, flag, mind moving:\nall charged in one indictment.\nHe only knew how to open his mouth,\nand didn't notice his words had fallen flat.",
+   "versions": {
+    "zh": "非風非幡\n\n六祖因風颺剎幡，有二僧對論，一云幡動、一云風動，往復曾未契理。祖云：「不是風動、不是幡動，仁者心動。」二僧悚然。\n\n無門曰：不是風動、不是幡動、不是心動，甚處見祖師？若向者裏見得親切，方知二僧買鐵得金。祖師忍俊不禁，一場漏逗。\n\n頌曰：\n風幡心動，\n一狀領過，\n只知開口，\n不覺話墮。"
+   }
+  },
+  {
+   "id": "gg-30",
+   "ref": "Gateless Gate, case 30: This very mind is buddha",
+   "section": "Cases 25–36",
+   "text": "Damei asked Mazu, \"What is Buddha?\"\nMazu said, \"This very mind is buddha.\"\n\nWumen says: If you can grasp this at once, you wear the Buddha's robe, eat the Buddha's food, speak the Buddha's words and do the Buddha's deeds: you are a buddha. Even so, Damei has led who knows how many people to mistake the mark on the scale for the weight. Don't you know that after saying the word \"buddha\", you should rinse your mouth for three days? If you are the real thing, when you hear \"This very mind is buddha\", you cover your ears and run.\n\nThe verse:\nBlue sky, bright day:\nnever go looking for it.\nTo ask again \"What is it?\"\nis to cry innocence while holding the loot.",
+   "versions": {
+    "zh": "即心即佛\n\n馬祖因大梅問：「如何是佛？」祖云：「即心是佛。」\n\n無門曰：若能直下領略得去，著佛衣、喫佛飯、說佛話、行佛行，即是佛也。然雖如是，大梅引多少人錯認定盤星，爭知道說箇佛字三日漱口？若是箇漢，見說「即心是佛」，掩耳便走。\n\n頌曰：\n青天白日，\n切忌尋覓，\n更問如何？\n抱贜叫屈。"
+   }
+  },
+  {
+   "id": "gg-31",
+   "ref": "Gateless Gate, case 31: Zhaozhou sees through the old woman",
+   "section": "Cases 25–36",
+   "text": "A monk asked an old woman, \"Which way is the road to Mount Tai?\"\nThe old woman said, \"Straight ahead.\"\nWhen the monk had gone three or five steps, the old woman said, \"A fine monk, and off he goes like that too.\"\nLater a monk told Zhaozhou about this. Zhaozhou said, \"Wait, and I'll go and see through this old woman for you.\"\nThe next day he went and asked the same question, and the old woman gave the same answer. Zhaozhou came back and said to the assembly, \"I have seen through the old woman of Mount Tai for you.\"\n\nWumen says: The old woman only knew how to sit in her tent and plan the campaign; she didn't notice the thief getting in. Old Zhaozhou is good at sneaking into the enemy camp and storming the fort, but he has none of the air of a great man. Look closely, and both are at fault. Tell me, where did Zhaozhou see through the old woman?\n\nThe verse:\nThe question was the same,\nand the answer was alike.\nThere is sand in the rice,\nand thorns in the mud.",
+   "versions": {
+    "zh": "趙州勘婆\n\n趙州因僧問婆子：「臺山路向甚處去？」婆云：「驀直去。」僧纔行三五步，婆云：「好箇師僧，又恁麼去。」後有僧舉似州，州云：「待我去與爾勘過這婆子。」明日便去，亦如是問，婆亦如是答。州歸謂眾曰：「臺山婆子，我與爾勘破了也。」\n\n無門曰：婆子只解坐籌帷幄，要且著賊。不知趙州老人善用偷營劫塞之機，又且無大人相。撿點將來，二俱有過。且道那裏是趙州勘破婆子處？\n\n頌曰：\n問既一般，\n答亦相似，\n飯裏有砂，\n泥中有刺。"
+   }
+  },
+  {
+   "id": "gg-32",
+   "ref": "Gateless Gate, case 32: A non-Buddhist questions the Buddha",
+   "section": "Cases 25–36",
+   "text": "A seeker from another school said to the World-Honored One, \"I don't ask about words, and I don't ask about no words.\" The World-Honored One just sat there. The seeker praised him: \"The World-Honored One, in his great compassion, has cleared away the clouds of my confusion and let me enter.\" He bowed and left.\n\nAnanda then asked the Buddha, \"What did that seeker realize, that he praised you and left?\"\nThe World-Honored One said, \"He is like a good horse that runs at the shadow of the whip.\"\n\nWumen says: Ananda was the Buddha's own disciple, yet his understanding was not as good as the outsider's. Tell me, how far apart are the outsider and the Buddha's disciple?\n\nThe verse:\nWalking on a sword's edge,\nrunning over ridges of ice;\nnot taking any steps,\nletting go your hold on the cliff.",
+   "versions": {
+    "zh": "外道問佛\n\n世尊因外道問：「不問有言，不問無言。」世尊據座。外道贊歎云：「世尊大慈大悲，開我迷雲，令我得入。」乃具禮而去。阿難尋問佛：「外道有何所證，贊歎而去？」世尊云：「如世良馬見鞭影而行。」\n\n無門曰：阿難乃佛弟子，宛不如外道見解。且道外道與佛弟子相去多少？\n\n頌曰：\n劍刃上行、\n氷稜上走，\n不涉階梯，\n懸崖撒手。"
+   }
+  },
+  {
+   "id": "gg-33",
+   "ref": "Gateless Gate, case 33: Not mind, not buddha",
+   "section": "Cases 25–36",
+   "text": "A monk asked Mazu, \"What is Buddha?\"\nMazu said, \"Not mind, not buddha.\"\n\nWumen says: If you can see this, your study is complete.\n\nThe verse:\nShow your sword when you meet a swordsman;\ndon't offer your poem unless you meet a poet.\nWhen you talk with people, say only three parts;\nnever give the whole of it.",
+   "versions": {
+    "zh": "非心非佛\n\n馬祖因僧問：「如何是佛？」祖曰：「非心非佛。」\n\n無門曰：若向者裏見得，參學事畢。\n\n頌曰：\n路逢劍客須呈，\n不遇詩人莫献，\n逢人且說三分，\n未可全施一片。"
+   }
+  },
+  {
+   "id": "gg-34",
+   "ref": "Gateless Gate, case 34: Wisdom is not the Way",
+   "section": "Cases 25–36",
+   "text": "Nanquan said, \"Mind is not buddha. Wisdom is not the Way.\"\n\nWumen says: Nanquan, you could say, is old and knows no shame. The moment he opens his stinking mouth, he airs the family's shame in public. Even so, few know how much they owe him.\n\nThe verse:\nWhen the sky clears, the sun comes out;\nwhen the rain falls, the ground gets wet.\nHe has said everything with all his heart,\nbut I'm afraid you won't believe it.",
+   "versions": {
+    "zh": "智不是道\n\n南泉云：「心不是佛，智不是道。」\n\n無門曰：南泉可謂老不識羞，纔開臭口，家醜外揚。然雖如是，知恩者少。\n\n頌曰：\n天晴日頭出，\n雨下地上濕，\n盡情都說了，\n只恐信不及。"
+   }
+  },
+  {
+   "id": "gg-35",
+   "ref": "Gateless Gate, case 35: Qiannu's soul leaves her body",
+   "section": "Cases 25–36",
+   "text": "Wuzu asked a monk, \"Qiannu's soul left her body. Which one was the real one?\"\n\nWumen says: If you can awaken to the real one here, you will know that leaving one shell and entering another is like staying a night at an inn. If not, don't rush about. When earth, water, fire and wind suddenly come apart, you will be like a crab dropped into boiling water, seven hands and eight legs flailing. Don't say then that no one told you.\n\nThe verse:\nThe moon in the clouds is the same;\nthe valleys and mountains are each different.\nBlessings, blessings:\nis it one, or is it two?",
+   "versions": {
+    "zh": "倩女離魂\n\n五祖問僧云：「倩女離魂，那箇是真底？」\n\n無門曰：若向者裏悟得真底，便知出殼入殼如宿旅舍；其或未然，切莫亂走。驀然地水火風一散，如落湯螃蠏七手八脚，那時莫言不道。\n\n頌曰：\n雲月是同、\n溪山各異，\n萬福萬福，\n是一是二。"
+   },
+   "note": "The story behind the case: a girl named Qiannu was promised to one man but loved another. She fell ill and lay at home for years while, at the same time, she ran away with her lover and had children. When she came home, the woman lying sick in bed rose to meet her, and the two became one."
+  },
+  {
+   "id": "gg-36",
+   "ref": "Gateless Gate, case 36: Meeting someone who has the Way",
+   "section": "Cases 25–36",
+   "text": "Wuzu said, \"If you meet someone on the road who has realized the Way, don't greet them with words or with silence. So tell me, how will you greet them?\"\n\nWumen says: If you can meet them rightly here, that is a joy. If not, you must keep your eyes open everywhere.\n\nThe verse:\nMeeting someone on the road who has realized the Way,\ndon't greet them with words or with silence.\nA punch on the jaw, a slap in the face:\nif you get it, you get it.",
+   "versions": {
+    "zh": "路逢達道\n\n五祖曰：「路逢達道人，不將語默對。且道將甚麼對？」\n\n無門曰：若向者裏對得親切，不妨慶快；其或未然，也須一切處著眼。\n\n頌曰：\n路逢達道人，\n不將語默對，\n攔腮劈面拳，\n直下會便會。"
+   }
+  },
+  {
+   "id": "gg-37",
+   "ref": "Gateless Gate, case 37: The cypress tree in the courtyard",
+   "section": "Cases 37–48",
+   "text": "A monk asked Zhaozhou, \"Why did Bodhidharma come from the West?\"\nZhaozhou said, \"The cypress tree in front of the hall.\"\n\nWumen says: If you can see Zhaozhou's answer clearly, there was no Shakyamuni before and there is no Maitreya to come.\n\nThe verse:\nWords do not set out the matter;\nspeech does not meet the moment.\nThose who take the words are lost;\nthose who cling to the phrases go astray.",
+   "versions": {
+    "zh": "庭前柏樹\n\n趙州因僧問：「如何是祖師西來意？」州云：「庭前柏樹子。」\n\n無門曰：若向趙州答處見得親切，前無釋迦、後無彌勒。\n\n頌曰：\n言無展事、\n語不投機，\n承言者喪、\n滯句者迷。"
+   }
+  },
+  {
+   "id": "gg-38",
+   "ref": "Gateless Gate, case 38: A buffalo passes the window",
+   "section": "Cases 37–48",
+   "text": "Wuzu said, \"It is like a water buffalo passing a window. Its head, horns and four legs have all gone past. Why can't its tail get past?\"\n\nWumen says: If you can turn this upside down, have one eye for it, and give a turning word, you can repay the four kindnesses above and help all beings in the three realms below. If not, you must still look after that tail.\n\nThe verse:\nIf it goes past, it falls into a ditch;\nif it turns back, it is ruined.\nThis little tail\nis a very strange thing indeed.",
+   "versions": {
+    "zh": "牛過窓櫺\n\n五祖曰：「譬如水牯牛過窓櫺，頭角四蹄都過了，因甚麼尾巴過不得？」\n\n無門曰：若向者裏顛倒，著得一隻眼、下得一轉語，可以上報四恩、下資三有；其或未然，更須照顧尾巴始得。\n\n頌曰：\n過去墮坑塹，\n回來却被壞，\n者些尾巴子，\n直是甚奇怪。"
+   }
+  },
+  {
+   "id": "gg-39",
+   "ref": "Gateless Gate, case 39: Yunmen: \"You've slipped\"",
+   "section": "Cases 37–48",
+   "text": "A monk began to ask Yunmen, \"The light silently shines over worlds as many as the sands of the Ganges...\" Before he had finished the line, Yunmen broke in: \"Aren't those the words of the scholar Zhang Zhuo?\"\nThe monk said, \"Yes.\"\nYunmen said, \"You've slipped.\"\nLater, Sixin took this up and said, \"Tell me, where did this monk slip?\"\n\nWumen says: If you can see how lofty and dangerous Yunmen's way of acting is here, and why this monk slipped, you are fit to be a teacher of humans and gods. If you don't see it clearly yet, you can't even save yourself.\n\nThe verse:\nA line dropped into a fast stream:\nwhoever is greedy for the bait gets caught.\nThe moment the mouth opens,\nlife is lost.",
+   "versions": {
+    "zh": "雲門話墮\n\n雲門因僧問：「光明寂照遍河沙。」一句未絕，門遽曰：「豈不是張拙秀才語？」僧云：「是。」門云：「話墮也。」後來死心拈云：「且道那裏是者僧話墮處？」\n\n無門曰：若向者裏見得雲門用處孤危，者僧因甚話墮，堪與人天為師；若也未明，自救不了。\n\n頌曰：\n急流垂釣，\n貪餌者著，\n口縫纔開，\n性命喪却。"
+   }
+  },
+  {
+   "id": "gg-40",
+   "ref": "Gateless Gate, case 40: Kicking over the water jar",
+   "section": "Cases 37–48",
+   "text": "Guishan was at first the cook in Baizhang's community. Baizhang was choosing a head for the monastery on Mount Dagui, and invited Guishan and the head monk to make a statement before the assembly; whoever went beyond the ordinary would go. Baizhang took a water jar, set it on the ground and asked, \"You may not call it a water jar. What will you call it?\"\nThe head monk said, \"You can't call it a wooden clog.\"\nThen Baizhang asked Guishan. Guishan kicked over the water jar and walked away.\nBaizhang laughed and said, \"The head monk has lost to the mountain boy.\" And he made Guishan the founding teacher of the new monastery.\n\nWumen says: Guishan was brave for a moment, but he could not leap out of Baizhang's trap. Look closely: he took on the heavy and refused the light. Why? He took off a cook's headband and put on an iron collar.\n\nThe verse:\nTossing aside the bamboo basket and the wooden ladle,\nhe charges straight ahead and cuts through all the talk.\nBaizhang's double barrier cannot hold him;\nfrom the tip of his toe, buddhas come flying out like flax seeds.",
+   "versions": {
+    "zh": "趯倒淨瓶\n\n溈山和尚始在百丈會中充典座，百丈將選大溈主人，乃請同首座對眾下語，出格者可往。百丈遂拈淨瓶置地上，設問云：「不得喚作淨瓶，汝喚作甚麼？」首座乃云：「不可喚作木𣔻也。」百丈却問於山，山乃趯倒淨瓶而去。百丈笑云：「第一座輪却山子也。」因命之為開山。\n\n無門曰：溈山一期之勇，爭奈跳百丈圈圚不出。檢點將來，便重不便輕。何故𦗚？脫得盤頭，擔起鐵枷。\n\n頌曰：\n颺下笟籬并木杓，\n當陽一突絕周遮，\n百丈重關攔不住，\n脚尖趯出佛如麻。"
+   }
+  },
+  {
+   "id": "gg-41",
+   "ref": "Gateless Gate, case 41: Bodhidharma puts the mind at rest",
+   "section": "Cases 37–48",
+   "text": "Bodhidharma sat facing the wall. The Second Ancestor stood in the snow, cut off his arm, and said, \"Your disciple's mind is not at peace. Please, teacher, put it at rest.\"\nBodhidharma said, \"Bring me your mind, and I will put it at rest for you.\"\nThe Second Ancestor said, \"I have looked for the mind, and I cannot find it.\"\nBodhidharma said, \"There. I have put it at rest for you.\"\n\nWumen says: The broken-toothed old foreigner came a hundred thousand miles over the sea on purpose. You could call it raising waves where there is no wind. In the end he got one disciple, and that one was missing a limb. Ha! Xie the fisherman's third son can't read four characters.\n\nThe verse:\nComing from the West, pointing directly:\nall this trouble came from that commission.\nThe one who set the monasteries in an uproar\nturns out to be you.",
+   "versions": {
+    "zh": "達磨安心\n\n達磨面壁，二祖立雪斷臂云：「弟子心未安，乞師安心。」磨云：「將心來與汝安。」祖云：「覓心了不可得。」磨云：「為汝安心竟。」\n\n無門曰：缺齒老胡十萬里航海特特而來，可謂是無風起浪，末後接得一箇門人，又却六根不具。咦！謝三郎不識四字。\n\n頌曰：\n西來直指，\n事因囑起，\n撓聒叢林，\n元來是爾。"
+   },
+   "note": "\"Xie the fisherman's third son can't read four characters\" is a proverb for someone who is illiterate; Wumen is teasing Bodhidharma, who taught that the Way does not rest on words."
+  },
+  {
+   "id": "gg-42",
+   "ref": "Gateless Gate, case 42: The woman comes out of samadhi",
+   "section": "Cases 37–48",
+   "text": "Long ago, Manjushri came to a place where the buddhas had gathered. The buddhas had all gone back to their own lands, except for one woman, sitting close to the Buddha's seat in deep samadhi. Manjushri said to the Buddha, \"Why may this woman sit close to the Buddha, when I may not?\"\nThe Buddha said to Manjushri, \"Just wake this woman and bring her out of samadhi, and ask her yourself.\"\nManjushri walked around the woman three times, snapped his fingers once, lifted her up to the Brahma heaven, and used all his spiritual powers, but he could not bring her out.\nThe World-Honored One said, \"Even a hundred thousand Manjushris could not bring this woman out of her samadhi. Below us, past lands as many as twelve hundred million Ganges sands, there is a bodhisattva named Wangming, Without Light. He can bring her out.\"\nIn a moment, the great being Wangming rose up out of the earth and bowed to the World-Honored One. The World-Honored One told him to go to the woman, and he went in front of her and snapped his fingers once. At that, the woman came out of samadhi.\n\nWumen says: Old Shakyamuni puts on quite a play here, and it is no small thing. Tell me: Manjushri was the teacher of the seven buddhas. Why couldn't he bring the woman out of samadhi? Wangming was a bodhisattva at the very first stage. Why could he? If you see this clearly, then the busy, restless mind of karma is itself the great samadhi of the dragon.\n\nThe verse:\nOne could bring her out, one couldn't:\nboth are free.\nA god's mask and a demon's face:\nthe failure itself is graceful.",
+   "versions": {
+    "zh": "女子出定\n\n世尊昔因文殊至諸佛集處，值諸佛各還本處，惟有一女人，近彼佛坐入於三昧。文殊乃白佛云：「何女人得近佛坐，而我不得？」佛告文殊：「汝但覺此女，令從三昧起，汝自問之。」文殊遶女人三匝鳴指一下，乃托至梵天，盡其神力而不能出。世尊云：「假使百千文殊，亦出此女人定不得。下方過一十二億河沙國土，有罔明菩薩，能出此女人定。」須臾，罔明大士從地湧出，禮拜世尊。世尊勅罔明却至女人前鳴指一下，女人於是從定而出。\n\n無門曰：釋迦老子做者一場雜劇，不通小小。且道文殊是七佛之師，因甚出女人定不得？罔明初地菩薩，為甚却出得？若向者裏見得親切，業識忙忙那伽大定。\n\n頌曰：\n出得出不得，\n渠儂得自由，\n神頭并鬼面，\n敗闕當風流。"
+   },
+   "note": "罔明 (Wangming) means \"without light\" or \"deluded\". Some English versions translate the name as \"Delusion\"."
+  },
+  {
+   "id": "gg-43",
+   "ref": "Gateless Gate, case 43: Shoushan's bamboo staff",
+   "section": "Cases 37–48",
+   "text": "Shoushan held up his short bamboo staff before the assembly and said, \"All of you: if you call this a staff, you are attached to it. If you don't call it a staff, you are going against it. Now tell me, all of you, what will you call it?\"\n\nWumen says: Call it a staff, and you are attached. Don't call it a staff, and you go against it. You may not speak, and you may not stay silent. Speak, quickly, speak!\n\nThe verse:\nHolding up the bamboo staff,\nhe carries out the command that kills and gives life.\nAttachment and refusal chasing each other:\neven buddhas and ancestors beg for their lives.",
+   "versions": {
+    "zh": "首山竹篦\n\n首山和尚拈竹篦示眾云：「汝等諸人，若喚作竹篦則觸，不喚作竹篦則背。汝諸人且道喚作甚麼？」\n\n無門曰：喚作竹篦則觸、不喚作竹篦則背，不得有語、不得無語，速道速道！\n\n頌曰：\n拈起竹篦，\n行殺活令，\n背觸交馳，\n佛祖乞命。"
+   }
+  },
+  {
+   "id": "gg-44",
+   "ref": "Gateless Gate, case 44: Bajiao's staff",
+   "section": "Cases 37–48",
+   "text": "Bajiao said to the assembly, \"If you have a staff, I will give you a staff. If you have no staff, I will take your staff away.\"\n\nWumen says: It helps you across the river when the bridge is down, and walks you home to the village on a moonless night. But if you call it a staff, you go to hell as fast as an arrow.\n\nThe verse:\nThe depths and shallows of every place\nare all in its grasp.\nHolding up the sky and propping up the earth,\nit spreads the way of our school wherever it goes.",
+   "versions": {
+    "zh": "芭蕉拄杖\n\n芭蕉和尚示眾云：「爾有拄杖子，我與爾拄杖子；爾無拄杖子，我奪爾拄杖子。」\n\n無門曰：扶過斷橋水，伴歸無月村，若喚作拄杖，入地獄如箭。\n\n頌曰：\n諸方深與淺，\n都在掌握中，\n撑天并拄地，\n隨處振宗風。"
+   }
+  },
+  {
+   "id": "gg-45",
+   "ref": "Gateless Gate, case 45: Who is that?",
+   "section": "Cases 37–48",
+   "text": "Master Yan of Dongshan said, \"Even Shakyamuni and Maitreya are that one's servants. Tell me, who is that?\"\n\nWumen says: If you can see that one clearly, it is like running into your own father at a crossroads: you don't need to ask anyone else whether it is him or not.\n\nThe verse:\nDon't draw another's bow;\ndon't ride another's horse;\ndon't argue another's faults;\ndon't pry into another's affairs.",
+   "versions": {
+    "zh": "他是阿誰\n\n東山演師祖曰：「釋迦、彌勒猶是他奴，且道他是阿誰？」\n\n無門曰：若也見得他分曉，譬如十字街頭撞見親爺相似，更不須問別人道是與不是。\n\n頌曰：\n他弓莫挽，\n他馬莫騎，\n他非莫辨，\n他事莫知。"
+   }
+  },
+  {
+   "id": "gg-46",
+   "ref": "Gateless Gate, case 46: A step from the top of the pole",
+   "section": "Cases 37–48",
+   "text": "Shishuang said, \"From the top of a hundred-foot pole, how do you take a step?\" And a teacher of old said, \"Someone sitting at the top of a hundred-foot pole has got in, but it is not yet the real thing. From the top of a hundred-foot pole you must take a step: then the worlds in all ten directions appear as your whole body.\"\n\nWumen says: If you can step forward and turn your body around, where would you not be honored? Even so, tell me: from the top of a hundred-foot pole, how do you take a step? Ha!\n\nThe verse:\nBlinding the eye in the forehead,\nmistaking the mark on the scale for the weight:\nthrowing away the body, able to give up life,\none blind person leads a crowd of the blind.",
+   "versions": {
+    "zh": "竿頭進步\n\n石霜和尚云：「百尺竿頭如何進步？」又古德云：「百尺竿頭坐底人，雖然得入未為真，百尺竿頭須進步，十方世界現全身。」\n\n無門曰：進得步、翻得身，更嫌何處不稱尊？然雖如是，且道百尺竿頭如何進步？嗄！\n\n頌曰：\n瞎却頂門眼，\n錯認定盤星，\n𢬵身能捨命，\n一盲引眾盲。"
+   }
+  },
+  {
+   "id": "gg-47",
+   "ref": "Gateless Gate, case 47: Doushuai's three barriers",
+   "section": "Cases 37–48",
+   "text": "Doushuai set up three barriers to test students:\n\"You clear away the weeds and study the mystery only to see your own nature. Right now, venerable one, where is your nature?\nIf you know your own nature, you are free from birth and death. When the light of your eyes goes out, how will you be free?\nIf you are free from birth and death, you know where you go. When the four elements come apart, where will you go?\"\n\nWumen says: If you can give turning words to these three, you will be master wherever you are, and every circumstance will be the teaching. If not: coarse food fills you up quickly, but food chewed well keeps hunger away.\n\nThe verse:\nOne moment of mind sees through endless aeons;\nthe affairs of endless aeons are right now.\nIf right now you see through this one moment,\nyou see through the one who is seeing right now.",
+   "versions": {
+    "zh": "兜率三關\n\n兜率悅和尚設三關問學者：「撥草參玄只圖見性，即今上人性在甚處？識得自性方脫生死，眼光落時作麼生脫？脫得生死便知去處，四大分離向甚處去？」\n\n無門曰：若能下得此三轉語，便可以隨處作主、遇緣即宗；其或未然，麁飡易飽、細嚼難飢。\n\n頌曰：\n一念普觀無量劫，\n無量劫事即如今，\n如今覻破箇一念，\n覻破如今覻底人。"
+   }
+  },
+  {
+   "id": "gg-48",
+   "ref": "Gateless Gate, case 48: Qianfeng's one road",
+   "section": "Cases 37–48",
+   "text": "A monk asked Qianfeng, \"'The blessed ones of the ten directions all take one road to the gate of nirvana.' I wonder, where does that road begin?\"\nQianfeng raised his staff, drew a line in the air and said, \"Here.\"\nLater the monk asked Yunmen about it. Yunmen held up his fan and said, \"This fan leaps up to the thirty-third heaven and bumps the nose of the god Indra. Strike a carp of the eastern sea once with a stick, and the rain pours down as if from a tipped bowl.\"\n\nWumen says: One walks along the bottom of the deepest sea, kicking up dust and dirt. The other stands on the top of the highest mountain, raising white waves that flood the sky. Holding fast and letting go, each lends a hand to hold up the teaching. They are like two camels bumping into each other: there is no one straight in the world. Seen with the true eye, neither of these two old masters knows where the road begins.\n\nThe verse:\nBefore a step is taken, you have already arrived;\nbefore the tongue moves, it has already been said.\nEven if each move is ahead of the moment,\nyou must know there is a way further up.",
+   "versions": {
+    "zh": "乾峯一路\n\n乾峯和尚因僧問：「十方薄伽梵、一路涅槃門。未審路頭在甚麼處？」峯拈起拄杖劃一劃云：「在者裏。」後僧請益雲門，門拈起扇子云：「扇子𨁝跳上三十三天，築著帝釋鼻孔；東海鯉魚打一棒，雨似盆傾。」\n\n無門曰：一人向深深海底行，簸土揚塵；一人於高高山頂立，白浪滔天。把定放行，各出一隻手扶竪宗乘，大似兩箇駞子相撞著，世上應無直底人。正眼觀來，二大老總未識路頭在。\n\n頌曰：\n未舉步時先已到，\n未動舌時先說了，\n直饒著著在機先，\n更須知有向上竅。"
+   }
+  },
+  {
+   "id": "gg-afterword",
+   "ref": "Gateless Gate, Wumen's afterword",
+   "section": "Wumen's afterword",
+   "text": "The buddhas and ancestors' teachings and encounters are set out here like a judge's verdict, according to the confession, with not a word to spare. They have turned over the skull and laid bare the eyes, wanting each of you to take it up directly and not look for it from others. If you are someone who has really traveled, you will know where it lands as soon as you hear it raised. There is no gate to go in by, and no stairs to climb. You swing your arms and walk through the barrier without asking the gatekeeper.\n\nHaven't you heard Xuansha say, \"No gate is the gate of liberation; no intention is the intention of the person of the Way\"? And Baiyun said, \"You clearly know it is just this. Why can't you pass through?\" Talk like this is like smearing red clay on cow's milk. If you have passed through the Gateless Gate, you have already made a fool of me. If you haven't, you have failed yourself.\n\nAs it is said, \"The mind of nirvana is easy to understand; the wisdom of differences is hard to make clear. Make clear the wisdom of differences, and home and country will be at peace.\"\n\nWritten by the monk Wumen Huikai, eighth-generation heir of Yangqi, five days before the end of the summer retreat, 1228.",
+   "versions": {
+    "zh": "從上佛祖垂示機緣，據欵結案，初無剩語。揭翻腦蓋、露出眼睛，肯要諸人直下承當、不從他覓。若是通方上士，纔聞舉著便知落處，了無門戶可入，亦無階級可升，掉臂度關不問關吏。豈不見玄沙道：「無門，解脫之門；無意，道人之意。」又白雲道：「明明知道只是者箇，為甚麼透不過？」恁麼說話，也是赤土搽牛嬭。若透得無門關，早是鈍置無門；若透不得無門關，亦乃辜負自己。所謂：「涅槃心易曉，差別智難明，明得差別智，家國自安寧。」旹紹定改元解制前五日，楊岐八世孫無門比丘慧開謹識。"
+   }
+  }
+ ]
+}

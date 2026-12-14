@@ -27,7 +27,10 @@ export async function showLibrary(view) {
 function versionsNote(t) {
   const names = t.versions.map((v) => v.label);
   return `Each passage can be read in ${names.length} versions: ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}. ` +
-    "Tap the names under a passage to switch. Settings chooses which translation comes first.";
+    "Tap the names under a passage to switch. " +
+    (t.versions.some((v) => v.classic)
+      ? "Settings chooses which translation comes first."
+      : "There is no public domain English translation of this text, so Claude's is the only English one.");
 }
 
 export async function showText(view, id, passageId) {
@@ -52,6 +55,7 @@ export async function showText(view, id, passageId) {
     <p class="muted small">${esc(byline(t))} ·
       <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></p>
     ${t.versions ? `<p class="muted small">${esc(versionsNote(t))}</p>` : ""}
+    ${t.about ? `<p class="muted small">${esc(t.about)}</p>` : ""}
     ${sections.map((s, i) => `
       <details data-i="${i}">
         <summary>${esc(s.name)} <span class="muted small">(${s.items.length})</span></summary>
