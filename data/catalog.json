@@ -23,6 +23,10 @@
     {
       "id": "psalms",
       "name": "Psalms"
+    },
+    {
+      "id": "hebrew-wisdom",
+      "name": "Hebrew wisdom"
     }
   ],
   "texts": [
@@ -201,6 +205,50 @@
       "source": "https://www.gutenberg.org/ebooks/8019",
       "license": "Public domain in the USA (Project Gutenberg)",
       "passages": 2461
+    },
+    {
+      "id": "job",
+      "tradition": "hebrew-wisdom",
+      "title": "Job (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8018",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 1070
+    },
+    {
+      "id": "proverbs",
+      "tradition": "hebrew-wisdom",
+      "title": "Proverbs (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8020",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 915
+    },
+    {
+      "id": "ecclesiastes",
+      "tradition": "hebrew-wisdom",
+      "title": "Ecclesiastes (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8021",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 222
+    },
+    {
+      "id": "avot",
+      "tradition": "hebrew-wisdom",
+      "title": "Pirke Avot (Sayings of the Fathers)",
+      "author": "",
+      "translator": "Joseph I. Gorfinkle",
+      "year": 1913,
+      "source": "https://www.gutenberg.org/ebooks/8547",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 128
     }
   ],
   "pending": []

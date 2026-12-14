@@ -1,6 +1,6 @@
 # Mentors
 
-A small, free app for a daily contemplative practice drawn from the traditions you choose: Stoic, Theravada Buddhist, Ignatian, Taoist, Hindu, and the Psalms. The mentor quotes only from verified public domain texts, and every quotation carries its citation.
+A small, free app for a daily contemplative practice drawn from the traditions you choose: Stoic, Theravada Buddhist, Ignatian, Taoist, Hindu, the Psalms, and Hebrew wisdom (Job, Proverbs, Ecclesiastes and Pirke Avot). The mentor quotes only from verified public domain texts, and every quotation carries its citation.
 
 This is a proof of concept, built step by step.
 
