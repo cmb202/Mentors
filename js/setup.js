@@ -8,6 +8,7 @@ import { getCatalog, getPairings, esc } from "./data.js";
 import { iconHTML } from "./icons.js";
 import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
 import { VOICES } from "./prompt.js";
+import { TRADITIONS } from "./traditions.js";
 import { checkKey } from "./claude.js";
 import { usageSection, wireUsage } from "./usage.js";
 import { dataSections, wireDataSections } from "./transfer.js";
@@ -19,6 +20,12 @@ const DEPTHS = [
 ];
 
 const MAX = 3;
+
+// The setup screen's groups, in order. Each tradition's group is set in js/traditions.js.
+const GROUPS = [
+  { id: "traditions", name: "Traditions" },
+  { id: "literature", name: "Contemplative literature" },
+];
 
 export async function showSetup(view) {
   const [catalog, pairings] = await Promise.all([getCatalog(), getPairings()]);
@@ -37,13 +44,21 @@ export async function showSetup(view) {
 
     <form id="setup">
       <h2>Your traditions <span class="muted small">(choose one to three)</span></h2>
-      <div class="choices" id="traditions">
-        ${catalog.traditions.map((t) => `
-          <label class="choice">
-            <input type="checkbox" name="trad" value="${t.id}"
-              ${current.traditions.includes(t.id) ? "checked" : ""}>
-            ${iconHTML(t.id)}<span>${esc(t.name)}</span>
-          </label>`).join("")}
+      <div id="traditions">
+        ${GROUPS.map((g) => {
+          const members = catalog.traditions.filter((t) => (TRADITIONS[t.id]?.group || "traditions") === g.id);
+          return members.length ? `
+            <h3 class="group-title">${esc(g.name)}</h3>
+            <div class="choices">
+              ${members.map((t) => `
+                <label class="choice">
+                  <input type="checkbox" name="trad" value="${t.id}"
+                    ${current.traditions.includes(t.id) ? "checked" : ""}>
+                  ${iconHTML(t.id)}<span>${esc(t.name)}${TRADITIONS[t.id]?.question
+                    ? `<span class="muted small block">${esc(TRADITIONS[t.id].question)}</span>` : ""}</span>
+                </label>`).join("")}
+            </div>` : "";
+        }).join("")}
       </div>
       <p class="muted small" id="trad-count"></p>
 
