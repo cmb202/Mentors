@@ -18,6 +18,7 @@ Plain HTML, CSS and JavaScript, with no build step. What's in this folder is exa
 ```
 index.html             the page itself
 css/style.css          the look: neutral paper tone, serif only for passages
+fonts/                 Source Serif 4 (passages) and Source Sans 3 (everything else), kept here, not loaded from Google
 js/app.js              decides which screen to show
 js/intro.js            the opening animation: the owl draws in, then blinks
 js/owl-mark.js         the header owl's occasional blink
