@@ -4,8 +4,8 @@
 // "Close the day" offers to update the running summary of past
 // conversations; if a day is left open, the next morning asks about it.
 
-import { getCatalog, getText, getThemes, dailyIds, esc } from "./data.js";
-import { getMentor, getSummary, saveSummary, getConversation, saveConversation, getLastDifferentView, saveLastDifferentView,
+import { getCatalog, getText, getThemes, dailyIds, esc, firstVersion, versionText, versionCredit } from "./data.js";
+import { getSettings, getMentor, getSummary, saveSummary, getConversation, saveConversation, getLastDifferentView, saveLastDifferentView,
   getRecentThemes, saveRecentTheme } from "./store.js";
 import { todayString, pickRandom, readingAt } from "./readings.js";
 import { ask, stream } from "./claude.js";
@@ -33,14 +33,23 @@ function differentAllowed(settings) {
 // ---------- Passages the mentor can see ----------
 
 // A reading in the shape the mentor sees: id, citation, title, exact words.
+// For a text with versions (js/data.js), the words are the version the
+// person sees first, so the mentor quotes what is on their screen; alt
+// holds every version, for the switch on the passage card.
 export async function quotable({ textId, passageId }) {
   const t = await getText(textId);
   const i = t.passages.findIndex((p) => p.id === passageId);
   if (i < 0) return null;
   const r = readingAt(t, i);
+  const shown = firstVersion(t, getSettings());
+  const words = (v) => r.items.map((p) => versionText(t, p, v)).join("\n\n");
   return {
-    id: passageId, textId, passageId, ref: r.ref, title: t.title, translator: t.translator,
-    tradition: t.tradition, text: r.items.map((p) => p.text).join("\n\n"), reading: r, t,
+    id: passageId, textId, passageId, ref: r.ref, title: t.title,
+    translator: shown ? versionCredit(t, shown) : t.translator,
+    tradition: t.tradition, text: words(shown), reading: r, t,
+    shown,
+    alt: t.versions ? Object.fromEntries(t.versions.map((v) => [v.id, words(v.id)])) : null,
+    notes: r.items.filter((p) => p.note).map((p) => `${p.ref}: ${p.note}`),
   };
 }
 

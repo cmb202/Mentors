@@ -1,14 +1,18 @@
-// Small line drawings for the six traditions, in the owl's style:
+// Small line drawings for the eight traditions, in the owl's style:
 // one grey line weight, rounded ends, no fill.
 //
 //   Stoic      laurel        Taoist   flowing water
 //   Theravada  lotus         Hindu    oil lamp (diya)
 //   Ignatian   flame         Psalms   lyre
+//   Confucian  bell with a wooden clapper (Analects 3.24: "Heaven is going
+//              to use your Master as its wooden-tongued bell")
+//   Hebrew wisdom  scroll
 //
 // iconHTML("stoic") gives the drawing to put in a page. Each one moves a
 // little now and then (see js/icon-motion.js and the end of css/style.css):
 // the laurel and lotus sway, the flame swells, the water flows, the lamp
-// flickers, and the lyre's strings tremble.
+// flickers, the bell swings and its clapper strikes, the lyre's strings
+// tremble, and the scroll's lines are read again, one after another.
 
 // A leaf: a pointed oval from (x, y), length len, turned by angle degrees.
 const leaf = (x, y, angle, len = 4.2, w = 1.1) =>
@@ -66,6 +70,18 @@ const DRAWINGS = {
       <path d="M23 6.4L23.6 5.6"/>
     </g>`,
 
+  confucian: `
+    <g class="ring">
+      <path d="M12 2.5V5.2"/>
+      <path d="M10.2 2.5H13.8"/>
+      <path d="M6.6 17.2C6.8 10.6 8.6 5.2 12 5.2C15.4 5.2 17.2 10.6 17.4 17.2"/>
+      <path d="M4.6 17.2H19.4"/>
+      <g class="clapper">
+        <path d="M12 8.8V18.6"/>
+        <path d="M10.9 18.6H13.1V21H10.9Z"/>
+      </g>
+    </g>`,
+
   psalms: `
     <path d="M8.4 20C5 18.6 3.8 14.4 5.2 10.6C6.2 8 7.4 6.6 6.8 4.8C6.4 3.7 5.2 3.5 4.6 4.2"/>
     <path d="M15.6 20C19 18.6 20.2 14.4 18.8 10.6C17.8 8 16.6 6.6 17.2 4.8C17.6 3.7 18.8 3.5 19.4 4.2"/>
@@ -83,6 +99,15 @@ const DRAWINGS = {
       <animate attributeName="d" begin="indefinite" dur="1.3s" fill="remove" data-delay="0.25"
         values="M14.4 9.2Q14.4 14.6 14.4 20;M14.4 9.2Q13.1 14.6 14.4 20;M14.4 9.2Q15.6 14.6 14.4 20;M14.4 9.2Q13.4 14.6 14.4 20;M14.4 9.2Q15.2 14.6 14.4 20;M14.4 9.2Q13.8 14.6 14.4 20;M14.4 9.2Q14.8 14.6 14.4 20;M14.4 9.2Q14.2 14.6 14.4 20;M14.4 9.2Q14.4 14.6 14.4 20"/>
     </path>`,
+
+  "hebrew-wisdom": `
+    <path d="M7 5.5H17"/>
+    <path d="M7 18.5H17"/>
+    <rect x="4" y="3.5" width="3" height="17" rx="1.5"/>
+    <rect x="17" y="3.5" width="3" height="17" rx="1.5"/>
+    <path class="read" pathLength="10" d="M9.5 9H14.5"/>
+    <path class="read r2" pathLength="10" d="M9.5 12H14.5"/>
+    <path class="read r3" pathLength="10" d="M9.5 15H13"/>`,
 };
 
 // The two times of day on the home screen, in the same style.

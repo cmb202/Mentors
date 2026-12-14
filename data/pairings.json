@@ -3,5 +3,9 @@
   {"traditions": ["stoic", "taoist"], "note": "Effort and yielding, in tension"},
   {"traditions": ["theravada", "hindu"], "note": "Two Indian paths on self, action and letting go"},
   {"traditions": ["ignatian", "psalms"], "note": "A prayerful pair: the Exercises draw constantly on the Psalms"},
-  {"traditions": ["stoic", "hindu"], "note": "Duty without attachment to outcome, from two directions"}
+  {"traditions": ["psalms", "hebrew-wisdom"], "note": "Prayer and wisdom from ancient Israel, lament beside Job's protest"},
+  {"traditions": ["stoic", "hebrew-wisdom"], "note": "Brevity of life and doing your part: Marcus beside Ecclesiastes and Avot"},
+  {"traditions": ["stoic", "hindu"], "note": "Duty without attachment to outcome, from two directions"},
+  {"traditions": ["confucian", "stoic"], "note": "Duty in your roles, and daily self-examination"},
+  {"traditions": ["confucian", "taoist"], "note": "Two Chinese ways in tension: cultivation and yielding"}
 ]

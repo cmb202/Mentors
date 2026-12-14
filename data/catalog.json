@@ -21,8 +21,16 @@
       "name": "Hindu"
     },
     {
+      "id": "confucian",
+      "name": "Confucian"
+    },
+    {
       "id": "psalms",
       "name": "Psalms"
+    },
+    {
+      "id": "hebrew-wisdom",
+      "name": "Hebrew wisdom"
     }
   ],
   "texts": [
@@ -192,6 +200,39 @@
       "passages": 175
     },
     {
+      "id": "analects",
+      "tradition": "confucian",
+      "title": "Analects",
+      "author": "Confucius and his disciples",
+      "translator": "Claude",
+      "year": 2026,
+      "translation": "Claude's translation from the Chinese",
+      "source": "https://www.gutenberg.org/ebooks/4094",
+      "license": "Chinese text and Legge's translation public domain in the USA (Project Gutenberg #4094); Claude's translation made for this app",
+      "versions": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "label": "Claude's translation from the Chinese"
+        },
+        {
+          "id": "legge",
+          "name": "Legge",
+          "label": "James Legge's translation (1861)",
+          "translator": "James Legge",
+          "year": 1861,
+          "classic": true
+        },
+        {
+          "id": "zh",
+          "name": "中文",
+          "label": "The original Chinese",
+          "lang": "zh-Hant"
+        }
+      ],
+      "passages": 499
+    },
+    {
       "id": "psalms",
       "tradition": "psalms",
       "title": "Psalms (King James Version)",
@@ -201,6 +242,50 @@
       "source": "https://www.gutenberg.org/ebooks/8019",
       "license": "Public domain in the USA (Project Gutenberg)",
       "passages": 2461
+    },
+    {
+      "id": "job",
+      "tradition": "hebrew-wisdom",
+      "title": "Job (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8018",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 1070
+    },
+    {
+      "id": "proverbs",
+      "tradition": "hebrew-wisdom",
+      "title": "Proverbs (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8020",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 915
+    },
+    {
+      "id": "ecclesiastes",
+      "tradition": "hebrew-wisdom",
+      "title": "Ecclesiastes (King James Version)",
+      "author": "",
+      "translator": "King James translators",
+      "year": 1611,
+      "source": "https://www.gutenberg.org/ebooks/8021",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 222
+    },
+    {
+      "id": "avot",
+      "tradition": "hebrew-wisdom",
+      "title": "Pirke Avot (Sayings of the Fathers)",
+      "author": "",
+      "translator": "Joseph I. Gorfinkle",
+      "year": 1913,
+      "source": "https://www.gutenberg.org/ebooks/8547",
+      "license": "Public domain in the USA (Project Gutenberg)",
+      "passages": 128
     }
   ],
   "pending": []

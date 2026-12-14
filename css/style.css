@@ -131,6 +131,25 @@ summary { cursor: pointer; padding: 0.7rem 0; font-weight: 500; }
 .cite { font-size: 0.8rem; color: var(--muted); }
 .cite a { color: var(--muted); text-decoration: underline; }
 
+/* Texts with more than one version (js/data.js): a row of small tabs under
+   the words, the one showing underlined, and a note where the translations
+   differ. The original Chinese reads a little larger and with more air. */
+.passage-text[lang^="zh"] { font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif; font-size: 1.15rem; line-height: 1.9; letter-spacing: 0.04em; }
+.version-switch { display: flex; gap: 0.25rem; margin: 0 0 0.45rem; }
+.version-switch button {
+  color: var(--muted);
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+}
+.version-switch button:first-child { padding-left: 0; }
+.version-switch button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.version-note { border: none; margin: 0 0 0.45rem; color: var(--muted); }
+.version-note summary { padding: 0.1rem 0; font-weight: 400; font-size: 0.8rem; }
+.version-note p { margin: 0.25rem 0 0.4rem; }
+
 /* Buttons */
 button {
   font: inherit;
@@ -370,7 +389,38 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
   12%, 40%, 70% { opacity: 0; }
   26%, 55% { opacity: 1; }
 }
+/* Bell: it swings from its handle, and the wooden clapper swings a beat behind. */
+.trad-confucian .ring { transform-box: view-box; transform-origin: 12px 2.5px; }
+.trad-confucian .clapper { transform-box: view-box; transform-origin: 12px 8.8px; }
+.trad-icon.move .ring { animation: icon-ring 2.4s ease-in-out; }
+.trad-icon.move .clapper { animation: icon-clapper 2.4s ease-in-out; }
+@keyframes icon-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(10deg); }
+  45% { transform: rotate(-8deg); }
+  65% { transform: rotate(4deg); }
+  82% { transform: rotate(-2deg); }
+}
+@keyframes icon-clapper {
+  0%, 100% { transform: rotate(0); }
+  28% { transform: rotate(-14deg); }
+  52% { transform: rotate(12deg); }
+  72% { transform: rotate(-5deg); }
+  88% { transform: rotate(2deg); }
+}
+
 /* (The lyre strings' tremble lives in js/icons.js.) */
+
+/* Scroll: its lines fade and are written in again, one after another. */
+.trad-hebrew-wisdom .read { stroke-dasharray: 10 10; stroke-dashoffset: 0; }
+.trad-icon.move .read { animation: icon-read 2.2s ease-in-out both; }
+.trad-icon.move .r2 { animation-delay: 0.15s; }
+.trad-icon.move .r3 { animation-delay: 0.3s; }
+@keyframes icon-read {
+  0%, 100% { stroke-dashoffset: 0; }
+  35% { stroke-dashoffset: 10; }
+  45% { stroke-dashoffset: 10; }
+}
 
 /* ---------- Morning and evening icons at the top of Today ---------- */
 

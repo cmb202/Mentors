@@ -10,7 +10,7 @@
 //
 // Each screen lives in its own file in this folder.
 
-import { esc } from "./data.js";
+import { esc, wireVersionSwitches } from "./data.js";
 import { getSettings } from "./store.js";
 import { showHome } from "./home.js";
 import { showSetup } from "./setup.js";
@@ -34,5 +34,6 @@ async function route() {
   }
 }
 
+wireVersionSwitches();
 window.addEventListener("hashchange", route);
 route();

@@ -1,6 +1,6 @@
 # Mentors
 
-A small, free app for a daily contemplative practice drawn from the traditions you choose: Stoic, Theravada Buddhist, Ignatian, Taoist, Hindu, and the Psalms. The mentor quotes only from verified public domain texts, and every quotation carries its citation.
+A small, free app for a daily contemplative practice drawn from the traditions you choose: Stoic, Theravada Buddhist, Ignatian, Taoist, Hindu, Confucian, the Psalms, and Hebrew wisdom (Job, Proverbs, Ecclesiastes and Pirke Avot). The mentor quotes only from verified public domain texts, and every quotation carries its citation.
 
 This is a proof of concept, built step by step.
 
@@ -40,10 +40,11 @@ js/data.js             loading the texts, and small shared helpers
 data/pairings.json     the suggested tradition pairings shown at setup
 data/catalog.json      the list of traditions and texts
 data/texts/*.json      each text, split into numbered passages with citations
-data/daily.json       the passages marked as able to stand alone as a daily reading
+data/daily.json        the passages marked as able to stand alone as a daily reading
 data/themes.json       the daily passages sorted into about 20 themes, for theme-matched pairs
 tools/build_texts.py   downloads the texts and builds data/
 tools/build_themes.py  sorts the daily passages into themes (rerun after adding texts)
+sources/analects-*.md  Claude's translation of the Analects, and where it differs from Legge's
 ```
 
 ## Conversations and your API key
@@ -55,6 +56,10 @@ Each day, the app picks a theme (one that hasn't come up in the last week), then
 ## Where the texts come from
 
 `tools/build_texts.py` downloads each text from Project Gutenberg, removes the publisher's front and back matter and the translators' own footnotes and commentary, and splits what's left into passages. Then it checks every passage against the source to confirm that it's the translator's own words, in order. If anything doesn't match, it prints a warning.
+
+### Claude's translations
+
+Where Claude has translated a text itself (so far, the Confucian Analects), the translation was made once, reviewed, and stored in `sources/` like any other text; nothing is translated live. Each passage keeps three versions: Claude's translation, the classic public domain translation (Legge's, 1861) and the original Chinese. A switch under the passage changes between them, and Settings chooses which translation comes first. `sources/analects-notes.md` lists the passages where Claude's and Legge's translations differ in meaning; each note shows under its passage. Claude's text is in `sources/analects-claude.md`: edit a passage there and rebuild.
 
 To rebuild the library:
 
