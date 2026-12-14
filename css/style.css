@@ -411,6 +411,17 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 
 /* (The lyre strings' tremble lives in js/icons.js.) */
 
+/* Scroll: its lines fade and are written in again, one after another. */
+.trad-hebrew-wisdom .read { stroke-dasharray: 10 10; stroke-dashoffset: 0; }
+.trad-icon.move .read { animation: icon-read 2.2s ease-in-out both; }
+.trad-icon.move .r2 { animation-delay: 0.15s; }
+.trad-icon.move .r3 { animation-delay: 0.3s; }
+@keyframes icon-read {
+  0%, 100% { stroke-dashoffset: 0; }
+  35% { stroke-dashoffset: 10; }
+  45% { stroke-dashoffset: 10; }
+}
+
 /* ---------- Morning and evening icons at the top of Today ---------- */
 
 .times-title { text-align: center; margin: 0.5rem 0 0.25rem; }

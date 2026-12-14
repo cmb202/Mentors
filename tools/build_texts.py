@@ -175,17 +175,59 @@ def tao_te_ching(body):
     return out
 
 
-def psalms(body):
-    out = []
-    for para in paragraphs(body.split("\n")):
-        m = re.match(r"19:(\d{3}):(\d{3}) ", para[0])
-        if not m:
+def kjv(book, name, prefix, chapter_word="Chapter"):
+    """Parse one book of Gutenberg's KJV, where each verse starts "BB:CCC:VVV "."""
+    def parse(body):
+        out = []
+        for para in paragraphs(body.split("\n")):
+            m = re.match(rf"{book}:(\d{{3}}):(\d{{3}}) ", para[0])
+            if not m:
+                continue
+            c, v = int(m.group(1)), int(m.group(2))
+            para[0] = para[0][m.end():]
+            text = clean(" ".join(l.strip() for l in para))
+            out.append({"id": f"{prefix}-{c}-{v}", "ref": f"{name} {c}:{v}",
+                        "section": f"{name} {c}" if chapter_word == "Psalm" else f"{name}, Chapter {c}",
+                        "text": text})
+        return out
+    return parse
+
+psalms = kjv(19, "Psalm", "ps", chapter_word="Psalm")
+job = kjv(18, "Job", "job")
+proverbs = kjv(20, "Proverbs", "prov")
+ecclesiastes = kjv(21, "Ecclesiastes", "eccl")
+
+
+LITURGY = ("Rabbi Chanania, the son of Akashia", "All Israel have a portion",
+           "The sages taught")   # the last introduces Chapter VI
+
+def avot(body):
+    """Gorfinkle's Pirke Avot: six chapters of numbered sayings. The
+    translator's notes are indented and left out; his note numbers, such
+    as (4), are removed by clean()."""
+    start = body.index("\nCHAPTER I\n")
+    end = body.index("TRANSCRIPTION NOTES", start)
+    out, chapter = [], 0
+    for para in paragraphs(body[start:end].split("\n")):
+        first = para[0]
+        if first.startswith(" "):
+            continue                       # a translator's note
+        m = re.match(r"CHAPTER ([IVX]+)$", first.strip())
+        if m:
+            chapter = roman(m.group(1))
             continue
-        p, v = int(m.group(1)), int(m.group(2))
-        para[0] = para[0][m.end():]
-        text = clean(" ".join(l.strip() for l in para))
-        out.append({"id": f"ps-{p}-{v}", "ref": f"Psalm {p}:{v}",
-                    "section": f"Psalm {p}", "text": text})
+        if first.isupper():
+            continue                       # Chapter VI's title
+        text = clean(" ".join(l.strip() for l in para)).replace("?.", "?")  # "what am I? (33)."
+        # Chapter VI sometimes runs two sayings into one paragraph ("... 11. Whatsoever").
+        parts = re.split(r"(?:^|\s)(\d{1,2})\. (?=[A-Z])", text)
+        lead = parts[0].strip()
+        if lead and out and not lead.startswith(LITURGY):
+            out[-1]["text"] += " " + lead      # a saying that runs on into a second paragraph
+        # The lines read before and after every chapter in the liturgy are left out.
+        for n, t in zip(parts[1::2], parts[2::2]):
+            out.append({"id": f"avot-{chapter}-{n}", "ref": f"Pirke Avot {chapter}:{n}",
+                        "section": f"Chapter {chapter}", "text": t.strip()})
     return out
 
 
@@ -904,6 +946,7 @@ TRADITIONS = [
     {"id": "hindu", "name": "Hindu"},
     {"id": "confucian", "name": "Confucian"},
     {"id": "psalms", "name": "Psalms"},
+    {"id": "hebrew-wisdom", "name": "Hebrew wisdom"},
 ]
 
 TEXTS = [
@@ -919,6 +962,10 @@ TEXTS = [
     ("gita", "hindu", "Bhagavad Gita (The Song Celestial)", "", "Edwin Arnold", 1885, 2388, gita),
     ("upanishads", "hindu", "The Upanishads (Isa, Katha, Kena)", "", "Swami Paramananda", 1919, 3283, upanishads),
     ("psalms", "psalms", "Psalms (King James Version)", "", "King James translators", 1611, 8019, psalms),
+    ("job", "hebrew-wisdom", "Job (King James Version)", "", "King James translators", 1611, 8018, job),
+    ("proverbs", "hebrew-wisdom", "Proverbs (King James Version)", "", "King James translators", 1611, 8020, proverbs),
+    ("ecclesiastes", "hebrew-wisdom", "Ecclesiastes (King James Version)", "", "King James translators", 1611, 8021, ecclesiastes),
+    ("avot", "hebrew-wisdom", "Pirke Avot (Sayings of the Fathers)", "", "Joseph I. Gorfinkle", 1913, 8547, avot),
 ]
 
 PENDING = []   # texts still to come appear in the library as "coming soon"

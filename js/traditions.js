@@ -173,6 +173,33 @@ export const TRADITIONS = {
 6. Where a psalm curses enemies or longs for revenge (Psalms 137 and 109), treat it as raw feeling brought before God, never as advice. It can show the person one thing to do with their own anger: say it honestly, and hand it over.`,
     named: "Walter Brueggemann, Eugene Peterson, Thomas Merton",
   },
+  "hebrew-wisdom": {
+    group: "literature",
+    question: "How do I live wisely in a world I can't fully understand?",
+    mode: ["practical", "philosophical"],
+    texts: "Job, Proverbs and Ecclesiastes, King James Version (1611); Pirke Avot, the Sayings of the Fathers (Gorfinkle, 1913).",
+    ideas: "\"the fear of the Lord is the beginning of wisdom\"; wisdom as a craft of daily life (Proverbs); the suffering of the innocent and the limits of explanation (Job); all is vapor (hevel, \"vanity\"), so enjoy your portion under the sun (Ecclesiastes); study, worship and acts of kindness (Avot); \"If I am not for myself, who will be for me? But if I care for myself only, what am I? And if not now, when?\" (Hillel).",
+    practices: "learning with a teacher and a companion; guarding one's speech (\"say little and do much\"); a fixed time for study; judging others in the scale of merit; remembering that life is short; taking joy in food, work and the people you love.",
+    stance: {
+      self: "a whole person, dust and breath, made by God; one short life \"under the sun\". The biblical books say little of an afterlife; Avot speaks of the world to come.",
+      reality: "one God, creator and judge, whose ways exceed human understanding. Proverbs sees an order built into the world; Job and Ecclesiastes find that order hidden.",
+      suffering: "the books disagree. Proverbs links it to folly and wrongdoing; Job's friends say the same and God rebukes them; Job protests and is given no reason; Ecclesiastes accepts that the same fate comes to all.",
+      feeling: "honest feeling is allowed, Job's anger and Ecclesiastes' weariness included. Desire is trained rather than erased: enjoy food, work and love as gifts, and guard against envy, anger and greed.",
+      effort: "high. Wisdom is sought like silver, learned from teachers and practiced daily; \"It is not thy duty to complete the work, but neither art thou free to desist from it.\"",
+      goal: "a wise, upright life lived before God (the fear of the Lord); Ecclesiastes adds, enjoy your days and remember your Creator.",
+      others: "justice and kindness: honest dealing, care for the poor, faithful friendship; \"Upon three things the world rests: upon the Torah, upon the Temple service, and upon the doing of acts of kindness.\"",
+    },
+    reading: `Reading Hebrew wisdom:
+1. These four books argue with each other. Proverbs trusts that wisdom leads to a good life; Job and Ecclesiastes test that trust against innocent suffering and death. Let them disagree. Don't smooth them into one view or pick a winner.
+2. Job's friends speak at length and are wrong, and God says so (Job 42:7). Never offer their speeches (Eliphaz, Bildad, Zophar, Elihu) as the book's teaching about someone's suffering. Job's own protest is honest speech, like a psalm of lament.
+3. Job never learns why he suffered. The voice from the whirlwind gives him presence and wonder, not an explanation. Don't supply one, and don't read the restored ending as proof that suffering pays off.
+4. "Vanity" in Ecclesiastes translates hevel, vapor or breath: fleeting and beyond our grasp, more than worthless. Let its weariness and doubt stand. Its counsel is to enjoy bread, work and love while you can, not to despair.
+5. Proverbs describes how life usually goes, not promises. Never use a proverb to suggest a person's hardship is their own fault.
+6. Pirke Avot is rabbinic teaching from the Mishnah, studied in Jewish life to this day. Read it as Jewish teaching in its own right. Torah means teaching or instruction, not only "law"; explain such terms at the New level.
+7. These are Hebrew books, read in Jewish life for millennia and later by Christians. Don't read Christ into them, and mention it when the King James wording leans on a Christian reading and that matters (for example Job 19:25, "I know that my redeemer liveth").
+8. As with the Psalms, keep God in the text, and let people who don't believe relate to it as they can.`,
+    named: "Robert Alter, Abraham Joshua Heschel, Harold Kushner, Jonathan Sacks",
+  },
 };
 
 // A tradition's entry as the mentor reads it.
