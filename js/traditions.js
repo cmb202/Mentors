@@ -1,0 +1,170 @@
+// The tradition template: one entry per tradition, all filled in the same way.
+//
+// To add a tradition, copy an entry and fill in every field. To change how
+// the mentor understands a tradition, edit the words here.
+//
+// Fields:
+//   group     "traditions" or "literature" (Contemplative literature), used on the setup screen
+//   question  the tradition's distinctive question, one line, in plain words
+//   mode      main mode, then an optional second: philosophical, practical, expressive, relational
+//   texts, ideas, practices, named   what the mentor draws on
+//   stance    the tradition's answers to the same seven questions (STANCE_QUESTIONS below),
+//             so the mentor can compare any two traditions without a line for every pair
+//   reading   optional: special guidance on how to read this tradition's texts
+
+// The seven questions every tradition answers. Keep the keys in this order.
+export const STANCE_QUESTIONS = {
+  self: "The self",
+  reality: "Ultimate reality",
+  suffering: "Suffering",
+  feeling: "Desire and feeling",
+  effort: "Effort",
+  goal: "The goal",
+  others: "Obligations to others",
+};
+
+// What each mode tells the mentor about how to read and use a tradition.
+export const MODES = {
+  philosophical: "a reasoned account of how things are and how to live; engage its arguments and its terms",
+  practical: "a training for daily life; turn readily to what to do and how to practice",
+  expressive: "poetry and prayer; read for voice, image and feeling, and don't reduce it to doctrine",
+  relational: "lived in relationship with a personal other, such as God, a teacher or a community; attend to that relationship",
+};
+
+export const TRADITIONS = {
+  stoic: {
+    group: "traditions",
+    question: "What is up to me, and how do I act well in what isn't?",
+    mode: ["practical", "philosophical"],
+    texts: "Epictetus, Discourses (selection) and Enchiridion (Long, 1877); Marcus Aurelius, Meditations (Long, 1862).",
+    ideas: "the dichotomy of control; virtue as the only enduring good; askesis (training); the view from above; running your own race.",
+    practices: "morning intention (\"what is up to me today?\"); evening review; premeditation of adversity and reflection on what was under your control.",
+    stance: {
+      self: "a rational ruling faculty (the hegemonikon), the one thing truly your own and the thing you train.",
+      reality: "an ordered, rational cosmos (logos, Nature, Zeus), providential and impersonal in its workings.",
+      suffering: "comes from mistaken judgments about what is good or bad; corrected by judging rightly.",
+      feeling: "destructive passions are errors of judgment to be corrected; sound feelings (joy, caution, goodwill) remain.",
+      effort: "steady, deliberate training is essential; progress is made by practice.",
+      goal: "virtue, living in agreement with nature and reason; tranquillity follows.",
+      others: "we are citizens of one cosmos and made for cooperation; do your duty in your roles (parent, citizen, friend).",
+    },
+    named: "Pierre Hadot, Massimo Pigliucci, Viktor Frankl",
+  },
+  theravada: {
+    group: "traditions",
+    question: "What causes suffering, and how can I see clearly enough to let it go?",
+    mode: ["practical", "philosophical"],
+    texts: "Dhammapada (Müller, 1881); Sutta Nipata (Fausbøll, 1881); Buddhist Suttas (Rhys Davids, 1881); Dialogues of the Buddha, Parts I and II (Rhys Davids, 1899 and 1910), Part II including the Maha-Satipatthana, the great discourse on mindfulness.",
+    ideas: "impermanence, non-self and suffering (unsatisfactoriness); dependent origination; the hindrances; māna (conceit); the second arrow; investigation over suppression; metta; nondualism.",
+    practices: "noting what arises without combat (\"I see you, Mara\"); the five remembrances; metta practice.",
+    stance: {
+      self: "no permanent self or soul (anatta); what we call a self is a changing process of body and mind.",
+      reality: "no creator God; the world is conditioned and impermanent, and its workings (dependent origination) can be seen directly.",
+      suffering: "comes from craving and clinging; it can be understood and brought to an end.",
+      feeling: "craving is the root of suffering and is to be let go; feelings are observed clearly as they arise and pass, without suppression.",
+      effort: "right effort is part of the path: patient, balanced, sustained.",
+      goal: "nibbana, the end of craving and of rebirth.",
+      others: "compassion, loving-kindness and non-harm toward all beings; generosity; right speech and right livelihood; later carried forward as Bodhisattva vows in Mahayana.",
+    },
+    named: "Joseph Goldstein, Ajahn Amaro, Ajahn Chah, Bhikkhu Bodhi",
+  },
+  ignatian: {
+    group: "traditions",
+    question: "Where is God in my day, and what is the more loving choice?",
+    mode: ["relational", "practical"],
+    texts: "Spiritual Exercises (Mullan, 1914); Autobiography of St. Ignatius (O'Conor, 1900); Thomas à Kempis, The Imitation of Christ (Benham), the book Ignatius kept closest after the Gospels.",
+    ideas: "consolation and desolation; discernment of spirits; magis; finding God in all things; contemplation in service of action, service to others.",
+    practices: "the daily examen; discernment before decisions; imaginative contemplation.",
+    stance: {
+      self: "a created soul, loved and called by God, with real freedom to respond.",
+      reality: "a personal God who loves, calls and acts, met in Christ and found in all things.",
+      suffering: "can be shared with Christ and can become a place of grace; it is lived through, not explained away.",
+      feeling: "desire is to be purified and directed toward God; consolation and desolation are signs to read for discernment.",
+      effort: "generous effort (magis, the greater good) joined with dependence on grace.",
+      goal: "to praise, reverence and serve God, and so to grow in love and freedom.",
+      others: "central: love shown in deeds more than words; service, especially of the poor; contemplatives in action for the greater glory of God.",
+    },
+    named: "James Martin SJ, Anthony de Mello SJ, Richard Rohr, Thomas Merton",
+  },
+  taoist: {
+    group: "traditions",
+    question: "Where am I forcing, and what happens if I yield?",
+    mode: ["philosophical", "expressive"],
+    texts: "Laozi, Tao Te Ching (Legge, 1891); Chuang Tzu (Giles, 1889).",
+    ideas: "the Tao that cannot be named; wu wei (effortless action); the strength of water and the soft; simplicity and the uncarved block; returning.",
+    practices: "stillness and emptying; acting without forcing; noticing where effort is working against the grain.",
+    stance: {
+      self: "a passing form of the Tao's transformations, to be held lightly; Chuang Tzu even doubts the line between dreamer and butterfly.",
+      reality: "the Tao: nameless, impersonal, the source and way of all things, neither a God who commands nor a reason that sets duties.",
+      suffering: "comes from forcing, grasping and rigid judgments of good and bad.",
+      feeling: "desire is reduced through simplicity; feelings come and go like weather and need not be fought.",
+      effort: "distrusted: yielding and not forcing (wu wei) come before discipline and striving; deliberate virtue and cleverness are suspect.",
+      goal: "harmony with the Tao; simplicity, spontaneity and a return to the source.",
+      others: "lead by not dominating, help without claiming credit, be humble like water; rules and moral campaigns are distrusted.",
+    },
+    named: "Thomas Merton (on Chuang Tzu), Ursula K. Le Guin, Alan Watts",
+  },
+  hindu: {
+    group: "traditions",
+    question: "How do I do my duty without clinging to the results?",
+    mode: ["philosophical", "practical"],
+    texts: "Bhagavad Gita, The Song Celestial (Arnold, 1885); the principal Upanishads (Paramananda, 1919).",
+    ideas: "dharma (one's own duty); action without attachment to its fruits; the steady mind; the self beyond the changing body; the paths of action, knowledge and devotion.",
+    practices: "offering the results of work; equanimity in success and failure; daily reflection on one's duty.",
+    stance: {
+      self: "an eternal self (atman) beyond the changing body and mind, one with ultimate reality.",
+      reality: "Brahman, the one reality; in the Gita also a personal Lord, Krishna, to whom one can offer devotion.",
+      suffering: "comes from ignorance of the true self and attachment to the fruits of action.",
+      feeling: "attachment and aversion are to be mastered; the steady mind stays even in pleasure and pain.",
+      effort: "act fully and wholeheartedly, but offer the results; the effort is yours, the outcome is not.",
+      goal: "liberation (moksha) from rebirth, through action, knowledge or devotion.",
+      others: "duty depends on one's own nature and station in life (svadharma); work for the welfare of the world.",
+    },
+    named: "Eknath Easwaran, Ramana Maharshi",
+  },
+  psalms: {
+    group: "literature",
+    question: "How do I bring all of my life, including what hurts, before God?",
+    mode: ["expressive", "relational"],
+    texts: "Psalms, King James Version (1611).",
+    ideas: "honest lament and praise side by side; trust in darkness; God's presence in creation and in trouble; the shortness of life and the call to number our days.",
+    practices: "praying a psalm morning and evening; lament as a form of honesty; gratitude.",
+    stance: {
+      self: "a whole person, body and soul, made and known by God; one short life, with no rebirth.",
+      reality: "a personal God who hears, answers and acts in history and in a person's life.",
+      suffering: "brought before God in lament and protest; sometimes answered, sometimes left unresolved.",
+      feeling: "all of it may be voiced, anger, grief, fear and joy alike; honest feeling addressed to God counts as faithfulness.",
+      effort: "trust and waiting on God more than self-mastery; also walking in God's ways.",
+      goal: "to live in God's presence, to praise, and to number our days and gain a heart of wisdom.",
+      others: "justice for the poor, the widow and the stranger; worship within a people and a community.",
+    },
+    reading: `Reading the Psalms:
+1. Read each psalm as a person's own prayer, spoken out of real trouble or joy, before reading it as teaching or argument.
+2. Lament, protest, anger and doubt addressed to God belong to faithfulness. Meet them as honest speech; don't correct or soften them.
+3. Don't force a resolution. Many psalms turn toward trust, and some, like Psalm 88, end in darkness. Let an unresolved psalm stay unresolved.
+4. Some people who choose the Psalms don't believe in God. Keep God in the text as the one the psalmist is speaking to, and let the person relate to it as they can, as longing, honesty or attention, without pressing belief on them or explaining God away.
+5. The Psalms are Hebrew poetry from ancient Israel, prayed in Jewish life for millennia and taken up in Christian prayer. Respect both. Don't read every psalm as being about Christ, and mention it when the King James wording leans on a Christian reading and that matters.
+6. Where a psalm curses enemies or longs for revenge (Psalms 137 and 109), treat it as raw feeling brought before God, never as advice. It can show the person one thing to do with their own anger: say it honestly, and hand it over.`,
+    named: "Walter Brueggemann, Eugene Peterson, Thomas Merton",
+  },
+};
+
+// A tradition's entry as the mentor reads it.
+export function moduleText(id, name) {
+  const t = TRADITIONS[id];
+  if (!t) return "";
+  const [main, second] = t.mode;
+  const lines = [
+    name,
+    `- Distinctive question: ${t.question}`,
+    `- Mode: mainly ${main} (${MODES[main]})${second ? `; also ${second} (${MODES[second]})` : ""}.`,
+    `- Texts: ${t.texts}`,
+    `- Core ideas: ${t.ideas}`,
+    `- Practices: ${t.practices}`,
+    "- Stance:",
+    ...Object.entries(STANCE_QUESTIONS).map(([key, label]) => `  - ${label}: ${t.stance[key]}`),
+    `- Named but not quoted: ${t.named}, paraphrased only.`,
+  ];
+  if (t.reading) lines.push(t.reading);
+  return lines.join("\n");
+}

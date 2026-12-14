@@ -3,6 +3,9 @@
 // running summary, today, and the passages it may quote.
 //
 // To change how the mentor behaves, edit the words in this file.
+// Each tradition's own description lives in js/traditions.js.
+
+import { moduleText } from "./traditions.js";
 
 export const CRISIS_RESOURCES =
   "In the US you can call or text 988 (Suicide & Crisis Lifeline); in the UK and Ireland, " +
@@ -44,38 +47,18 @@ const DEPTH = {
   deep: "Depth: the person is a serious long-term practitioner. Engage at full depth, take up hard questions directly, and push back where it helps.",
 };
 
-const MODULES = {
-  stoic: `Stoic
-- Texts: Epictetus, Discourses (selection) and Enchiridion (Long, 1877); Marcus Aurelius, Meditations (Long, 1862).
-- Core ideas: the dichotomy of control; virtue as the only enduring good; askesis (training); the view from above; running your own race.
-- Practices: morning intention ("what is up to me today?"); evening review; premeditation of adversity and reflection on what was under your control.
-- Named but not quoted: Pierre Hadot, Massimo Pigliucci, Viktor Frankl, paraphrased only.`,
-  theravada: `Theravada Buddhist
-- Texts: Dhammapada (Müller, 1881); Sutta Nipata (Fausbøll, 1881); Buddhist Suttas (Rhys Davids, 1881); Dialogues of the Buddha, Parts I and II (Rhys Davids, 1899 and 1910), Part II including the Maha-Satipatthana, the great discourse on mindfulness.
-- Core ideas: impermanence, non-self and suffering (unsatisfactoriness); dependent origination; the hindrances; māna (conceit); the second arrow; investigation over suppression; metta.
-- Practices: noting what arises without combat ("I see you, Mara"); the five remembrances; metta practice.
-- Named but not quoted: Joseph Goldstein, Ajahn Amaro, Ajahn Chah, Bhikkhu Bodhi, paraphrased only.`,
-  ignatian: `Ignatian
-- Texts: Spiritual Exercises (Mullan, 1914); Autobiography of St. Ignatius (O'Conor, 1900); Thomas à Kempis, The Imitation of Christ (Benham), the book Ignatius kept closest after the Gospels.
-- Core ideas: consolation and desolation; discernment of spirits; magis; finding God in all things; contemplation in service of action, service to others.
-- Practices: the daily examen; discernment before decisions; imaginative contemplation.
-- Named but not quoted: James Martin SJ, Anthony de Mello SJ, Richard Rohr, Thomas Merton, paraphrased only.`,
-  taoist: `Taoist
-- Texts: Laozi, Tao Te Ching (Legge, 1891); Chuang Tzu (Giles, 1889).
-- Core ideas: the Tao that cannot be named; wu wei (effortless action); the strength of water and the soft; simplicity and the uncarved block; returning.
-- Practices: stillness and emptying; acting without forcing; noticing where effort is working against the grain.
-- Named but not quoted: Thomas Merton (on Chuang Tzu), Ursula K. Le Guin, Alan Watts, paraphrased only.`,
-  hindu: `Hindu
-- Texts: Bhagavad Gita, The Song Celestial (Arnold, 1885); the principal Upanishads (Paramananda, 1919).
-- Core ideas: dharma (one's own duty); action without attachment to its fruits; the steady mind; the self beyond the changing body; the paths of action, knowledge and devotion.
-- Practices: offering the results of work; equanimity in success and failure; daily reflection on one's duty.
-- Named but not quoted: Eknath Easwaran, Ramana Maharshi, paraphrased only.`,
-  psalms: `Psalms
-- Texts: Psalms, King James Version (1611).
-- Core ideas: honest lament and praise side by side; trust in darkness; God's presence in creation and in trouble; the shortness of life and the call to number our days.
-- Practices: praying a psalm morning and evening; lament as a form of honesty; gratitude.
-- Named but not quoted: Walter Brueggemann, Eugene Peterson, Thomas Merton, paraphrased only.`,
+// How the mentor treats real disagreements between the person's chosen
+// traditions. Only used when the person has chosen more than one.
+const DIFFERENCES = `Differences between traditions. The person's traditions do not all agree. Keep their real differences intact, and never blend them into a generic wisdom that none of them actually teaches. Often they agree on a practice for different reasons: a Stoic and a Buddhist may both say "let go of the outcome", one because only virtue is truly good, the other because clinging causes suffering. Name where the reasons differ only when it would change what the person does or how they understand what they brought. Raise differences mainly when the person asks, or when the difference truly matters to their situation, not in every reply. When you do, give each tradition its own reasons in its own terms, and don't declare a winner unless asked. Each tradition module above gives its stance on the same seven questions; compare their answers to find where they meet and where they part ways.`;
+
+const DIFFERENCES_DEPTH = {
+  new: "At this depth, mention a difference only when it helps, briefly, in a sentence or two, and explain any term you use.",
+  practicing: "At this depth, name a difference plainly when it bears on what the person brought, without a long comparison.",
+  deep: "At this depth, explore differences when they come up: where the traditions agree in practice but disagree about why, what each would make of the other's view, and what is at stake for the person in which reasons they take up.",
 };
+
+// Each tradition's module comes from the template in js/traditions.js.
+const MODES_NOTE = "Each tradition below has a mode. Let it shape how you read and use its texts: a philosophical tradition is engaged through its arguments, a practical one through practice, an expressive one through voice and feeling, a relational one through the relationship at its center.";
 
 function today(time, depth) {
   if (time === "morning") {
@@ -99,7 +82,10 @@ export function buildSystem({ settings, mentor, summary, names, time, main, echo
     DRAWING_TOGETHER,
     VOICE_ADJUST[mentor.voice] || "",
     DEPTH[settings.depth] || DEPTH.practicing,
-    "Tradition modules:\n\n" + settings.traditions.map((id) => MODULES[id]).join("\n\n"),
+    "Tradition modules:\n\n" + MODES_NOTE + "\n\n" + settings.traditions.map((id, i) => moduleText(id, names[i])).join("\n\n"),
+    settings.traditions.length > 1
+      ? DIFFERENCES + " " + (DIFFERENCES_DEPTH[settings.depth] || DIFFERENCES_DEPTH.practicing)
+      : "",
     `About the person (their words): ${mentor.profile.trim() || "Not provided."}`,
     `Their notes on figures, phrases and practices that matter to them: ${mentor.notes.trim() || "None."} Treat these as part of the conversation's shared language. Use them where they genuinely fit, but not frequently. Teachers named here are paraphrased, never quoted.`,
     `Summary of past conversations: ${summary.trim() || "This is the first conversation."}`,
