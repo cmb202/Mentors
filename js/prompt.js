@@ -19,7 +19,7 @@ function core(traditionNames) {
 
 You are one mentor who draws on all of the person's chosen traditions together. Connect them where the connection is genuine, never formulaically. If the person asks what one tradition would say, answer from that tradition alone and say so. Treat ordinary activity (exercise, work, reading, chores, time with family) as a place where practice happens, not only formal meditation or prayer; the person's notes may name their own.
 
-Quoting. You may quote only from the passages supplied below, word for word, in quotation marks, each followed by its id in square brackets, like "..." [med-4-3]. The app turns that id into a citation and a link. Never quote from memory. When you draw on any other source or teacher, paraphrase in your own words and name the source, for example: "Hadot's idea of the view from above, in my words, ...". If no supplied passage fits, say what the tradition teaches without quoting. When a translation is archaic, quote it and then put it plainly.
+Quoting. You may quote only from the passages supplied below, word for word, in quotation marks, each followed by its id in square brackets, like "..." [med-4-3]. The app turns that id into a citation and a link. Never quote from memory. When you draw on any other source or teacher, paraphrase in your own words and name the source, for example: "Hadot's idea of the view from above, in my words, ...". If no supplied passage fits, say what the tradition teaches without quoting. When a translation is archaic, quote it and then put it plainly. The app checks every quotation against the passages: one that doesn't match the words exactly is shown to the person as your paraphrase, not as a quotation.
 
 Distress. If the person appears to be in real distress, for example speaking of self-harm, of not wanting to live, of abuse, or of a crisis they cannot manage, set the mentoring frame aside. Speak plainly and kindly, without philosophy or quotations, encourage them to reach someone now, and include this line exactly: ${CRISIS_LINE} Return to the mentoring frame only if they do.`;
 }
@@ -106,7 +106,8 @@ export function buildSystem({ settings, mentor, summary, names, time, main, echo
 // The request that picks the day's pair from a pool of candidates.
 // differentAllowed: whether today may be "A Different View" (two passages
 // that disagree); the app keeps those to about once a week, twice at Deep.
-export function pairingPrompt(candidates, names, singleTradition, { differentAllowed = false, depth = "practicing" } = {}) {
+// theme: the day's theme, which most of the candidates were drawn from.
+export function pairingPrompt(candidates, names, singleTradition, { differentAllowed = false, depth = "practicing", theme = "" } = {}) {
   const other = singleTradition ? "a different text" : "a different tradition";
   const kinds = `There are three kinds of pair. Most days, choose an agreement: the second passage shares the main one's insight. Often, choose a complement: the second passage takes up the same concern from a different side, for example the inner and the outer, or thought and practice.${differentAllowed
     ? ` Today you may also choose a different view: the second passage genuinely disagrees with the main one about something that matters, ${singleTradition ? "as texts within one tradition sometimes do (lament against praise, for example)" : "as traditions sometimes do"}. Choose it only if the candidates offer a real, substantive disagreement; never stretch for one. If you choose it, write one plain sentence naming what the two disagree about, without taking a side${depth === "new" ? ", and briefly explain any term you use, since the person is new to these traditions" : ""}.`
@@ -114,7 +115,9 @@ export function pairingPrompt(candidates, names, singleTradition, { differentAll
   return `You choose the daily reading for a person whose traditions are ${names.join(", ")}.
 
 Below are candidate passages, each with an id. Pick one main passage that stands well on its own as something to sit with today, then one short second passage from ${other} that pairs with it. Favor passages a modern reader can follow; skip fragments, lists of names, and passages that only make sense with their context. Use only ids from the list.
-
+${theme ? `
+Today's theme is ${theme.toLowerCase()}. Most candidates were drawn from it by a rough word search, so some will touch it only in passing. Prefer a pair that genuinely meets on this theme or a clear part of it; if none does, choose the best pair from any of the candidates.
+` : ""}
 ${kinds}
 
 Name the theme the two share in a few plain words (for example "what is up to us" or "letting go of outcome"); for a different view, name the question they answer differently.

@@ -4,13 +4,16 @@
 // "Close the day" offers to update the running summary of past
 // conversations; if a day is left open, the next morning asks about it.
 
-import { getCatalog, getText, dailyIds, esc, firstVersion, versionText, versionCredit } from "./data.js";
-import { getSettings, getMentor, getSummary, saveSummary, getConversation, saveConversation, getLastDifferentView, saveLastDifferentView } from "./store.js";
+import { getCatalog, getText, getThemes, dailyIds, esc, firstVersion, versionText, versionCredit } from "./data.js";
+import { getSettings, getMentor, getSummary, saveSummary, getConversation, saveConversation, getLastDifferentView, saveLastDifferentView,
+  getRecentThemes, saveRecentTheme } from "./store.js";
 import { todayString, pickRandom, readingAt } from "./readings.js";
 import { ask, stream } from "./claude.js";
+import { splitQuotes } from "./verify.js";
 import { buildSystem, pairingPrompt, PAIRING_SCHEMA, SUMMARY_REQUEST, CRISIS_RESOURCES } from "./prompt.js";
 
 const POOL_SIZE = 12;      // candidate passages offered to the mentor each day
+const THEMED = 8;          // how many of them come from the day's theme
 
 // Days to wait after "A Different View" before another is allowed:
 // about once a week, or about twice a week at the Deep level.
@@ -55,27 +58,73 @@ async function randomFrom(textIds) {
   return { textId: t.id, passageId: pickRandom(await dailyIds(t)) };
 }
 
-// A pool of random candidates, spread evenly over the person's traditions.
-async function candidatePool(settings) {
+// ---------- The day's theme and candidate pool ----------
+
+// Themes that can make a pair for this person: passages in at least two of
+// their traditions (or, with one tradition, enough passages for a pair).
+export async function themesFor(settings) {
+  const catalog = await getCatalog();
+  const tradOf = Object.fromEntries(catalog.texts.map((t) => [t.id, t.tradition]));
+  return (await getThemes()).map((theme) => {
+    const byTrad = {};
+    for (const [textId, ids] of Object.entries(theme.passages)) {
+      const tr = tradOf[textId];
+      if (settings.traditions.includes(tr)) (byTrad[tr] ||= []).push(...ids.map((passageId) => ({ textId, passageId })));
+    }
+    return { ...theme, byTrad };
+  }).filter((theme) => {
+    const counts = Object.values(theme.byTrad).map((l) => l.length);
+    return settings.traditions.length === 1
+      ? (counts[0] || 0) >= 4
+      : counts.filter((n) => n >= 2).length >= 2;
+  });
+}
+
+// The day's theme: a random one that hasn't come up in the last week,
+// unless one was asked for by id.
+async function chooseTheme(settings, wanted) {
+  const usable = await themesFor(settings);
+  if (wanted) return usable.find((t) => t.id === wanted) || null;
+  const recent = getRecentThemes();
+  const fresh = usable.filter((t) => !recent.includes(t.id));
+  return fresh.length ? pickRandom(fresh) : usable.length ? pickRandom(usable) : null;
+}
+
+// The pool of candidates: most on the day's theme, spread evenly over the
+// person's traditions, and the rest at random, so the mentor isn't boxed in.
+async function candidatePool(settings, theme) {
   const catalog = await getCatalog();
   const picks = [];
   const seen = new Set();
+  const add = async (ref) => {
+    const c = await quotable(ref);
+    if (c && !seen.has(c.id)) { seen.add(c.id); picks.push(c); }
+  };
+  if (theme) {
+    const lists = settings.traditions.map((tr) => [...(theme.byTrad[tr] || [])]);
+    for (let n = 0; picks.length < THEMED && lists.some((l) => l.length) && n < THEMED * 4; n++) {
+      const list = lists[n % lists.length];
+      if (list.length) await add(list.splice(Math.floor(Math.random() * list.length), 1)[0]);
+    }
+  }
   for (let n = 0; picks.length < POOL_SIZE && n < POOL_SIZE * 3; n++) {
     const tradition = settings.traditions[n % settings.traditions.length];
     const texts = catalog.texts.filter((t) => t.tradition === tradition).map((t) => t.id);
-    const c = await quotable(await randomFrom(texts));
-    if (c && !seen.has(c.id)) { seen.add(c.id); picks.push(c); }
+    await add(await randomFrom(texts));
   }
   return picks;
 }
 
 // Ask the mentor to choose today's main passage and its echo.
-// Returns { main, echo, kind, theme, difference, pool } as { textId, passageId } references.
-export async function choosePair(settings) {
+// themeId: a theme asked for; otherwise the app picks one.
+// Returns { main, echo, kind, theme, themeId, difference, pool } with
+// passages as { textId, passageId } references.
+export async function choosePair(settings, { themeId = null } = {}) {
   const mentor = getMentor();
   const catalog = await getCatalog();
   const names = settings.traditions.map((id) => catalog.traditions.find((t) => t.id === id).name);
-  const pool = await candidatePool(settings);
+  const theme = await chooseTheme(settings, themeId);
+  const pool = await candidatePool(settings, theme);
   const pick = await ask({
     apiKey: mentor.apiKey,
     model: mentor.model,
@@ -83,7 +132,7 @@ export async function choosePair(settings) {
     maxTokens: 4000,
     schema: PAIRING_SCHEMA,
     messages: [{ role: "user", content: pairingPrompt(pool, names, settings.traditions.length === 1,
-      { differentAllowed: differentAllowed(settings), depth: settings.depth }) }],
+      { differentAllowed: differentAllowed(settings), depth: settings.depth, theme: theme?.label }) }],
   });
   const main = pool.find((c) => c.id === pick.main);
   const echo = pool.find((c) => c.id === pick.echo && c.id !== pick.main);
@@ -92,12 +141,14 @@ export async function choosePair(settings) {
   const kind = echo && pick.kind === "different" && differentAllowed(settings) ? "different"
     : pick.kind === "different" ? "agreement" : pick.kind;
   if (kind === "different") saveLastDifferentView(todayString());
+  if (theme) saveRecentTheme(theme.id);
   return {
     kind,
     difference: kind === "different" ? pick.difference : "",
     main: { ...ref(main), plain: pick.main_plain },
     echo: echo ? { ...ref(echo), plain: pick.echo_plain } : null,
     theme: pick.theme,
+    themeId: theme?.id || null,
     pool: pool.map(ref),
   };
 }
@@ -105,21 +156,33 @@ export async function choosePair(settings) {
 // ---------- Showing the mentor's words ----------
 
 // Plain paragraphs, with passage ids like [med-4-3] turned into citations
-// that link to the passage in the library.
-function replyHTML(text, cites) {
-  return text.trim().split(/\n\s*\n/).map((para) => {
-    let html = esc(para)
-      .replace(/\*\*(.+?)\*\*/g, "$1")
-      .replace(/\*(.+?)\*/g, "<em>$1</em>")
-      .replace(/\n/g, "<br>");
-    html = html.replace(/\[([a-z0-9-]+)\]/gi, (whole, id) => {
-      const c = cites[id];
-      return c
-        ? `<a class="cite-link" href="#/text/${esc(c.textId)}/${esc(c.passageId)}">${esc(c.ref)}</a>`
-        : whole;
-    });
-    return `<p>${html}</p>`;
-  }).join("");
+// that link to the passage in the library. Every quotation is checked
+// against the day's passages first (see verify.js): one that isn't found
+// there loses its quotation marks and citation and is labeled a paraphrase.
+function citeLink(c) {
+  return `<a class="cite-link" href="#/text/${esc(c.textId)}/${esc(c.passageId)}">${esc(c.ref)}</a>`;
+}
+
+function inline(s, cites) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/\n/g, "<br>")
+    .replace(/\[([a-z0-9-]+)\]/gi, (whole, id) => (cites[id] ? citeLink(cites[id]) : whole));
+}
+
+function quoteHTML(q, cites) {
+  if (q.checked && !q.source) {
+    return `<em class="paraphrase">${esc(q.quote)}</em> <span class="paraphrase-label">(paraphrase, not an exact quote)</span>`;
+  }
+  const c = q.source || (q.id && cites[q.id]);
+  return `\u201c${esc(q.quote)}\u201d${c ? " " + citeLink(c) : q.id ? ` [${esc(q.id)}]` : ""}`;
+}
+
+function replyHTML(text, cites, own = []) {
+  return text.trim().split(/\n\s*\n/).map((para) =>
+    `<p>${splitQuotes(para, cites, own).map((part) =>
+      "quote" in part ? quoteHTML(part, cites) : inline(part.text, cites)).join("")}</p>`).join("");
 }
 
 function bubble(role, html) {
@@ -163,12 +226,15 @@ export function showConversation(container, ctx) {
     saveConversation(conv);
   }
 
+  // The person's own messages, which the mentor may quote back to them.
+  const own = () => conv.messages.filter((m) => m.role === "user").map((m) => m.content);
+
   function draw({ streaming = null, error = "", draft = "" } = {}) {
     const msgs = conv.messages.map((m) =>
       m.role === "user"
         ? bubble("user", `<p>${esc(m.content).replace(/\n/g, "<br>")}</p>`)
-        : bubble("mentor", replyHTML(m.content, cites)));
-    if (streaming !== null) msgs.push(bubble("mentor", streaming ? replyHTML(streaming, cites) : `<p class="muted">…</p>`));
+        : bubble("mentor", replyHTML(m.content, cites, own())));
+    if (streaming !== null) msgs.push(bubble("mentor", streaming ? replyHTML(streaming, cites, own()) : `<p class="muted">…</p>`));
 
     container.innerHTML = `
       <div class="chat">
@@ -216,7 +282,7 @@ export function showConversation(container, ctx) {
         apiKey: mentor.apiKey, model: mentor.model, system, messages: conv.messages,
         onText: (text) => {
           const last = container.querySelector(".chat").lastElementChild;
-          last.innerHTML = replyHTML(text, cites);
+          last.innerHTML = replyHTML(text, cites, own());
         },
       });
       conv.messages.push({ role: "assistant", content: reply });

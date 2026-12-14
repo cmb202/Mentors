@@ -466,3 +466,21 @@ h1 .trad-icon { width: 1.4em; height: 1.4em; vertical-align: -0.3em; margin-righ
 #key-msg:empty { display: none; }
 details.sent-where { border: 0; border-left: 3px solid var(--rule); padding-left: 0.9rem; margin: 0.8rem 0; }
 details.sent-where summary { padding: 0.2rem 0; }
+
+/* A quotation the app couldn't find in the stored texts (js/verify.js):
+   shown as the mentor's paraphrase, not as a quotation. */
+.paraphrase { font-style: italic; }
+.paraphrase-label { font-size: 0.8rem; color: var(--muted); }
+
+/* "On a theme…": asks for a passage pair on a chosen theme. Looks like the
+   "Another passage" button beside it. */
+#theme-pick {
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  width: 9.5rem;
+}

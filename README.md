@@ -26,6 +26,7 @@ img/owl-mark.svg       the same owl with heavier lines, for the header
 img/owl-180.png        the owl as a home-screen icon
 js/home.js             the home screen: prompts, the day's passage and echo, the mentor
 js/mentor.js           the daily pairing and the day's conversation
+js/verify.js           checks the mentor's quotations against the stored texts
 js/prompt.js           the mentor's instructions, from the mentor template
 js/claude.js           sending requests to Claude with your own API key
 js/usage.js            "Cost so far" in Settings: a rough cost estimate from the usage Anthropic reports
@@ -40,7 +41,9 @@ data/pairings.json     the suggested tradition pairings shown at setup
 data/catalog.json      the list of traditions and texts
 data/texts/*.json      each text, split into numbered passages with citations
 data/daily.json        the passages marked as able to stand alone as a daily reading
+data/themes.json       the daily passages sorted into about 20 themes, for theme-matched pairs
 tools/build_texts.py   downloads the texts and builds data/
+tools/build_themes.py  sorts the daily passages into themes (rerun after adding texts)
 sources/analects-*.md  Claude's translation of the Analects, and where it differs from Legge's
 ```
 
@@ -48,7 +51,7 @@ sources/analects-*.md  Claude's translation of the Analects, and where it differ
 
 The mentor runs on Claude, using an API key you create with Anthropic and paste into Settings. The key, your profile, notes, conversations and summary are stored in your browser only. Requests go straight from your browser to Anthropic; there is no server in between. Settings checks a new key with Anthropic before saving it, and backup files and QR codes leave the key out unless you tick "Include my API key". A Content Security Policy in `index.html` lets the page run only its own code and send data only to Anthropic. Without a key, the app still shows a random daily passage from your traditions.
 
-Each day, the app offers the mentor twelve random passages from your traditions, and it picks a main passage and an echo on the same theme. Those passages are the only words it may quote; everything else is paraphrased and named. Its quotations become links to the passage in the library.
+Each day, the app picks a theme (one that hasn't come up in the last week), then offers the mentor twelve passages from your traditions: eight on that theme, spread across your traditions, and four at random. The mentor picks a main passage and an echo. "On a theme…" next to "Another passage" asks for a pair on a theme you choose. Those passages are the only words the mentor may quote; everything else is paraphrased and named. The app checks every quotation of three words or more against them (in any stored translation): a match becomes a link to the passage in the library, and anything else loses its quotation marks and is labeled "paraphrase, not an exact quote".
 
 ## Where the texts come from
 

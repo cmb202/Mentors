@@ -34,6 +34,14 @@ export async function dailyIds(t) {
   return ids && ids.length ? ids : t.passages.map((p) => p.id);
 }
 
+// The daily passages sorted into themes (data/themes.json, made by
+// tools/build_themes.py), so each day's pool can lean toward one theme.
+let themes = null;
+export async function getThemes() {
+  if (!themes) themes = await loadJSON("data/themes.json").then((d) => d.themes).catch(() => []);
+  return themes;
+}
+
 export async function getText(id) {
   if (!textCache[id]) textCache[id] = await loadJSON(`data/texts/${id}.json`);
   return textCache[id];

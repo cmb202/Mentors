@@ -12,7 +12,7 @@ import { iconHTML, timeIconHTML } from "./icons.js";
 import { getCatalog, getText, dailyIds, esc, passageHTML } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
-import { choosePair, quotable, showConversation } from "./mentor.js";
+import { choosePair, quotable, showConversation, themesFor } from "./mentor.js";
 
 const PROMPTS = {
   morning: { title: "Morning Intention", question: "What's ahead today? How will you meet it?",
@@ -68,7 +68,12 @@ function likelyTime(d = new Date()) {
 
 // A random reading from the user's traditions (used before there's an API
 // key, or if the mentor can't be reached).
-async function randomRef(settings) {
+async function randomRef(settings, themeId = null) {
+  if (themeId) {
+    const theme = (await themesFor(settings)).find((t) => t.id === themeId);
+    const refs = theme ? Object.values(theme.byTrad).flat() : [];
+    if (refs.length) return pickRandom(refs);
+  }
   const catalog = await getCatalog();
   const tradition = pickRandom(settings.traditions);
   const text = pickRandom(catalog.texts.filter((t) => t.tradition === tradition));
@@ -79,7 +84,7 @@ async function randomRef(settings) {
 // Today's readings: the ones saved for today, or a new choice.
 // With an API key, the mentor picks a main passage and a theme-matched echo,
 // once a day (or when "Another passage" is tapped).
-async function todaysReadings(settings, fresh, status) {
+async function todaysReadings(settings, fresh, status, themeId = null) {
   let saved = getToday();
   const hasKey = !!getMentor().apiKey;
   // Choose again on a new day, on "Another passage", or when a key has been
@@ -89,14 +94,14 @@ async function todaysReadings(settings, fresh, status) {
     if (hasKey) {
       status("Choosing today's passages…");
       try {
-        const pair = await choosePair(settings);
+        const pair = await choosePair(settings, { themeId });
         saved = { date: todayString(), ...pair.main, echo: pair.echo, kind: pair.kind, difference: pair.difference,
-          theme: pair.theme, pool: pair.pool, mentorTried: true };
+          theme: pair.theme, themeId: pair.themeId, pool: pair.pool, mentorTried: true };
       } catch (err) {
         pairingError = err.message;
       }
     }
-    if (!saved) saved = { date: todayString(), ...(await randomRef(settings)), mentorTried: hasKey };
+    if (!saved) saved = { date: todayString(), ...(await randomRef(settings, themeId)), mentorTried: hasKey };
     saveToday(saved);
   }
   const main = await quotable(saved);
@@ -126,7 +131,7 @@ function readingHTML(r, tradName, plain) {
     .replace(/(<article[^>]*>)/, `$1${cite}`);
 }
 
-export async function showHome(view, { fresh = false } = {}) {
+export async function showHome(view, { fresh = false, themeId = null } = {}) {
   const settings = getSettings();
   const mentor = getMentor();
   const now = chosenTime || likelyTime();
@@ -136,7 +141,8 @@ export async function showHome(view, { fresh = false } = {}) {
 
   pairingError = "";
   const { main, echo, kind, difference, theme, pool, mainPlain, echoPlain } = await todaysReadings(settings, fresh,
-    (msg) => { view.innerHTML = `<p class="muted small date">${esc(date)}</p><p class="muted">${esc(msg)}</p>`; });
+    (msg) => { view.innerHTML = `<p class="muted small date">${esc(date)}</p><p class="muted">${esc(msg)}</p>`; }, themeId);
+  const themes = await themesFor(settings);
 
   view.innerHTML = `
     <p class="muted small date">${esc(date)}</p>
@@ -156,7 +162,14 @@ export async function showHome(view, { fresh = false } = {}) {
       <h3 class="echo-title">${kind === "different" ? "A Different View" : "Echo"}</h3>
       ${kind === "different" && difference ? `<p class="muted small difference">${esc(difference)}</p>` : ""}
       ${readingHTML(echo, tradName(echo.tradition), echoPlain).replace('class="passage"', 'class="passage echo"')}` : ""}
-    <p><button type="button" id="another">Another passage</button></p>
+    <p class="row another-row">
+      <button type="button" id="another">Another passage</button>
+      ${themes.length ? `
+      <select id="theme-pick" aria-label="A passage on a theme">
+        <option value="">On a theme…</option>
+        ${themes.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("")}
+      </select>` : ""}
+    </p>
     ${pairingError ? `<p class="error small">Couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
 
     <div class="prompts" id="prompt-box">${promptBoxHTML(now)}</div>
@@ -181,6 +194,9 @@ export async function showHome(view, { fresh = false } = {}) {
     });
   });
   view.querySelector("#another").addEventListener("click", () => showHome(view, { fresh: true }));
+  view.querySelector("#theme-pick")?.addEventListener("change", (e) => {
+    if (e.target.value) showHome(view, { fresh: true, themeId: e.target.value });
+  });
 
   if (mentor.apiKey) {
     const passages = [main, echo, ...pool].filter(Boolean)
