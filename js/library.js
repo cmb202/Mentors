@@ -51,8 +51,8 @@ export async function showText(view, id, passageId) {
     <h1>${iconHTML(t.tradition)}${esc(t.title)}</h1>
     <p class="muted small">${esc(byline(t))} ·
       <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></p>
-    ${t.versions ? `<p class="muted small">${esc(versionsNote(t))}</p>` : ""}
     ${hasClaudeTranslation(t) ? `<p class="muted small unvalidated">${esc(UNVALIDATED_NOTE)}</p>` : ""}
+    ${t.versions ? `<p class="muted small">${esc(versionsNote(t))}</p>` : ""}
     ${sections.map((s, i) => `
       <details data-i="${i}">
         <summary>${esc(s.name)} <span class="muted small">(${s.items.length})</span></summary>
