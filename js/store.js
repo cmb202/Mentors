@@ -56,6 +56,18 @@ export function saveLastDifferentView(date) {
   save(data);
 }
 
+// The themes of the last few days' pools (newest first), so the same
+// theme doesn't come round again within about a week.
+export function getRecentThemes() {
+  return load().recentThemes || [];
+}
+
+export function saveRecentTheme(id) {
+  const data = load();
+  data.recentThemes = [id, ...(data.recentThemes || []).filter((x) => x !== id)].slice(0, 7);
+  save(data);
+}
+
 // The mentor's settings: { apiKey, model, voice, profile, notes }.
 // The API key stays in this browser and is sent only to Anthropic.
 //
