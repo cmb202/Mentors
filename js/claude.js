@@ -11,6 +11,8 @@
 // library, because the app has no build step and loads no code from other
 // sites.
 
+import { addUsage } from "./store.js";
+
 const API = "https://api.anthropic.com/v1/messages";
 const VERSION = "2026-10-21";
 
@@ -42,6 +44,27 @@ function checkStop(stop) {
   }
 }
 
+// Check a key when it's saved, before anything else relies on it. This asks
+// Anthropic to count the words in a one-word message, which costs nothing,
+// so it confirms the key (and that it may use the chosen model) for free.
+// Resolves with "ok", or with "unchecked" when the check itself couldn't run
+// (no connection, Claude busy); throws a MentorError when the key is refused.
+export async function checkKey({ apiKey, model }) {
+  let res;
+  try {
+    res = await fetch(API + "/count_tokens", {
+      method: "POST",
+      headers: headers(apiKey),
+      body: JSON.stringify({ model, messages: [{ role: "user", content: "Hello" }] }),
+    });
+  } catch {
+    return "unchecked";
+  }
+  if (res.ok) return "ok";
+  if (res.status === 401 || res.status === 403) throw await explain(res);
+  return "unchecked";
+}
+
 // One request, whole answer at once. Used for the daily pairing and the
 // summary. With a schema, the answer is JSON in that shape.
 export async function ask({ apiKey, model, system, messages, maxTokens = 2000, effort, schema }) {
@@ -60,6 +83,7 @@ export async function ask({ apiKey, model, system, messages, maxTokens = 2000, e
   }
   if (!res.ok) throw await explain(res);
   const msg = await res.json();
+  addUsage(model, msg.usage);   // for the cost estimate in Settings
   checkStop(msg.stop_reason);
   const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   return schema ? JSON.parse(text) : text;
@@ -87,6 +111,7 @@ export async function stream({ apiKey, model, system, messages, maxTokens = 4000
   let buffer = "";
   let text = "";
   let stop = null;
+  let usage = null;   // what Anthropic reports this reply used, for Settings
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -96,16 +121,20 @@ export async function stream({ apiKey, model, system, messages, maxTokens = 4000
     for (const line of lines) {
       if (!line.startsWith("data:")) continue;
       const event = JSON.parse(line.slice(5));
-      if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+      if (event.type === "message_start") {
+        usage = { ...event.message.usage };
+      } else if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
         text += event.delta.text;
         onText?.(text);
       } else if (event.type === "message_delta") {
         stop = event.delta.stop_reason;
+        if (event.usage) usage = { ...usage, ...event.usage };
       } else if (event.type === "error") {
         throw new MentorError("Claude stopped partway through. Please try again.");
       }
     }
   }
+  addUsage(model, usage);
   checkStop(stop);
   return text;
 }
