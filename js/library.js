@@ -1,7 +1,7 @@
 // The library (#/library) and the reader for one text (#/text/<id>).
 
 import { iconHTML } from "./icons.js";
-import { getCatalog, getText, esc, byline, passageHTML, firstVersion } from "./data.js";
+import { getCatalog, getText, esc, byline, passageHTML, firstVersion, hasClaudeTranslation, UNVALIDATED_NOTE } from "./data.js";
 import { getSettings } from "./store.js";
 
 export async function showLibrary(view) {
@@ -52,6 +52,7 @@ export async function showText(view, id, passageId) {
     <p class="muted small">${esc(byline(t))} ·
       <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></p>
     ${t.versions ? `<p class="muted small">${esc(versionsNote(t))}</p>` : ""}
+    ${hasClaudeTranslation(t) ? `<p class="muted small unvalidated">${esc(UNVALIDATED_NOTE)}</p>` : ""}
     ${sections.map((s, i) => `
       <details data-i="${i}">
         <summary>${esc(s.name)} <span class="muted small">(${s.items.length})</span></summary>

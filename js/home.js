@@ -9,7 +9,7 @@
 // The passages stay the same all day, unless you ask for another.
 
 import { iconHTML, timeIconHTML } from "./icons.js";
-import { getCatalog, getText, dailyIds, esc, passageHTML } from "./data.js";
+import { getCatalog, getText, dailyIds, esc, passageHTML, hasClaudeTranslation, UNVALIDATED_NOTE } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
 import { todayString, pickRandom } from "./readings.js";
 import { choosePair, quotable, showConversation, themesFor } from "./mentor.js";
@@ -162,6 +162,7 @@ export async function showHome(view, { fresh = false, themeId = null } = {}) {
       <h3 class="echo-title">${kind === "different" ? "A Different View" : "Echo"}</h3>
       ${kind === "different" && difference ? `<p class="muted small difference">${esc(difference)}</p>` : ""}
       ${readingHTML(echo, tradName(echo.tradition), echoPlain).replace('class="passage"', 'class="passage echo"')}` : ""}
+    ${[main, echo].some((r) => hasClaudeTranslation(r?.t)) ? `<p class="muted small unvalidated">${esc(UNVALIDATED_NOTE)}</p>` : ""}
     <p class="row another-row">
       <button type="button" id="another">Another passage</button>
       ${themes.length ? `
