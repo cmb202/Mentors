@@ -21,6 +21,10 @@
       "name": "Hindu"
     },
     {
+      "id": "confucian",
+      "name": "Confucian"
+    },
+    {
       "id": "psalms",
       "name": "Psalms"
     }
@@ -190,6 +194,39 @@
       "source": "https://www.gutenberg.org/ebooks/3283",
       "license": "Public domain in the USA (Project Gutenberg)",
       "passages": 175
+    },
+    {
+      "id": "analects",
+      "tradition": "confucian",
+      "title": "Analects",
+      "author": "Confucius and his disciples",
+      "translator": "Claude",
+      "year": 2026,
+      "translation": "Claude's translation from the Chinese",
+      "source": "https://www.gutenberg.org/ebooks/4094",
+      "license": "Chinese text and Legge's translation public domain in the USA (Project Gutenberg #4094); Claude's translation made for this app",
+      "versions": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "label": "Claude's translation from the Chinese"
+        },
+        {
+          "id": "legge",
+          "name": "Legge",
+          "label": "James Legge's translation (1861)",
+          "translator": "James Legge",
+          "year": 1861,
+          "classic": true
+        },
+        {
+          "id": "zh",
+          "name": "中文",
+          "label": "The original Chinese",
+          "lang": "zh-Hant"
+        }
+      ],
+      "passages": 499
     },
     {
       "id": "psalms",

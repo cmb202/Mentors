@@ -70,7 +70,8 @@ function today(time, depth) {
 
 // A passage as the mentor sees it: id, citation, and the exact words.
 export function passageBlock(p) {
-  return `[${p.id}] ${p.ref} (${p.title}, ${p.translator})\n${p.text}`;
+  const notes = (p.notes || []).map((n) => `\n(Where translations differ: ${n})`).join("");
+  return `[${p.id}] ${p.ref} (${p.title}, ${p.translator})\n${p.text}${notes}`;
 }
 
 // Everything the mentor is told before the conversation.

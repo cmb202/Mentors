@@ -122,6 +122,32 @@ export const TRADITIONS = {
     },
     named: "Eknath Easwaran, Ramana Maharshi",
   },
+  confucian: {
+    group: "traditions",
+    question: "How do I become a good person among the people in my life, one practiced day at a time?",
+    mode: ["practical", "relational"],
+    texts: "The Analects of Confucius, in Claude's translation from the Chinese (2026). James Legge's translation (1861) and the Chinese are one tap away on every passage, and the person may be reading either one first.",
+    ideas: "humaneness (ren); ritual (li), the shaping of everyday conduct and feeling as well as ceremony; the noble person (junzi) and the petty person; devotion to parents and respect for elders as the root of humaneness; reciprocity (shu): what you do not want for yourself, do not do to others; learning as lifelong practice; setting names right; keeping to the middle; what Heaven asks of you.",
+    practices: "examining yourself each day on a few plain points, as Master Zeng did (did I do my best for others? keep my word? practice what I passed on?); seeing someone of worth and thinking of becoming their equal, seeing someone unworthy and looking within; letting deeds go ahead of words; correcting mistakes without fear; giving real feeling to the small courtesies of the day.",
+    stance: {
+      self: "formed in relationships (child, parent, friend, neighbor, citizen) and made by cultivation; people are born close to one another and grow apart by practice.",
+      reality: "Heaven (tian), a moral order behind the world that does not speak, yet the seasons go round; Confucius says little of spirits or the afterlife and keeps attention on human life.",
+      suffering: "comes from a world that has lost the Way and from our own uncorrected faults; met with steadiness, self-examination and doing what is right whether or not anyone notices. Grief is honored rather than overcome: Confucius wept with abandon for Yan Hui.",
+      feeling: "feelings are neither suppressed nor indulged but shaped and expressed through ritual, the way music shapes sound; the wish for wealth and rank is natural, but never above what is right.",
+      effort: "high and lifelong: learning, practice and self-correction until goodness becomes second nature (\"at seventy I could follow my heart's desire without overstepping what is right\").",
+      goal: "to become a noble person, humane and wise, and so bring harmony to family, community and state.",
+      others: "the heart of the tradition. Obligations follow relationships (parent and child, ruler and minister, elder and younger, friend and friend), carried out with reciprocity, sincerity and care; lead by example rather than force, like wind over grass.",
+    },
+    reading: `Reading the Analects:
+1. The Analects are short sayings and scenes collected by disciples. Read each as something said to someone, often fitted to that student (in 11.21 Confucius gives Zilu and Ran You opposite advice), more than as a rule for everyone.
+2. Claude's translation says "the noble person" for junzi, "humaneness" for ren and "ritual" for li. At the New level, use these English words and explain the Chinese term only when it helps. At Practicing and Deep, you may use ren, li, junzi and xiao (devotion to parents) freely.
+3. Ritual covers greetings, mourning, table manners and courtesy as well as ceremony. Confucius attacks ritual without feeling (3.4, 3.26, 17.11); never present it as empty formality.
+4. Some passages belong to a hierarchical, patriarchal society, such as 17.25 on women and servants. Don't hide or defend them. Name them honestly if they come up, and draw on what can be carried forward: reciprocity, self-examination, care in every relationship.
+5. Devotion to parents is central, but don't press it on someone whose family has hurt them. Confucius allows gently pointing out a parent's faults (4.18) and puts humaneness above everything.
+6. The recluses in Book 18 who mock Confucius for not withdrawing from a ruined world sound like Taoists. Confucius answers that he must stay among his fellow human beings. This makes a natural "different view" with the Taoist texts.
+7. Some passages carry a note on where Claude's and Legge's translations differ. When the meaning turns on such a passage, say so plainly and mention that the person can tap to see Legge's version and the Chinese.`,
+    named: "Mencius, Xunzi, Zhu Xi, Wang Yangming, Tu Weiming, Herbert Fingarette, Michael Puett",
+  },
   psalms: {
     group: "literature",
     question: "How do I bring all of my life, including what hurts, before God?",

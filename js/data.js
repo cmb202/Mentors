@@ -46,18 +46,97 @@ export function esc(s) {
 }
 
 export function byline(t) {
+  // A text with versions: "Confucius and his disciples, in Claude's
+  // translation from the Chinese (2026), with James Legge's (1861) and the original"
+  if (t.versions) {
+    const classic = t.versions.find((v) => v.classic);
+    return `${t.author}, in ${t.translation} (${t.year})` +
+      (classic ? `, with ${classic.translator}'s (${classic.year}) and the original` : ", with the original");
+  }
   return t.author
     ? `${t.author}, translated by ${t.translator} (${t.year})`
     : `Translated by ${t.translator} (${t.year})`;
 }
 
+// ---------- Texts with more than one version ----------
+//
+// Some texts (the Analects so far) come in more than one version: Claude's
+// translation from the original language, a classic public domain
+// translation, and the original itself. t.versions lists them in order;
+// each passage keeps Claude's words in p.text and the others in
+// p.versions, by id. Settings decides which English one is shown first;
+// a switch on the passage swaps between them in place.
+
+// The id of the version to show first, from the setting
+// "translation": "claude" (the default) or "classic".
+export function firstVersion(t, settings) {
+  if (!t.versions) return null;
+  const classic = t.versions.find((v) => v.classic);
+  return settings?.translation === "classic" && classic ? classic.id : t.versions[0].id;
+}
+
+// A passage's words in one version.
+export function versionText(t, p, versionId) {
+  return !t.versions || versionId === t.versions[0].id ? p.text : p.versions[versionId];
+}
+
+// How a version is named in a citation: "Claude's translation from the
+// Chinese", "James Legge", or the translator for a text with one version.
+export function versionCredit(t, versionId) {
+  const v = t.versions?.find((x) => x.id === versionId);
+  if (!v) return t.translator;
+  return v.translator || v.label;
+}
+
 // One passage (or a run of passages), with its citation and a link to the
 // full text in context.
-export function passageHTML(t, text, ref, id = "") {
-  return `
+//
+// For a text with versions, pass alt: { versionId: words } for every
+// version (the run's words joined, for a run), shown: the version to show
+// first, and any notes on where the translations differ.
+export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, notes = [] } = {}) {
+  if (!t.versions || !alt) {
+    return `
     <article class="passage" ${id ? `id="${esc(id)}"` : ""}>
       <p class="passage-text">${esc(text)}</p>
       <div class="cite">${esc(ref)} · ${esc(t.translator)} ·
         <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a></div>
     </article>`;
+  }
+  shown = shown || t.versions[0].id;
+  const texts = t.versions.map((v) => `
+      <p class="passage-text" data-version="${esc(v.id)}" ${v.lang ? `lang="${esc(v.lang)}"` : ""}
+        ${v.id === shown ? "" : "hidden"}>${esc(alt[v.id])}</p>`).join("");
+  const buttons = t.versions.map((v) => `
+        <button type="button" data-version="${esc(v.id)}" data-credit="${esc(versionCredit(t, v.id))}"
+          aria-pressed="${v.id === shown}" title="${esc(v.label)}" ${v.lang ? `lang="${esc(v.lang)}"` : ""}>${esc(v.name)}</button>`).join("");
+  const note = notes.length ? `
+      <details class="version-note small">
+        <summary>Where the translations differ</summary>
+        ${notes.map((n) => `<p>${esc(n)}</p>`).join("")}
+      </details>` : "";
+  return `
+    <article class="passage" ${id ? `id="${esc(id)}"` : ""}>
+      ${texts}
+      <div class="version-switch small" role="group" aria-label="Translation">${buttons}</div>${note}
+      <div class="cite">${esc(ref)} · <span class="credit">${esc(versionCredit(t, shown))}</span> ·
+        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a></div>
+    </article>`;
+}
+
+// The version switch: one listener for the whole app, since passages are
+// drawn and redrawn on every screen. A tap shows that version's words in
+// place and names it in the citation.
+export function wireVersionSwitches() {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".version-switch button");
+    if (!b) return;
+    const card = b.closest(".passage");
+    card.querySelectorAll(".passage-text[data-version]").forEach((el) => {
+      el.hidden = el.dataset.version !== b.dataset.version;
+    });
+    card.querySelectorAll(".version-switch button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const credit = card.querySelector(".credit");
+    if (credit) credit.textContent = b.dataset.credit;
+  });
 }
