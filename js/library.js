@@ -1,7 +1,8 @@
 // The library (#/library) and the reader for one text (#/text/<id>).
 
 import { iconHTML } from "./icons.js";
-import { getCatalog, getText, esc, byline, passageHTML } from "./data.js";
+import { getCatalog, getText, esc, byline, passageHTML, firstVersion } from "./data.js";
+import { getSettings } from "./store.js";
 
 export async function showLibrary(view) {
   const catalog = await getCatalog();
@@ -22,6 +23,13 @@ export async function showLibrary(view) {
     ${parts.join("")}`;
 }
 
+// For a text with versions: what they are, and how to switch.
+function versionsNote(t) {
+  const names = t.versions.map((v) => v.label);
+  return `Each passage can be read in ${names.length} versions: ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}. ` +
+    "Tap the names under a passage to switch. Settings chooses which translation comes first.";
+}
+
 export async function showText(view, id, passageId) {
   view.innerHTML = `<p class="muted">Loading…</p>`;
   const t = await getText(id);
@@ -34,6 +42,8 @@ export async function showText(view, id, passageId) {
     else sections.push({ name: p.section, items: [p] });
   }
 
+  const shown = firstVersion(t, getSettings());
+
   // Sections start closed, and their passages are drawn only when opened,
   // so even the 2,461 verses of the Psalms load quickly on a phone.
   view.innerHTML = `
@@ -41,6 +51,7 @@ export async function showText(view, id, passageId) {
     <h1>${iconHTML(t.tradition)}${esc(t.title)}</h1>
     <p class="muted small">${esc(byline(t))} ·
       <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></p>
+    ${t.versions ? `<p class="muted small">${esc(versionsNote(t))}</p>` : ""}
     ${sections.map((s, i) => `
       <details data-i="${i}">
         <summary>${esc(s.name)} <span class="muted small">(${s.items.length})</span></summary>
@@ -51,7 +62,10 @@ export async function showText(view, id, passageId) {
       if (!d.open || d.dataset.drawn) return;
       d.dataset.drawn = "1";
       d.insertAdjacentHTML("beforeend",
-        sections[d.dataset.i].items.map((p) => passageHTML(t, p.text, p.ref, p.id)).join(""));
+        sections[d.dataset.i].items.map((p) => passageHTML(t, p.text, p.ref, p.id, {
+          alt: t.versions && { [t.versions[0].id]: p.text, ...p.versions },
+          shown, notes: p.note ? [p.note] : [],
+        })).join(""));
     });
   });
 

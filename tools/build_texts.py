@@ -798,12 +798,153 @@ def dialogues_2_body(text):
 
 # ---------------------------------------------------------------- catalog
 
+
+# ---------------------------------------------------------------- the Analects
+#
+# The Analects come in three versions, which the app lets the reader switch
+# between: Claude's translation from the Chinese (shown by default), James
+# Legge's translation (1861), and the Chinese itself. Gutenberg #4094 has
+# Legge's Chinese and English interleaved, chapter by chapter, numbered the
+# same way; Claude's translation is in sources/analects-claude.md.
+
+CN = "一二三四五六七八九十"
+
+def cn_number(s):
+    """Legge's chapter markers: 第一, 十二, 廿三, 卅四, 四一 and so on."""
+    s = s.replace("第", "")
+    if s[0] in "廿卅":
+        return {"廿": 20, "卅": 30}[s[0]] + (CN.index(s[1]) + 1 if len(s) > 1 else 0)
+    if len(s) == 2 and s[0] == "四" and s[1] != "十":
+        return 40 + CN.index(s[1]) + 1
+    if s == "十":
+        return 10
+    if s.startswith("十"):
+        return 10 + CN.index(s[1]) + 1
+    if "十" in s:
+        a, b = s.split("十")
+        return (CN.index(a) + 1) * 10 + (CN.index(b) + 1 if b else 0)
+    return CN.index(s) + 1
+
+# Places where #4094 runs two chapters of the Chinese together without a
+# marker: (book, chapter), and the words the next chapter starts with.
+ANALECTS_SPLITS = {(3, 12): "王孫賈", (4, 8): "子曰、士志", (5, 24): "顏淵季路侍",
+                   (7, 28): "子曰、仁遠乎哉", (8, 10): "子曰、如有周公", (12, 17): "李康子患盜",
+                   (13, 10): "子曰、善人為邦"}
+
+# Rare characters #4094 spells out in brackets.
+ANALECTS_RARE = [(r"\(zao4[^)]*\)", "竈"), (r"\(du2[^)]*\)", "櫝"), (r"\(guo3[^)]*\)", "槨"),
+                 (r"\(ji1、[^)]*\)", "跡"), (r"\(上析[^)]*\)", "晳"), (r"\(kuo4[^)]*\)", "鞹"),
+                 (r"（上其下月,ji1）", "朞"), (r"\(tao2[^)]*\)", "鼗")]
+
+# Typos in #4094's Chinese, checked against Gutenberg #23839 and the
+# standard text. (#4094 also prints 李 for 季 throughout.)
+ANALECTS_FIXES = [
+    ("1.6", "凡愛眾", "汎愛眾"), ("2.9", "退兒", "退而"), ("2.16", "斯害也己", "斯害也已"),
+    ("2.19", "哀公聞曰", "哀公問曰"), ("2.20", "敬忠以勤", "敬忠以勸"), ("2.20", "則勤", "則勸"),
+    ("3.8", "何為也", "何謂也"), ("3.23", "繳如也", "皦如也"), ("5.9", "不可朽也", "不可杇也"),
+    ("5.23", "乞醃焉、乞諸鄰", "乞醯焉、乞諸其鄰"), ("5.25", "共、蔽之", "共、敝之"),
+    ("6.12", "焉耳乎", "焉爾乎"), ("8.4", "近信笑", "近信矣"), ("8.5", "實若處", "實若虛"),
+    ("8.21", "溝恤", "溝洫"), ("9.2", "搏學", "博學"), ("9.3", "雖遠眾", "雖違眾"),
+    ("9.25", "可奪師也", "可奪帥也"), ("10.1", "便便然", "便便言"), ("10.3", "檐如也", "襜如也"),
+    ("11.18", "回也奇庶乎", "回也其庶乎"), ("11.21", "赤也感", "赤也惑"),
+    ("11.25", "何傷乎、赤各", "何傷乎、亦各"), ("13.11", "可以媵殘", "可以勝殘"),
+    ("14.19", "可以為矣", "可以為文矣"), ("15.5", "見期倚", "見其倚"),
+    ("15.6", "邦有道如矢、邦有道如矢", "邦有道如矢、邦無道如矢"), ("17.5", "子曰、未召我者", "子曰、夫召我者"),
+    ("17.17", "攷言", "巧言"), ("18.7", "四禮不勤", "四體不勤"),
+    ("19.25", "道之期行、綏之期來", "道之斯行、綏之斯來"),
+]
+
+def roman_to_int(s):
+    v = {"I": 1, "V": 5, "X": 10, "L": 50}
+    return sum(-v[c] if i + 1 < len(s) and v[s[i + 1]] > v[c] else v[c] for i, c in enumerate(s))
+
+def analects_source(body):
+    """Chapter by chapter: {"ref": "1.1", "zh": ..., "legge": ...}, 499 in all."""
+    body = body[body.index("學而第一"):]
+    books = re.split(r"\n\S{2,4}第[一二三四五六七八九十]+\n", "\n" + body)[1:]
+    cjk = re.compile(r"[一-鿿]")
+    out = []
+    for b, book in enumerate(books, 1):
+        lines = book.split("\n")
+        zh = "".join(l.strip() for l in lines if cjk.search(l) and not l.strip().startswith("BOOK"))
+        en = "\n".join(l for l in lines if not cjk.search(l))
+        parts = re.split(r"【(第?[一二三四五六七八九十廿卅]+)章】", zh)
+        chinese = {}
+        for k in range(1, len(parts), 2):
+            n = cn_number(parts[k])
+            text = re.sub(r"【[一二三四五六七八九十]+節】", "", parts[k + 1]).replace(" ", "")
+            chinese[n] = chinese.get(n, "") + text
+        for (bb, n), start in ANALECTS_SPLITS.items():
+            if bb == b:
+                i = chinese[n].index(start)
+                chinese[n], chinese[n + 1] = chinese[n][:i], chinese[n][i:]
+        # Legge's own chapter numbers have a few slips (two XVIIs in Book II),
+        # so his chapters are counted in order instead.
+        parts = re.split(r"CHAP(?:TER|\.)?\s*[IVXL]+\.?(?=\s)", en)[1:]
+        assert len(parts) == len(chinese), f"Analects book {b}: {len(parts)} English, {len(chinese)} Chinese chapters"
+        for n, english in enumerate(parts, 1):
+            ref = f"{b}.{n}"
+            text = chinese[n].replace("､", "、").replace("李", "季")
+            for pat, ch in ANALECTS_RARE:
+                text = re.sub(pat, ch, text)
+            for r, wrong, right in ANALECTS_FIXES:
+                if r == ref:
+                    assert wrong in text, f"Analects {ref}: fix not found: {wrong}"
+                    text = text.replace(wrong, right)
+            english = re.sub(r"\s+", " ", english).strip()
+            english = re.sub(r"^\d{1,2}\. ", "", english)                 # Legge numbers his paragraphs;
+            english = re.sub(r"\s+\d{1,2}\. (?=\S)", "\n\n", english)      # keep the breaks, drop the numbers
+            english = re.sub(r"(\w)- (\w)", r"\1-\2", english)          # "Tsze- lu", broken at a line end
+            out.append({"ref": ref, "zh": text, "legge": english})
+    return out
+
+def sections_md(path):
+    """A file of "## 1.1" headings, each followed by its text."""
+    text = path.read_text(encoding="utf-8")
+    found = re.findall(r"^## (\d+\.\d+)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return {ref: body.strip() for ref, body in found}
+
+def analects(cache):
+    source = analects_source(fetch(4094, cache))
+    claude = sections_md(ROOT / "sources" / "analects-claude.md")
+    notes = sections_md(ROOT / "sources" / "analects-notes.md")
+    refs = [c["ref"] for c in source]
+    missing = [r for r in refs if r not in claude]
+    extra = [r for r in claude if r not in refs] + [r for r in notes if r not in refs]
+    assert not missing, f"Analects: no Claude translation for {missing[:10]}"
+    assert not extra, f"Analects: translations or notes for chapters that don't exist: {extra[:10]}"
+    passages = []
+    for c in source:
+        b, n = c["ref"].split(".")
+        p = {"id": f"an-{b}-{n}", "ref": f"Analects {c['ref']}", "section": f"Book {b}",
+             "text": claude[c["ref"]], "versions": {"legge": c["legge"], "zh": c["zh"]}}
+        if c["ref"] in notes:
+            p["note"] = notes[c["ref"]]
+        assert p["text"] and c["legge"] and c["zh"], f"Analects {c['ref']}: a version is empty"
+        passages.append(p)
+    print(f"  Analects: {len(notes)} passages noted where the translations differ in meaning")
+    return passages
+
+ANALECTS_META = {
+    "id": "analects", "tradition": "confucian", "title": "Analects", "author": "Confucius and his disciples",
+    "translator": "Claude", "year": 2026, "translation": "Claude's translation from the Chinese",
+    "source": "https://www.gutenberg.org/ebooks/4094",
+    "license": "Chinese text and Legge's translation public domain in the USA (Project Gutenberg #4094); Claude's translation made for this app",
+    "versions": [
+        {"id": "claude", "name": "Claude", "label": "Claude's translation from the Chinese"},
+        {"id": "legge", "name": "Legge", "label": "James Legge's translation (1861)", "translator": "James Legge",
+         "year": 1861, "classic": True},
+        {"id": "zh", "name": "中文", "label": "The original Chinese", "lang": "zh-Hant"},
+    ],
+}
+
 TRADITIONS = [
     {"id": "stoic", "name": "Stoic"},
     {"id": "theravada", "name": "Theravada Buddhist"},
     {"id": "ignatian", "name": "Ignatian"},
     {"id": "taoist", "name": "Taoist"},
     {"id": "hindu", "name": "Hindu"},
+    {"id": "confucian", "name": "Confucian"},
     {"id": "psalms", "name": "Psalms"},
     {"id": "hebrew-wisdom", "name": "Hebrew wisdom"},
 ]
@@ -939,6 +1080,13 @@ def main():
         json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
     print(f"{'dialogues-2':16} {len(passages):5} passages")
+    passages = analects(cache)
+    meta = {**ANALECTS_META, "passages": len(passages)}
+    catalog["texts"].append(meta)
+    (outdir / "analects.json").write_text(
+        json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    print(f"{'analects':16} {len(passages):5} passages")
     catalog["texts"].sort(key=lambda t: [x["id"] for x in TRADITIONS].index(t["tradition"]))
     # data/daily.json lists the passages marked as able to stand alone as a
     # daily reading. It was made once by reading every passage, so warn if

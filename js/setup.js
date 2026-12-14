@@ -21,6 +21,14 @@ const DEPTHS = [
 
 const MAX = 3;
 
+// Which translation comes first, for texts that have more than one (js/data.js).
+const TRANSLATIONS = [
+  { id: "claude", name: "Claude's translation first",
+    note: "Made for this app from the original language, in plain modern English." },
+  { id: "classic", name: "The classic translation first",
+    note: "The public domain translation from the 1800s, such as James Legge's (1861)." },
+];
+
 // The setup screen's groups, in order. Each tradition's group is set in js/traditions.js.
 const GROUPS = [
   { id: "traditions", name: "Traditions" },
@@ -86,6 +94,17 @@ export async function showSetup(view) {
           <input type="checkbox" id="different-views" ${current.differentViews === false ? "" : "checked"}>
           <span>Sometimes show a different view<span class="muted small block">Most days the second passage agrees with the first. About once a week (twice at Deep) it may disagree instead, when two passages genuinely do.</span></span>
         </label>
+      </div>
+
+      <h3>Translations</h3>
+      <p class="muted small">Some texts, such as the Confucian Analects, have a new translation by Claude
+        as well as a classic one. Whichever comes first, the other and the original are a tap away.</p>
+      <div class="choices">
+        ${TRANSLATIONS.map((x) => `
+          <label class="choice">
+            <input type="radio" name="translation" value="${x.id}" ${(current.translation || "claude") === x.id ? "checked" : ""}>
+            <span>${esc(x.name)}<span class="muted small block">${esc(x.note)}</span></span>
+          </label>`).join("")}
       </div>
 
       ${getSettings() ? mentorSection() : `
@@ -164,6 +183,7 @@ export async function showSetup(view) {
       traditions: boxes.filter((b) => b.checked).map((b) => b.value),
       depth: form.querySelector('input[name="depth"]:checked')?.value || "practicing",
       differentViews: form.querySelector("#different-views").checked,
+      translation: form.querySelector('input[name="translation"]:checked')?.value || "claude",
       disclaimerSeen: true,
     });
     if (stay) return;

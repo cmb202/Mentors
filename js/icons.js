@@ -1,16 +1,18 @@
-// Small line drawings for the seven traditions, in the owl's style:
+// Small line drawings for the eight traditions, in the owl's style:
 // one grey line weight, rounded ends, no fill.
 //
 //   Stoic      laurel        Taoist   flowing water
 //   Theravada  lotus         Hindu    oil lamp (diya)
 //   Ignatian   flame         Psalms   lyre
+//   Confucian  bell with a wooden clapper (Analects 3.24: "Heaven is going
+//              to use your Master as its wooden-tongued bell")
 //   Hebrew wisdom  scroll
 //
 // iconHTML("stoic") gives the drawing to put in a page. Each one moves a
 // little now and then (see js/icon-motion.js and the end of css/style.css):
 // the laurel and lotus sway, the flame swells, the water flows, the lamp
-// flickers, the lyre's strings tremble, and the scroll's lines are read
-// again, one after another.
+// flickers, the bell swings and its clapper strikes, the lyre's strings
+// tremble, and the scroll's lines are read again, one after another.
 
 // A leaf: a pointed oval from (x, y), length len, turned by angle degrees.
 const leaf = (x, y, angle, len = 4.2, w = 1.1) =>
@@ -66,6 +68,18 @@ const DRAWINGS = {
     <g class="glow">
       <path d="M16.4 6.4L15.4 5.6"/>
       <path d="M23 6.4L23.6 5.6"/>
+    </g>`,
+
+  confucian: `
+    <g class="ring">
+      <path d="M12 2.5V5.2"/>
+      <path d="M10.2 2.5H13.8"/>
+      <path d="M6.6 17.2C6.8 10.6 8.6 5.2 12 5.2C15.4 5.2 17.2 10.6 17.4 17.2"/>
+      <path d="M4.6 17.2H19.4"/>
+      <g class="clapper">
+        <path d="M12 8.8V18.6"/>
+        <path d="M10.9 18.6H13.1V21H10.9Z"/>
+      </g>
     </g>`,
 
   psalms: `
