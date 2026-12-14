@@ -4,7 +4,7 @@
 
 import qrcode from "./vendor/qrcode.mjs";
 import { esc } from "./data.js";
-import { exportAll, importAll, getReminders, saveReminders } from "./store.js";
+import { exportAll, importAll, keepKey, getReminders, saveReminders } from "./store.js";
 import { todayString } from "./readings.js";
 
 // ---------- Moving to another device (QR code) ----------
@@ -34,9 +34,9 @@ function unpack(text) {
 }
 
 // The link for the QR code. Today's conversation and passage stay behind;
-// the summary comes along if it fits.
-function transferLink() {
-  const { settings, mentor, summary, reminders } = exportAll();
+// the summary comes along if it fits, and the API key only if asked for.
+function transferLink(withKey) {
+  const { settings, mentor, summary, reminders } = exportAll({ withKey });
   let link = `${appURL()}#/import/${pack({ settings, mentor, summary, reminders })}`;
   let leftSummary = false;
   if (link.length > QR_LIMIT) {
@@ -57,8 +57,10 @@ export function transferSection() {
   return `
     <h2>Move to another device</h2>
     <p class="muted small">Show a QR code, then scan it with your phone's camera to copy your
-      settings, API key, profile, notes and summary there. Your API key is in the code, so
-      don't share a picture of it.</p>
+      settings, profile, notes and summary there.</p>
+    <label class="choice small"><input type="checkbox" id="qr-key"><span>Include my API key
+      <span class="muted block">Saves pasting it on the other device. With this ticked, the key
+      is inside the code, so don't share a picture of it.</span></span></label>
     <p><button type="button" id="show-qr">Show QR code</button></p>
     <div id="qr"></div>`;
 }
@@ -67,7 +69,7 @@ function wireTransfer(view) {
   view.querySelector("#show-qr").addEventListener("click", () => {
     const box = view.querySelector("#qr");
     if (box.innerHTML) { box.innerHTML = ""; return; }
-    const { link, leftSummary, tooLong } = transferLink();
+    const { link, leftSummary, tooLong } = transferLink(view.querySelector("#qr-key").checked);
     if (tooLong) {
       box.innerHTML = `<p class="error small">Your notes are too long to fit in a QR code.
         Use a backup file instead.</p>`;
@@ -78,6 +80,10 @@ function wireTransfer(view) {
       ${leftSummary ? `<p class="muted small">Your summary is too long for the code, so it stays
         here. Use a backup file to move it.</p>` : ""}
       <p class="muted small">Tap "Show QR code" again to hide it.</p>`;
+  });
+  // Changing the tick box hides a code made with the old choice.
+  view.querySelector("#qr-key").addEventListener("change", () => {
+    view.querySelector("#qr").innerHTML = "";
   });
 }
 
@@ -95,15 +101,16 @@ export function showImport(view, packed) {
 
   view.innerHTML = `
     <h1>Copy settings</h1>
-    <p>This copies the settings, API key, profile and notes${data.summary ? ", and summary" : ""}
-      from your other device. Anything already set up here will be replaced.</p>
+    <p>This copies the settings${data.mentor?.apiKey ? ", API key" : ""}, profile and notes${data.summary ? ", and summary" : ""}
+      from your other device. Anything already set up here will be replaced${data.mentor?.apiKey ? "" :
+      ", except an API key you've already added here"}.</p>
     <p class="row">
       <button type="button" class="primary" id="do-import">Copy to this device</button>
       <button type="button" id="no-import">Cancel</button>
     </p>`;
   view.querySelector("#do-import").onclick = () => {
     const keep = exportAll();
-    importAll({ conversation: keep.conversation, today: keep.today, summary: keep.summary, ...data });
+    importAll(keepKey({ conversation: keep.conversation, today: keep.today, summary: keep.summary, ...data }));
     location.hash = "#/";
   };
   view.querySelector("#no-import").onclick = () => { location.hash = "#/"; };
@@ -125,8 +132,11 @@ function download(name, type, text) {
 export function backupSection() {
   return `
     <h2>Backup</h2>
-    <p class="muted small">Save everything to a file: settings, API key, notes, summary and
-      today's conversation. Keep it somewhere private. Restoring replaces what's on this device.</p>
+    <p class="muted small">Save everything to a file: settings, profile, notes, summary and
+      today's conversation. Keep it somewhere private. Restoring replaces what's on this device
+      (a backup without a key keeps the key already here).</p>
+    <label class="choice small"><input type="checkbox" id="backup-key"><span>Include my API key
+      <span class="muted block">Anyone who opens the file could then use your key.</span></span></label>
     <p class="row">
       <button type="button" id="export">Save backup file</button>
       <button type="button" id="import">Restore from file</button>
@@ -139,7 +149,8 @@ function wireBackup(view) {
   const msg = view.querySelector("#backup-msg");
   view.querySelector("#export").addEventListener("click", () => {
     download(`mentors-backup-${todayString()}.json`, "application/json",
-      JSON.stringify({ app: "mentors", version: 1, ...exportAll() }, null, 2));
+      JSON.stringify({ app: "mentors", version: 1,
+        ...exportAll({ withKey: view.querySelector("#backup-key").checked }) }, null, 2));
   });
   const file = view.querySelector("#import-file");
   view.querySelector("#import").addEventListener("click", () => file.click());
@@ -153,7 +164,7 @@ function wireBackup(view) {
       msg.innerHTML = `Replace everything on this device with this backup?
         <span class="row"><button type="button" class="primary" id="restore-yes">Replace</button>
         <button type="button" id="restore-no">Cancel</button></span>`;
-      msg.querySelector("#restore-yes").onclick = () => { importAll(data); location.hash = "#/"; };
+      msg.querySelector("#restore-yes").onclick = () => { importAll(keepKey(data)); location.hash = "#/"; };
       msg.querySelector("#restore-no").onclick = () => { msg.innerHTML = ""; };
     } catch (err) {
       msg.className = "small error";

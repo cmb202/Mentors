@@ -42,6 +42,27 @@ function checkStop(stop) {
   }
 }
 
+// Check a key when it's saved, before anything else relies on it. This asks
+// Anthropic to count the words in a one-word message, which costs nothing,
+// so it confirms the key (and that it may use the chosen model) for free.
+// Resolves with "ok", or with "unchecked" when the check itself couldn't run
+// (no connection, Claude busy); throws a MentorError when the key is refused.
+export async function checkKey({ apiKey, model }) {
+  let res;
+  try {
+    res = await fetch(API + "/count_tokens", {
+      method: "POST",
+      headers: headers(apiKey),
+      body: JSON.stringify({ model, messages: [{ role: "user", content: "Hello" }] }),
+    });
+  } catch {
+    return "unchecked";
+  }
+  if (res.ok) return "ok";
+  if (res.status === 401 || res.status === 403) throw await explain(res);
+  return "unchecked";
+}
+
 // One request, whole answer at once. Used for the daily pairing and the
 // summary. With a schema, the answer is JSON in that shape.
 export async function ask({ apiKey, model, system, messages, maxTokens = 2000, effort, schema }) {

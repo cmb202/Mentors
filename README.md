@@ -44,7 +44,7 @@ tools/build_texts.py   downloads the texts and builds data/
 
 ## Conversations and your API key
 
-The mentor runs on Claude, using an API key you create with Anthropic and paste into Settings. The key, your profile, notes, conversations and summary are stored in your browser only. Requests go straight from your browser to Anthropic; there is no server in between. Without a key, the app still shows a random daily passage from your traditions.
+The mentor runs on Claude, using an API key you create with Anthropic and paste into Settings. The key, your profile, notes, conversations and summary are stored in your browser only. Requests go straight from your browser to Anthropic; there is no server in between. Settings checks a new key with Anthropic before saving it, and backup files and QR codes leave the key out unless you tick "Include my API key". A Content Security Policy in `index.html` lets the page run only its own code and send data only to Anthropic. Without a key, the app still shows a random daily passage from your traditions.
 
 Each day, the app offers the mentor twelve random passages from your traditions, and it picks a main passage and an echo on the same theme. Those passages are the only words it may quote; everything else is paraphrased and named. Its quotations become links to the passage in the library.
 
