@@ -1,14 +1,16 @@
-// Small line drawings for the six traditions, in the owl's style:
+// Small line drawings for the seven traditions, in the owl's style:
 // one grey line weight, rounded ends, no fill.
 //
 //   Stoic      laurel        Taoist   flowing water
 //   Theravada  lotus         Hindu    oil lamp (diya)
 //   Ignatian   flame         Psalms   lyre
+//   Hebrew wisdom  scroll
 //
 // iconHTML("stoic") gives the drawing to put in a page. Each one moves a
 // little now and then (see js/icon-motion.js and the end of css/style.css):
 // the laurel and lotus sway, the flame swells, the water flows, the lamp
-// flickers, and the lyre's strings tremble.
+// flickers, the lyre's strings tremble, and the scroll's lines are read
+// again, one after another.
 
 // A leaf: a pointed oval from (x, y), length len, turned by angle degrees.
 const leaf = (x, y, angle, len = 4.2, w = 1.1) =>
@@ -83,6 +85,15 @@ const DRAWINGS = {
       <animate attributeName="d" begin="indefinite" dur="1.3s" fill="remove" data-delay="0.25"
         values="M14.4 9.2Q14.4 14.6 14.4 20;M14.4 9.2Q13.1 14.6 14.4 20;M14.4 9.2Q15.6 14.6 14.4 20;M14.4 9.2Q13.4 14.6 14.4 20;M14.4 9.2Q15.2 14.6 14.4 20;M14.4 9.2Q13.8 14.6 14.4 20;M14.4 9.2Q14.8 14.6 14.4 20;M14.4 9.2Q14.2 14.6 14.4 20;M14.4 9.2Q14.4 14.6 14.4 20"/>
     </path>`,
+
+  "hebrew-wisdom": `
+    <path d="M7 5.5H17"/>
+    <path d="M7 18.5H17"/>
+    <rect x="4" y="3.5" width="3" height="17" rx="1.5"/>
+    <rect x="17" y="3.5" width="3" height="17" rx="1.5"/>
+    <path class="read" pathLength="10" d="M9.5 9H14.5"/>
+    <path class="read r2" pathLength="10" d="M9.5 12H14.5"/>
+    <path class="read r3" pathLength="10" d="M9.5 15H13"/>`,
 };
 
 // The two times of day on the home screen, in the same style.
