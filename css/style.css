@@ -180,6 +180,7 @@ button.primary { background: var(--accent); color: var(--paper); border-color: v
 /* Mentor */
 h3 { font-size: 0.95rem; font-weight: 600; margin: 1.25rem 0 0.4rem; }
 .echo-title { color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+.difference { margin: -0.25rem 0 0.6rem; font-style: italic; }
 .passage.echo .passage-text { font-size: 1rem; }
 .passage.highlight { border-color: var(--accent); }
 .field { display: block; font-weight: 600; margin: 1.25rem 0 0.25rem; }

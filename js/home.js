@@ -90,7 +90,8 @@ async function todaysReadings(settings, fresh, status) {
       status("Choosing today's passages…");
       try {
         const pair = await choosePair(settings);
-        saved = { date: todayString(), ...pair.main, echo: pair.echo, theme: pair.theme, pool: pair.pool, mentorTried: true };
+        saved = { date: todayString(), ...pair.main, echo: pair.echo, kind: pair.kind, difference: pair.difference,
+          theme: pair.theme, pool: pair.pool, mentorTried: true };
       } catch (err) {
         pairingError = err.message;
       }
@@ -101,7 +102,7 @@ async function todaysReadings(settings, fresh, status) {
   const main = await quotable(saved);
   const echo = saved.echo ? await quotable(saved.echo) : null;
   const pool = await Promise.all((saved.pool || []).map(quotable));
-  return { main, echo, theme: saved.theme, pool: pool.filter(Boolean),
+  return { main, echo, kind: saved.kind, difference: saved.difference, theme: saved.theme, pool: pool.filter(Boolean),
     mainPlain: saved.plain, echoPlain: saved.echo?.plain };
 }
 
@@ -134,7 +135,7 @@ export async function showHome(view, { fresh = false } = {}) {
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   pairingError = "";
-  const { main, echo, theme, pool, mainPlain, echoPlain } = await todaysReadings(settings, fresh,
+  const { main, echo, kind, difference, theme, pool, mainPlain, echoPlain } = await todaysReadings(settings, fresh,
     (msg) => { view.innerHTML = `<p class="muted small date">${esc(date)}</p><p class="muted">${esc(msg)}</p>`; });
 
   view.innerHTML = `
@@ -152,7 +153,8 @@ export async function showHome(view, { fresh = false } = {}) {
     <h2>A Passage for Today${theme ? ` <span class="muted small">· ${esc(theme)}</span>` : ""}</h2>
     ${readingHTML(main, tradName(main.tradition), mainPlain)}
     ${echo ? `
-      <h3 class="echo-title">Echo</h3>
+      <h3 class="echo-title">${kind === "different" ? "A Different View" : "Echo"}</h3>
+      ${kind === "different" && difference ? `<p class="muted small difference">${esc(difference)}</p>` : ""}
       ${readingHTML(echo, tradName(echo.tradition), echoPlain).replace('class="passage"', 'class="passage echo"')}` : ""}
     <p><button type="button" id="another">Another passage</button></p>
     ${pairingError ? `<p class="error small">Couldn't choose today's pair: ${esc(pairingError)}</p>` : ""}
@@ -189,6 +191,8 @@ export async function showHome(view, { fresh = false } = {}) {
       time: () => chosenTime || likelyTime(),
       main: main.id,
       echo: echo?.id,
+      kind,
+      difference,
       passages,
     });
   }

@@ -75,7 +75,7 @@ export function passageBlock(p) {
 
 // Everything the mentor is told before the conversation.
 // names: tradition names; passages: [{ id, ref, title, translator, text }]
-export function buildSystem({ settings, mentor, summary, names, time, main, echo, passages }) {
+export function buildSystem({ settings, mentor, summary, names, time, main, echo, kind, difference, passages }) {
   const parts = [
     core(names.join(", ")),
     VOICE,
@@ -91,7 +91,11 @@ export function buildSystem({ settings, mentor, summary, names, time, main, echo
     `Summary of past conversations: ${summary.trim() || "This is the first conversation."}`,
     today(time, settings.depth),
     main
-      ? `Today's passage is [${main}]${echo ? `, with an echo from another text in [${echo}]` : ""}. The person may already have read them on the home screen. The app opened the conversation by asking "What's on your mind?"`
+      ? `Today's passage is [${main}]${echo
+          ? (kind === "different"
+            ? `, paired with a different view in [${echo}], which disagrees with it${difference ? `: ${difference.trim().replace(/\.?$/, ".")}` : "."} The home screen shows the second under the heading "A Different View". If the person takes it up, give each side its own reasons and don't settle it for them`
+            : `, with an echo from another text in [${echo}]`)
+          : ""}. The person may already have read them on the home screen. The app opened the conversation by asking "What's on your mind?"`
       : `The app opened the conversation by asking "What's on your mind?"`,
     "Passages you may quote (the only text you may quote):\n\n" + passages.map(passageBlock).join("\n\n"),
   ];
@@ -99,10 +103,20 @@ export function buildSystem({ settings, mentor, summary, names, time, main, echo
 }
 
 // The request that picks the day's pair from a pool of candidates.
-export function pairingPrompt(candidates, names, singleTradition) {
+// differentAllowed: whether today may be "A Different View" (two passages
+// that disagree); the app keeps those to about once a week, twice at Deep.
+export function pairingPrompt(candidates, names, singleTradition, { differentAllowed = false, depth = "practicing" } = {}) {
+  const other = singleTradition ? "a different text" : "a different tradition";
+  const kinds = `There are three kinds of pair. Most days, choose an agreement: the second passage shares the main one's insight. Often, choose a complement: the second passage takes up the same concern from a different side, for example the inner and the outer, or thought and practice.${differentAllowed
+    ? ` Today you may also choose a different view: the second passage genuinely disagrees with the main one about something that matters, ${singleTradition ? "as texts within one tradition sometimes do (lament against praise, for example)" : "as traditions sometimes do"}. Choose it only if the candidates offer a real, substantive disagreement; never stretch for one. If you choose it, write one plain sentence naming what the two disagree about, without taking a side${depth === "new" ? ", and briefly explain any term you use, since the person is new to these traditions" : ""}.`
+    : " Do not choose a different view today."}`;
   return `You choose the daily reading for a person whose traditions are ${names.join(", ")}.
 
-Below are candidate passages, each with an id. Pick one main passage that stands well on its own as something to sit with today, then one short echo that meets it on the same theme from ${singleTradition ? "a different text" : "a different tradition"}. Favor passages a modern reader can follow; skip fragments, lists of names, and passages that only make sense with their context. Name the shared theme in a few plain words (for example "what is up to us" or "letting go of outcome"). Use only ids from the list.
+Below are candidate passages, each with an id. Pick one main passage that stands well on its own as something to sit with today, then one short second passage from ${other} that pairs with it. Favor passages a modern reader can follow; skip fragments, lists of names, and passages that only make sense with their context. Use only ids from the list.
+
+${kinds}
+
+Name the theme the two share in a few plain words (for example "what is up to us" or "letting go of outcome"); for a different view, name the question they answer differently.
 
 These are old translations, so also put each of the two passages into plain modern English: faithful to what it says, in two to four short sentences, adding no ideas of your own, without quotation marks or commentary.
 
@@ -113,12 +127,14 @@ export const PAIRING_SCHEMA = {
   type: "object",
   properties: {
     main: { type: "string", description: "id of the main passage" },
-    echo: { type: "string", description: "id of the echo passage" },
-    theme: { type: "string", description: "the shared theme, a few plain words" },
+    echo: { type: "string", description: "id of the second passage" },
+    kind: { type: "string", enum: ["agreement", "complement", "different"], description: "how the two relate" },
+    theme: { type: "string", description: "the shared theme, or for a different view the question they answer differently, a few plain words" },
+    difference: { type: "string", description: "for a different view, one plain sentence naming what they disagree about, taking no side; otherwise empty" },
     main_plain: { type: "string", description: "the main passage in plain modern English" },
-    echo_plain: { type: "string", description: "the echo in plain modern English" },
+    echo_plain: { type: "string", description: "the second passage in plain modern English" },
   },
-  required: ["main", "echo", "theme", "main_plain", "echo_plain"],
+  required: ["main", "echo", "kind", "theme", "difference", "main_plain", "echo_plain"],
   additionalProperties: false,
 };
 

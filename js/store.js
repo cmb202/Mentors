@@ -17,7 +17,8 @@ function save(data) {
   localStorage.setItem(KEY, JSON.stringify(data));
 }
 
-// Settings chosen at setup: { traditions: [...], depth, disclaimerSeen }
+// Settings chosen at setup: { traditions: [...], depth, differentViews, disclaimerSeen }
+// differentViews: whether the daily pair may sometimes disagree (on unless turned off).
 export function getSettings() {
   return load().settings || null;
 }
@@ -40,6 +41,18 @@ export function getToday() {
 export function saveToday(today) {
   const data = load();
   data.today = today;
+  save(data);
+}
+
+// The last day the daily pair was "A Different View" (two passages that
+// disagree), so they stay occasional: about once a week, twice at Deep.
+export function getLastDifferentView() {
+  return load().lastDifferentView || null;
+}
+
+export function saveLastDifferentView(date) {
+  const data = load();
+  data.lastDifferentView = date;
   save(data);
 }
 

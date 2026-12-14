@@ -5,12 +5,27 @@
 // conversations; if a day is left open, the next morning asks about it.
 
 import { getCatalog, getText, dailyIds, esc } from "./data.js";
-import { getMentor, getSummary, saveSummary, getConversation, saveConversation } from "./store.js";
+import { getMentor, getSummary, saveSummary, getConversation, saveConversation, getLastDifferentView, saveLastDifferentView } from "./store.js";
 import { todayString, pickRandom, readingAt } from "./readings.js";
 import { ask, stream } from "./claude.js";
 import { buildSystem, pairingPrompt, PAIRING_SCHEMA, SUMMARY_REQUEST, CRISIS_RESOURCES } from "./prompt.js";
 
 const POOL_SIZE = 12;      // candidate passages offered to the mentor each day
+
+// Days to wait after "A Different View" before another is allowed:
+// about once a week, or about twice a week at the Deep level.
+const DIFFERENT_GAP = { new: 7, practicing: 7, deep: 3 };
+
+function daysSince(date) {
+  if (!date) return Infinity;
+  return Math.round((new Date(todayString()) - new Date(date)) / 86400000);
+}
+
+function differentAllowed(settings) {
+  if (settings.differentViews === false) return false;
+  const gap = DIFFERENT_GAP[settings.depth] || DIFFERENT_GAP.practicing;
+  return daysSince(getLastDifferentView()) >= gap;
+}
 
 // ---------- Passages the mentor can see ----------
 
@@ -46,7 +61,7 @@ async function candidatePool(settings) {
 }
 
 // Ask the mentor to choose today's main passage and its echo.
-// Returns { main, echo, theme, pool } as { textId, passageId } references.
+// Returns { main, echo, kind, theme, difference, pool } as { textId, passageId } references.
 export async function choosePair(settings) {
   const mentor = getMentor();
   const catalog = await getCatalog();
@@ -58,13 +73,19 @@ export async function choosePair(settings) {
     effort: "low",
     maxTokens: 4000,
     schema: PAIRING_SCHEMA,
-    messages: [{ role: "user", content: pairingPrompt(pool, names, settings.traditions.length === 1) }],
+    messages: [{ role: "user", content: pairingPrompt(pool, names, settings.traditions.length === 1,
+      { differentAllowed: differentAllowed(settings), depth: settings.depth }) }],
   });
   const main = pool.find((c) => c.id === pick.main);
   const echo = pool.find((c) => c.id === pick.echo && c.id !== pick.main);
   if (!main) throw new Error("The choice didn't match a passage.");
   const ref = (c) => ({ textId: c.textId, passageId: c.passageId });
+  const kind = echo && pick.kind === "different" && differentAllowed(settings) ? "different"
+    : pick.kind === "different" ? "agreement" : pick.kind;
+  if (kind === "different") saveLastDifferentView(todayString());
   return {
+    kind,
+    difference: kind === "different" ? pick.difference : "",
     main: { ...ref(main), plain: pick.main_plain },
     echo: echo ? { ...ref(echo), plain: pick.echo_plain } : null,
     theme: pick.theme,
@@ -180,7 +201,7 @@ export function showConversation(container, ctx) {
     try {
       const system = buildSystem({
         settings: ctx.settings, mentor, summary: getSummary(), names: ctx.names,
-        time: ctx.time(), main: ctx.main, echo: ctx.echo, passages: ctx.passages,
+        time: ctx.time(), main: ctx.main, echo: ctx.echo, kind: ctx.kind, difference: ctx.difference, passages: ctx.passages,
       });
       const reply = await stream({
         apiKey: mentor.apiKey, model: mentor.model, system, messages: conv.messages,
