@@ -26,7 +26,7 @@ img/owl.svg            the owl, as a line drawing (also the browser tab icon)
 img/owl-mark.svg       the same owl with heavier lines, for the header
 img/owl-180.png        the owl as a home-screen icon (iPhone); owl-192/512 for Android
 manifest.webmanifest   the app's name, icon and full-screen look on a phone's home screen
-js/install.js          "Put Mentors on your home screen": steps for iPhone and Android
+js/install.js          home-screen steps: "Getting started" on Welcome, a reminder on Today, folded in Settings
 js/home.js             the home screen: prompts, the day's passage and echo, the mentor
 js/mentor.js           the daily pairing and the day's conversation
 js/verify.js           checks the mentor's quotations against the stored texts
