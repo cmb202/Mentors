@@ -71,6 +71,11 @@ function foundIn(quote, p) {
 // passage it was found in, or null), checked (false for short phrases) }.
 // passages: { id: { text, ... } } for the day's passages. own: the person's
 // own messages, so the mentor can quote them back ("you said ...") freely.
+// The app's own button names. When the mentor mentions one ("tap "Close the
+// day" when you're ready") it isn't quoting a text, so it isn't checked.
+const APP_LABELS = ["Close the day", "Another passage", "Update summary", "Save summary"]
+  .map((l) => normalize(l).trim());
+
 const QUOTE = /(“([^”]+)”|"([^"]+)")(\s*\[([a-z0-9-]+)\])?/gi;
 
 export function splitQuotes(text, passages, own = []) {
@@ -80,8 +85,9 @@ export function splitQuotes(text, passages, own = []) {
     if (m.index > last) parts.push({ text: text.slice(last, m.index) });
     const quote = m[2] ?? m[3];
     const id = m[5] || null;
-    if (wordCount(quote) < MIN_WORDS || own.some((o) => quoteIn(quote, o))) {
-      // Too short to check, or the person's own words: keep it as written,
+    if (wordCount(quote) < MIN_WORDS || own.some((o) => quoteIn(quote, o)) ||
+        APP_LABELS.includes(normalize(quote).trim())) {
+      // Too short to check, the person's own words, or a button's name: keep it as written,
       // with its citation if it has one.
       parts.push({ quote, id, source: id && passages[id] ? passages[id] : null, checked: false });
     } else {
