@@ -13,6 +13,7 @@ import { checkKey } from "./claude.js";
 import { usageSection, wireUsage } from "./usage.js";
 import { dataSections, wireDataSections } from "./transfer.js";
 import { installSection, gettingStarted, wireInstall } from "./install.js";
+import { keyGuide } from "./key-guide.js";
 
 const DEPTHS = [
   { id: "new", name: "New", note: "New to these traditions. Terms are explained, one idea at a time." },
@@ -36,7 +37,7 @@ const GROUPS = [
   { id: "literature", name: "Contemplative literature" },
 ];
 
-export async function showSetup(view) {
+export async function showSetup(view, part) {
   const [catalog, pairings] = await Promise.all([getCatalog(), getPairings()]);
   const current = getSettings() || { traditions: [], depth: "practicing" };
   const name = (id) => catalog.traditions.find((t) => t.id === id).name;
@@ -197,25 +198,23 @@ export async function showSetup(view) {
   });
 
   refresh();
+  // From Today's "add your Claude API key": go straight to the key.
+  if (part === "key") view.querySelector("#conversation-settings")?.scrollIntoView();
 }
 
 // The mentor's settings, shown once setup is done.
 function mentorSection() {
   const m = getMentor();
   return `
-    <h2>Conversation</h2>
+    <h2 id="conversation-settings">Conversation</h2>
 
     <label class="field" for="api-key">Claude API key</label>
     <input type="password" id="api-key" autocomplete="off" spellcheck="false"
       placeholder="sk-ant-…" value="${esc(m.apiKey)}">
     <p class="small" id="key-msg" role="status"></p>
-    <p class="muted small">Conversations run on Claude. To get a key, follow
-      <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Anthropic's guide</a>.
-      You pay Anthropic for what you use: with Sonnet, roughly a few cents per message.</p>
-    <p class="muted small">We suggest a key used only for this app. In the Claude Console, make a
-      workspace called "Mentors", give it a monthly spending limit (a few dollars is plenty to
-      start), and create the key inside it. Then the app can never cost more than that limit, and
-      if the key is ever exposed you can delete it without affecting anything else.</p>
+    <p class="muted small">Conversations run on Claude, Anthropic's AI. You pay Anthropic for what
+      you use, from credits you add yourself: with Sonnet, roughly a few cents per message.</p>
+    ${keyGuide({ open: !m.apiKey })}
 
     <details class="sent-where small">
       <summary>What's sent where</summary>

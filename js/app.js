@@ -2,7 +2,8 @@
 //
 // It decides which screen to show from the part of the address after "#":
 //   #/             the home screen (or setup, the first time)
-//   #/setup        choose traditions and depth
+//   #/setup        choose traditions and depth (Settings, once set up)
+//   #/setup/key    the same, scrolled to the API key
 //   #/library      every text, by tradition
 //   #/saved        passages the person has saved
 //   #/text/<id>    a reader for one text
@@ -25,14 +26,14 @@ const view = document.getElementById("view");
 async function route() {
   try {
     const [, screen, id, passage] = location.hash.split("/");
-    if (screen === "setup") await showSetup(view);
+    if (screen === "setup") await showSetup(view, id);
     else if (screen === "library") await showLibrary(view);
     else if (screen === "saved") showSaved(view, await getCatalog());
     else if (screen === "text" && id) await showText(view, id, passage);
     else if (screen === "import" && id) showImport(view, id);
     else if (!getSettings()) await showSetup(view);
     else await showHome(view);
-    if (!passage) window.scrollTo(0, 0);
+    if (!passage && !(screen === "setup" && id)) window.scrollTo(0, 0);
   } catch (err) {
     view.innerHTML = `<p>Something went wrong: ${esc(err.message)}</p>`;
   }

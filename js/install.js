@@ -8,6 +8,8 @@
 // Where the browser offers its own install button (Chrome and Edge on
 // Android and computers), the section shows an "Install Mentors" button too.
 
+import { keyGuide } from "./key-guide.js";
+
 // Already opened from the home screen: nothing to explain.
 const standalone = () =>
   matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -88,7 +90,8 @@ export function gettingStarted() {
         ${first}
         <li><strong>Choose your traditions and depth,</strong> just below.</li>
         <li><strong>Add your Claude API key</strong> in Settings when you'd like to talk things through.
-          The daily passages work without it.</li>
+          The daily passages work without it.
+          ${keyGuide()}</li>
       </ol>
     </section>`;
 }
