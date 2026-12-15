@@ -67,11 +67,22 @@ export function byline(t) {
 }
 
 // ---------- Texts with more than one version ----------
+
+// Claude's translations have not been checked by people who read the
+// original languages. This line says so once on each screen that shows
+// them: Today (js/home.js), the reader (js/library.js) and setup (js/setup.js).
+export const UNVALIDATED_NOTE =
+  "Claude's translations have not yet been validated by native speakers of the original languages.";
+
+// Whether a text comes in Claude's translation.
+export function hasClaudeTranslation(t) {
+  return !!t?.versions?.some((v) => v.id === "claude");
+}
 //
 // Some texts (the Analects and the Zen texts so far) come in more than one
 // version: Claude's translation from the original language, a classic
-// public domain translation where one exists, and the original itself. t.versions lists them in order;
-// each passage keeps Claude's words in p.text and the others in
+// public domain translation where one exists, and the original itself.
+// t.versions lists them in order; each passage keeps Claude's words in p.text and the others in
 // p.versions, by id. Settings decides which English one is shown first;
 // a switch on the passage swaps between them in place.
 
