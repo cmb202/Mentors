@@ -1,5 +1,7 @@
 // Loading the library, plus small helpers every screen uses.
 
+import { isSaved } from "./store.js";
+
 let catalog = null;
 let pairings = null;
 const textCache = {};
@@ -99,12 +101,37 @@ export function versionText(t, p, versionId) {
   return !t.versions || versionId === t.versions[0].id ? p.text : p.versions[versionId];
 }
 
-// How a version is named in a citation: "Claude's translation from the
-// Chinese", "James Legge", or the translator for a text with one version.
-export function versionCredit(t, versionId) {
+// Who a citation credits: the author, with the translation in brackets.
+//   Marcus Aurelius (trans. George Long, 1862)
+//   Confucius and his disciples (trans. James Legge, 1861)
+//   Confucius and his disciples (Claude's translation from the Chinese, 2026)
+//   Confucius and his disciples (the original Chinese)
+//   trans. F. Max Müller, 1881                 (no single author)
+//   King James Version, 1611
+// versionId: for a text with versions, the one on screen. ref: the
+// citation it follows, so an author it already names ("Epictetus,
+// Discourses: ...") isn't said twice.
+export function versionCredit(t, versionId = null, ref = "") {
   const v = t.versions?.find((x) => x.id === versionId);
-  if (!v) return t.translator;
-  return v.translator || v.label;
+  let translation;
+  if (v && !v.translator) {
+    translation = v.label.replace(/^The /, "the ");
+    if (v.id === "claude") translation += `, ${t.year}`;
+  } else {
+    const who = v ? v.translator : t.translator;
+    translation = who === "King James translators" ? `King James Version, ${t.year}`
+      : `trans. ${who}, ${v ? v.year : t.year}`;
+  }
+  const author = citeAuthor(t);
+  if (!author || ref.startsWith(author)) return translation;
+  return `${author} (${translation})`;
+}
+
+// The author as a citation names them: without the notes the library
+// shows ("Wumen Huikai (Japanese: Mumon Ekai)" is cited as "Wumen Huikai",
+// "attributed to Sengcan, the Third Ancestor" as "attributed to Sengcan").
+function citeAuthor(t) {
+  return (t.author || "").replace(/\s*\(.*?\)/g, "").split(",")[0].trim();
 }
 
 // One passage (or a run of passages), with its citation and a link to the
@@ -114,13 +141,17 @@ export function versionCredit(t, versionId) {
 // version (the run's words joined, for a run), shown: the version to show
 // first, and any notes on where the translations differ (or, for a text
 // with no classic translation, on hard places: t.noteLabel names them).
-export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, notes = [] } = {}) {
+//
+// save: { passageId, tradition } adds a Save button to the citation line
+// (js/saved.js does the saving); tradition is the tradition's name.
+export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, notes = [], save = null } = {}) {
+  const saveButton = save ? saveButtonHTML(t, ref, save) : "";
   if (!t.versions || !alt) {
     return `
     <article class="passage" ${id ? `id="${esc(id)}"` : ""}>
       <p class="passage-text">${esc(text)}</p>
-      <div class="cite">${esc(ref)} · ${esc(t.translator)} ·
-        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a></div>
+      <div class="cite">${esc(ref)} · <span class="credit">${esc(versionCredit(t, null, ref))}</span> ·
+        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a>${saveButton}</div>
     </article>`;
   }
   shown = shown || t.versions[0].id;
@@ -128,7 +159,7 @@ export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, n
       <p class="passage-text" data-version="${esc(v.id)}" ${v.lang ? `lang="${esc(v.lang)}"` : ""}
         ${v.id === shown ? "" : "hidden"}>${esc(alt[v.id])}</p>`).join("");
   const buttons = t.versions.map((v) => `
-        <button type="button" data-version="${esc(v.id)}" data-credit="${esc(versionCredit(t, v.id))}"
+        <button type="button" data-version="${esc(v.id)}" data-credit="${esc(versionCredit(t, v.id, ref))}"
           aria-pressed="${v.id === shown}" title="${esc(v.label)}" ${v.lang ? `lang="${esc(v.lang)}"` : ""}>${esc(v.name)}</button>`).join("");
   const note = notes.length ? `
       <details class="version-note small">
@@ -139,10 +170,27 @@ export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, n
     <article class="passage" ${id ? `id="${esc(id)}"` : ""}>
       ${texts}
       <div class="version-switch small" role="group" aria-label="Translation">${buttons}</div>${note}
-      <div class="cite">${esc(ref)} · <span class="credit">${esc(versionCredit(t, shown))}</span> ·
-        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a></div>
+      <div class="cite">${esc(ref)} · <span class="credit">${esc(versionCredit(t, shown, ref))}</span> ·
+        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a>${saveButton}</div>
     </article>`;
 }
+
+// The key a saved passage is kept under: the text and the citation.
+export function savedKey(textId, ref) {
+  return `${textId}|${ref}`;
+}
+
+// A small bookmark and the word "Save" (or "Saved" once it is).
+export function saveButtonHTML(t, ref, { passageId, tradition }) {
+  const on = isSaved(savedKey(t.id, ref));
+  return `<button type="button" class="save-passage" aria-pressed="${on}"
+      data-text-id="${esc(t.id)}" data-passage-id="${esc(passageId)}" data-ref="${esc(ref)}"
+      data-title="${esc(t.title)}" data-source="${esc(t.source)}" data-tradition="${esc(tradition)}"
+      title="${on ? "Saved. Tap to remove from Saved passages" : "Save this passage"}">${BOOKMARK}<span>${on ? "Saved" : "Save"}</span></button>`;
+}
+
+export const BOOKMARK = `<svg class="bookmark" viewBox="0 0 16 20" aria-hidden="true" focusable="false">
+  <path d="M3 1.5h10a1 1 0 0 1 1 1v16l-6-4.2-6 4.2v-16a1 1 0 0 1 1-1z"/></svg>`;
 
 // The version switch: one listener for the whole app, since passages are
 // drawn and redrawn on every screen. A tap shows that version's words in

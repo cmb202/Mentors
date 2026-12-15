@@ -37,6 +37,7 @@ js/transfer.js         QR code to another device, backup file, calendar reminder
 js/vendor/qrcode.mjs   QR code maker by Kazuhiko Arase (MIT licence), copied unchanged
 js/setup.js            setup, and Settings (API key, model, voice, profile, notes, summary)
 js/library.js          the library and the reader
+js/saved.js            saving passages: the Save button, the Saved screen, and its plain text file
 js/readings.js         choosing the day's reading
 js/store.js            what the app remembers, kept in your browser only
 js/data.js             loading the texts, and small shared helpers
@@ -57,6 +58,10 @@ sources/genjokoan.txt  the Japanese of Dōgen's Genjōkōan, saved once from the
 The mentor runs on Claude, using an API key you create with Anthropic and paste into Settings. The key, your profile, notes, conversations and summary are stored in your browser only. Requests go straight from your browser to Anthropic; there is no server in between. Settings checks a new key with Anthropic before saving it, and backup files and QR codes leave the key out unless you tick "Include my API key". A Content Security Policy in `index.html` lets the page run only its own code and send data only to Anthropic. Without a key, the app still shows a random daily passage from your traditions.
 
 Each day, the app picks a theme (one that hasn't come up in the last week), then offers the mentor twelve passages from your traditions: eight on that theme, spread across your traditions, and four at random. The mentor picks a main passage and an echo. "On a theme…" next to "Another passage" asks for a pair on a theme you choose. Those passages are the only words the mentor may quote; everything else is paraphrased and named. The app checks every quotation of three words or more against them (in any stored translation): a match becomes a link to the passage in the library, and anything else loses its quotation marks and is labeled "paraphrase, not an exact quote".
+
+## Saved passages
+
+The bookmark on every passage (on Today and in the Library) saves it to "Saved passages", at the top of the Library. Each saved passage keeps its own copy of the words in the translation that was on screen, with its citation, translator, source link and the date it was saved; Claude's translations keep the note that they haven't been validated. Saved passages stay in this browser, go into the backup file in Settings (so a restore brings them back), and can be downloaded as a plain UTF-8 text file that opens anywhere.
 
 ## Where the texts come from
 

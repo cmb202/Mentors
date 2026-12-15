@@ -45,7 +45,7 @@ export async function quotable({ textId, passageId }) {
   const words = (v) => r.items.map((p) => versionText(t, p, v)).join("\n\n");
   return {
     id: passageId, textId, passageId, ref: r.ref, title: t.title,
-    translator: shown ? versionCredit(t, shown) : t.translator,
+    translator: versionCredit(t, shown, r.ref),
     tradition: t.tradition, text: words(shown), reading: r, t,
     shown,
     alt: t.versions ? Object.fromEntries(t.versions.map((v) => [v.id, words(v.id)])) : null,

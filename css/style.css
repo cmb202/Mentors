@@ -526,6 +526,27 @@ details.sent-where summary { padding: 0.2rem 0; }
   width: 9.5rem;
 }
 
+/* Saved passages (js/saved.js): a small bookmark and "Save" at the end of
+   each citation line, filled in once the passage is saved. */
+.save-passage {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  float: right; margin-left: 0.75rem;
+  border: 0; background: none; padding: 0.1rem 0; min-height: 0;
+  font: inherit; font-size: 0.8rem; color: var(--muted); cursor: pointer;
+}
+.save-passage:hover { color: var(--ink); }
+.save-passage[aria-pressed="true"] { color: var(--accent); }
+.bookmark { width: 0.8em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; vertical-align: -0.12em; }
+.save-passage[aria-pressed="true"] .bookmark { fill: currentColor; }
+.cite-top .save-passage { float: none; display: flex; margin: 0.3rem 0 0; }   /* on Today, its own line under the citation */
+.saved-link { margin: 0.25rem 0 0.5rem; }
+.saved-link a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; }
+.saved-link .muted { margin-left: 0.4rem; }
+.save-example { white-space: nowrap; color: var(--muted); }
+.save-example .bookmark { margin-right: 0.2rem; }
+.saved .unvalidated { margin: 0 0 0.4rem; }
+.removed { margin: 0 0 0.75rem; }
+
 /* "Put Mentors on your home screen" (js/install.js). */
 details.install ol { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
 details.install li { margin: 0.2rem 0; }
