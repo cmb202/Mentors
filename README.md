@@ -1,6 +1,6 @@
 # Mentors
 
-A small, free app for a daily contemplative practice drawn from the traditions you choose: Stoic, Theravada Buddhist, Ignatian, Taoist, Hindu, Confucian, the Psalms, and Hebrew wisdom (Job, Proverbs, Ecclesiastes and Pirke Avot). The mentor quotes only from verified public domain texts, and every quotation carries its citation.
+A small, free app for a daily contemplative practice drawn from the traditions you choose: Stoic, Theravada Buddhist, Ignatian, Taoist, Hindu, Confucian, Zen, the Psalms, and Hebrew wisdom (Job, Proverbs, Ecclesiastes and Pirke Avot). The mentor quotes only from verified public domain texts, and every quotation carries its citation.
 
 This is a proof of concept, built step by step.
 
@@ -46,6 +46,8 @@ data/themes.json       the daily passages sorted into about 20 themes, for theme
 tools/build_texts.py   downloads the texts and builds data/
 tools/build_themes.py  sorts the daily passages into themes (rerun after adding texts)
 sources/analects-*.md  Claude's translation of the Analects, and where it differs from Legge's
+sources/*-claude.md    Claude's translations of the Zen texts; sources/zen-notes.md, notes on hard places
+sources/genjokoan.txt  the Japanese of Dōgen's Genjōkōan, saved once from the SAT database
 ```
 
 ## Conversations and your API key
@@ -60,7 +62,9 @@ Each day, the app picks a theme (one that hasn't come up in the last week), then
 
 ### Claude's translations
 
-Where Claude has translated a text itself (so far, the Confucian Analects), the translation was made once, reviewed, and stored in `sources/` like any other text; nothing is translated live. Each passage keeps three versions: Claude's translation, the classic public domain translation (Legge's, 1861) and the original Chinese. A switch under the passage changes between them, and Settings chooses which translation comes first. `sources/analects-notes.md` lists the passages where Claude's and Legge's translations differ in meaning; each note shows under its passage. Claude's text is in `sources/analects-claude.md`: edit a passage there and rebuild.
+Where Claude has translated a text itself (so far, the Confucian Analects and the three Zen texts), the translation was made once, reviewed, and stored in `sources/` like any other text; nothing is translated live. Each passage keeps three versions: Claude's translation, the classic public domain translation (Legge's, 1861) and the original Chinese. A switch under the passage changes between them, and Settings chooses which translation comes first. `sources/analects-notes.md` lists the passages where Claude's and Legge's translations differ in meaning; each note shows under its passage. Claude's text is in `sources/analects-claude.md`: edit a passage there and rebuild.
+
+The Zen texts (the Gateless Gate, Faith in Mind, and Dōgen's Genjōkōan) have no public domain English translation, so each passage has two versions: Claude's translation and the original. The Chinese comes from [CBETA](https://www.cbeta.org)'s digital edition of the Taishō canon (free for non-commercial use), downloaded by the build; the Japanese of the Genjōkōan comes from the Taishō text on the [SAT database](https://21dzk.l.u-tokyo.ac.jp/SAT2018/T2582.html), saved once into `sources/genjokoan.txt`. The build checks that the passages cover each original in order, with nothing left out. `sources/zen-notes.md` holds short notes on hard places (shown under the passage as "About this translation"). These translations have not yet been checked by a reader of classical Chinese or Japanese.
 
 To rebuild the library:
 

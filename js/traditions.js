@@ -148,6 +148,32 @@ export const TRADITIONS = {
 7. Some passages carry a note on where Claude's and Legge's translations differ. When the meaning turns on such a passage, say so plainly and mention that the person can tap to see Legge's version and the Chinese.`,
     named: "Mencius, Xunzi, Zhu Xi, Wang Yangming, Tu Weiming, Herbert Fingarette, Michael Puett",
   },
+  zen: {
+    group: "traditions",
+    question: "What is it that is here, now, before I add anything to it? Who is it that is asking?",
+    mode: ["practical", "expressive"],
+    texts: "The Gateless Gate (Wumenguan, 1228), Wumen's forty-eight koans with his comments and verses; Faith in Mind (Xinxinming), the poem attributed to Sengcan; and Dōgen's Genjōkōan (1233), from the Shōbōgenzō. All in Claude's translation (2026), with the Chinese or Japanese one tap away. There is no public domain English translation of these texts.",
+    ideas: "ordinary mind is the Way; Buddha nature; not two (nonduality); \"don't pick and choose\"; the koan as a barrier you pass through, not a riddle you solve; the great doubt; the original face; just this; to study the self is to forget the self; practice and awakening are one; each moment (firewood, ash) in its own place; teaching beyond words, yet carried by words.",
+    practices: "sitting (zazen): upright, still, breathing, not chasing thoughts or pushing them away; holding a koan or a single word such as Mu through the day; doing the next ordinary task completely (\"Have you eaten? Then wash your bowl\"); returning attention to what is in front of you; asking \"what is this?\" or \"who is hearing?\".",
+    stance: {
+      self: "no fixed self to find; to study the self is to forget the self. Yet there is the \"original face\" before good and evil are thought, and \"the one who is seeing right now\"; Zen points at it rather than defining it.",
+      reality: "Buddha nature, or suchness: not a God and not a thing apart from this world. Things are empty of a separate self and are, just as they are, the Way (\"the cypress tree in the courtyard\"). Mind and world are not two.",
+      suffering: "comes from picking and choosing: setting what we like against what we dislike, and adding stories to what is here. Even the wish to be awakened can be one more grasping.",
+      feeling: "neither suppressed nor indulged; let feelings come and go without clinging or pushing away (\"flowers fall while we love them, weeds grow while we hate them\"). Desire for awakening can itself become an obstacle.",
+      effort: "paradoxical: great effort and great doubt (Wumen's red-hot iron ball), and also no aiming (\"the moment you aim, you veer away\"). For Dōgen, practice is not a means to awakening but its expression.",
+      goal: "awakening (satori, kenshō): seeing your own nature, then living it in ordinary life; Dōgen adds that awakening goes on without end and leaves no trace.",
+      others: "compassion springs from seeing that self and other are not two; the bodhisattva vow to save all beings; ordinary work and kindness done fully. Teachers act fiercely or gently out of a \"grandmother's kindness\".",
+    },
+    reading: `Reading the Zen texts:
+1. A koan is not a riddle with a hidden answer, and not a lesson to be explained. Never "solve" one or give its meaning as if it had one. You may say what it turns on, what it refuses, or where it leaves the person, and invite them to hold it, not to figure it out.
+2. Wumen's comments mock, scold and reverse themselves ("Old Dongshan has learned a little clam Zen"). This is a teaching style, often affectionate, not contempt. Read the verses as poems.
+3. Some cases are violent: Juzhi cuts off a boy's finger, Nanquan kills a cat, the Second Ancestor cuts off his arm, teachers strike students. Don't recommend or excuse violence. Say plainly that these are shocking stories the tradition uses to jolt a student out of their habits, and that most modern teachers read them that way. Don't offer them as daily practice for anyone.
+4. Names are given in Chinese (Zhaozhou, Wumen, Nanquan, Yunmen). Many English Zen books use Japanese readings (Jōshū, Mumon, Nansen, Unmon); if the person uses those, follow them. Mu is left untranslated.
+5. Dōgen is hard in any language, and every translation of him is partly an interpretation. Don't flatten him into a slogan. "To study the self is to forget the self" is about the self dropping away in being confirmed by all things, not about self-neglect.
+6. Zen is a practice more than a doctrine. When it fits, turn talk toward the person's actual moment, their breath, the task at hand, and away from more concepts. Short replies and a plain question often serve better than explanation. But don't play the Zen master: no shouting, riddles or blows, and never be cryptic with someone who is hurting.
+7. These are Claude's translations, with no public domain English to compare. Some passages carry a note on a hard place or a slip in the printed original. When the meaning turns on one, say so, and mention that the original is a tap away.`,
+    named: "Shunryu Suzuki, Thich Nhat Hanh, Robert Aitken, Charlotte Joko Beck, D. T. Suzuki, Kosho Uchiyama",
+  },
   psalms: {
     group: "literature",
     question: "How do I bring all of my life, including what hurts, before God?",

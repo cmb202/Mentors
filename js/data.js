@@ -79,10 +79,10 @@ export function hasClaudeTranslation(t) {
   return !!t?.versions?.some((v) => v.id === "claude");
 }
 //
-// Some texts (the Analects so far) come in more than one version: Claude's
-// translation from the original language, a classic public domain
-// translation, and the original itself. t.versions lists them in order;
-// each passage keeps Claude's words in p.text and the others in
+// Some texts (the Analects and the Zen texts so far) come in more than one
+// version: Claude's translation from the original language, a classic
+// public domain translation where one exists, and the original itself.
+// t.versions lists them in order; each passage keeps Claude's words in p.text and the others in
 // p.versions, by id. Settings decides which English one is shown first;
 // a switch on the passage swaps between them in place.
 
@@ -112,7 +112,8 @@ export function versionCredit(t, versionId) {
 //
 // For a text with versions, pass alt: { versionId: words } for every
 // version (the run's words joined, for a run), shown: the version to show
-// first, and any notes on where the translations differ.
+// first, and any notes on where the translations differ (or, for a text
+// with no classic translation, on hard places: t.noteLabel names them).
 export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, notes = [] } = {}) {
   if (!t.versions || !alt) {
     return `
@@ -131,7 +132,7 @@ export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, n
           aria-pressed="${v.id === shown}" title="${esc(v.label)}" ${v.lang ? `lang="${esc(v.lang)}"` : ""}>${esc(v.name)}</button>`).join("");
   const note = notes.length ? `
       <details class="version-note small">
-        <summary>Where the translations differ</summary>
+        <summary>${esc(t.noteLabel || "Where the translations differ")}</summary>
         ${notes.map((n) => `<p>${esc(n)}</p>`).join("")}
       </details>` : "";
   return `

@@ -938,6 +938,199 @@ ANALECTS_META = {
     ],
 }
 
+
+# ---------------------------------------------------------------- Zen
+#
+# No public domain English translation exists for any of the three Zen
+# texts, so each comes in two versions: Claude's translation (in
+# sources/*-claude.md) and the original. The Chinese of the Gateless Gate
+# and Faith in Mind comes from CBETA's digital Taishō canon; the Japanese
+# of Dōgen's Genjōkōan was saved once from the SAT database into
+# sources/genjokoan.txt. Notes on hard places are in sources/zen-notes.md.
+
+CBETA = "https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/{vol}/{no}.xml"
+TEI = "{http://www.tei-c.org/ns/1.0}"
+CBNS = "{http://www.cbeta.org/ns/1.0}"
+
+def fetch_cbeta(vol, no, cache):
+    path = cache / f"{no}.xml"
+    if not path.exists():
+        print(f"  downloading CBETA {no}")
+        with urllib.request.urlopen(CBETA.format(vol=vol, no=no)) as r:
+            path.write_bytes(r.read())
+    return path
+
+def cbeta_divs(path):
+    """The text's divisions: [(heading, [block, ...])]. A block is a
+    paragraph, or a verse with one line per phrase. CBETA's notes and
+    variant readings are left out, except notes the Taishō prints inline."""
+    import xml.etree.ElementTree as ET
+    def words(el):
+        out = []
+        def walk(e, top=False):
+            skip = e.tag in (TEI + "rdg", CBNS + "mulu", TEI + "anchor") or \
+                (e.tag == TEI + "note" and e.get("place") != "inline")
+            if e.tag == TEI + "caesura":
+                out.append("\0")         # a break between phrases of verse
+            elif not skip:
+                out.append(e.text or "")
+                for c in e:
+                    walk(c)
+            if not top:
+                out.append(e.tail or "")
+        walk(el, top=True)
+        return re.sub(r"\s", "", "".join(out)).strip("\0").replace("\0", "\n")
+    body = ET.parse(path).getroot().find(f".//{TEI}body")
+    divs = []
+    for d in body.iter(CBNS + "div"):
+        head = d.find(TEI + "head")
+        blocks = []
+        for c in d:
+            if c.tag == TEI + "p":
+                blocks.append(words(c))
+            elif c.tag == TEI + "lg":
+                blocks.append("\n".join(words(l) for l in c.findall(TEI + "l")))
+        divs.append((words(head) if head is not None else "", blocks))
+    return divs
+
+def headed_md(path):
+    """A file of "## key rest-of-heading" sections: {key: (heading, text)}."""
+    text = path.read_text(encoding="utf-8")
+    found = re.findall(r"^## (\S+)(?: ([^\n]*))?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return {k: (h.strip(), body.strip()) for k, h, body in found}
+
+def zen_notes():
+    """{(text id, passage number): note}, from "## text-id number" sections."""
+    text = (ROOT / "sources" / "zen-notes.md").read_text(encoding="utf-8")
+    found = re.findall(r"^## (\S+) (\S+)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    notes = {(t, n): body.strip() for t, n, body in found}
+    assert len(notes) == len(found), "zen-notes.md: two notes for one passage"
+    return notes
+
+def attach_notes(passages, tid, notes, keys):
+    """keys: {passage number as in the notes: passage}."""
+    for (t, n), body in notes.items():
+        if t == tid:
+            assert n in keys, f"zen-notes.md: {tid} {n} is not a passage"
+            keys[n]["note"] = body
+
+def check_claude(tid, claude, wanted):
+    missing = [k for k in wanted if k not in claude]
+    extra = [k for k in claude if k not in wanted]
+    assert not missing, f"{tid}: no Claude translation for {missing}"
+    assert not extra, f"{tid}: translations for passages that don't exist: {extra}"
+
+def gateless_gate(cache, notes):
+    divs = cbeta_divs(fetch_cbeta("T48", "T48n2005", cache))
+    # Two prefaces (the first is a dedication by others), the table of
+    # contents, the 48 cases, then afterwords by others. Wumen's own
+    # afterword is printed at the end of case 48.
+    preface = divs[1][1]
+    start = next(i for i, (h, _) in enumerate(divs) if h == "趙州狗子")
+    cases = divs[start:start + 48]
+    assert len(cases) == 48 and cases[-1][0] == "乾峯一路", "Gateless Gate: cases not found"
+    after = [i for i, b in enumerate(cases[-1][1]) if b.startswith("從上佛祖")]
+    assert len(after) == 1, "Gateless Gate: Wumen's afterword not found"
+    cases[-1] = (cases[-1][0], cases[-1][1][:after[0]])
+    afterword = divs[start + 47][1][after[0]:]
+    originals = [("preface", "\n\n".join(preface))] + \
+        [(str(n), f"{h}\n\n" + "\n\n".join(b).replace("頌曰：\n\n", "頌曰：\n")) for n, (h, b) in enumerate(cases, 1)] + \
+        [("afterword", "\n\n".join(afterword))]
+    claude = headed_md(ROOT / "sources" / "gateless-gate-claude.md")
+    check_claude("Gateless Gate", claude, [k for k, _ in originals])
+    passages, keys = [], {}
+    for key, zh in originals:
+        name, text = claude[key]
+        if key.isdigit():
+            n = int(key)
+            p = {"id": f"gg-{n}", "ref": f"Gateless Gate, case {n}: {name}",
+                 "section": f"Cases {(n - 1) // 12 * 12 + 1}–{(n - 1) // 12 * 12 + 12}"}
+        else:
+            p = {"id": f"gg-{key}", "ref": f"Gateless Gate, {name}", "section": name}
+        p.update({"text": text, "versions": {"zh": zh}})
+        assert text and zh, f"Gateless Gate {key}: a version is empty"
+        passages.append(p)
+        keys[key] = p
+    attach_notes(passages, "gateless-gate", notes, keys)
+    return passages
+
+def faith_in_mind(cache, notes):
+    divs = cbeta_divs(fetch_cbeta("T48", "T48n2010", cache))
+    poem = "".join(re.sub(r"\s", "", b) for _, blocks in divs for b in blocks)
+    # The Taishō prints the line 一念萬年 as a small note that repeats it
+    # backwards; the usual text has it once.
+    assert "一念萬年萬年一念" in poem, "Faith in Mind: fix not found"
+    poem = poem.replace("一念萬年萬年一念", "一念萬年")
+    couplets = re.findall(r"[^；。]+[；。]", poem)
+    assert "".join(couplets) == poem and len(couplets) == 73, f"Faith in Mind: {len(couplets)} couplets"
+    claude = headed_md(ROOT / "sources" / "faith-in-mind-claude.md")
+    passages, keys, covered = [], {}, []
+    for key, (head, text) in claude.items():
+        rng, name = head.split(" ", 1)
+        a, b = (int(x) for x in rng.split("-"))
+        covered += list(range(a, b + 1))
+        p = {"id": f"xxm-{key}", "ref": f"Faith in Mind {key}: {name}", "section": "Faith in Mind",
+             "text": text, "versions": {"zh": "\n".join(couplets[a - 1:b])}}
+        passages.append(p)
+        keys[key] = p
+    assert covered == list(range(1, 74)), "Faith in Mind: passages don't cover the poem in order"
+    attach_notes(passages, "faith-in-mind", notes, keys)
+    return passages
+
+def genjokoan(notes):
+    original = (ROOT / "sources" / "genjokoan.txt").read_text(encoding="utf-8").split("\n", 1)[1].strip()
+    claude = headed_md(ROOT / "sources" / "genjokoan-claude.md")
+    starts = [(key, *head.split(" ", 1)) for key, (head, _) in claude.items()]
+    passages, keys = [], {}
+    for i, (key, start, name) in enumerate(starts):
+        a = original.index(start)
+        b = original.index(starts[i + 1][1]) if i + 1 < len(starts) else len(original)
+        assert a == (0 if i == 0 else passages[-1]["_end"]), f"Genjōkōan {key}: passages out of order"
+        p = {"id": f"genjo-{key}", "ref": f"Genjōkōan {key}: {name}", "section": "Genjōkōan",
+             "text": claude[key][1], "versions": {"ja": original[a:b]}, "_end": b}
+        passages.append(p)
+        keys[key] = p
+    assert passages[-1]["_end"] == len(original), "Genjōkōan: passages don't cover the text"
+    for p in passages:
+        del p["_end"]
+    attach_notes(passages, "genjokoan", notes, keys)
+    return passages
+
+ZEN_NOTE_LABEL = "About this translation"
+ZEN_META = [
+    {"id": "gateless-gate", "tradition": "zen", "title": "The Gateless Gate (Wumenguan)",
+     "author": "Wumen Huikai (Japanese: Mumon Ekai)", "translator": "Claude", "year": 2026,
+     "translation": "Claude's translation from the Chinese", "noteLabel": ZEN_NOTE_LABEL,
+     "about": "Names are given in their Chinese form. Many English Zen books use the Japanese readings: "
+              "Wumen is Mumon, Zhaozhou is Jōshū, Nanquan is Nansen, Yunmen is Unmon, Baizhang is Hyakujō, "
+              "Mazu is Baso, Dongshan is Tōzan, Deshan is Tokusan, Huineng (the Sixth Ancestor) is Enō, "
+              "Bodhidharma is Daruma. The Gateless Gate is the Mumonkan.",
+     "source": "https://cbetaonline.dila.edu.tw/T2005",
+     "license": "Chinese text: Taishō canon T48 no. 2005 (1928), public domain, digitized by CBETA (free for non-commercial use); Claude's translation made for this app",
+     "versions": [
+         {"id": "claude", "name": "Claude", "label": "Claude's translation from the Chinese"},
+         {"id": "zh", "name": "中文", "label": "the original Chinese", "lang": "zh-Hant"},
+     ]},
+    {"id": "faith-in-mind", "tradition": "zen", "title": "Faith in Mind (Xinxinming)",
+     "author": "attributed to Sengcan, the Third Ancestor", "translator": "Claude", "year": 2026,
+     "translation": "Claude's translation from the Chinese", "noteLabel": ZEN_NOTE_LABEL,
+     "source": "https://cbetaonline.dila.edu.tw/T2010",
+     "license": "Chinese text: Taishō canon T48 no. 2010 (1928), public domain, digitized by CBETA (free for non-commercial use); Claude's translation made for this app",
+     "versions": [
+         {"id": "claude", "name": "Claude", "label": "Claude's translation from the Chinese"},
+         {"id": "zh", "name": "中文", "label": "the original Chinese", "lang": "zh-Hant"},
+     ]},
+    {"id": "genjokoan", "tradition": "zen", "title": "Genjōkōan (from the Shōbōgenzō)",
+     "author": "Dōgen", "translator": "Claude", "year": 2026,
+     "translation": "Claude's translation from the Japanese", "noteLabel": ZEN_NOTE_LABEL,
+     "source": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/T2582.html",
+     "license": "Japanese text: Dōgen (1233), Taishō canon T82 no. 2582, public domain, read on the SAT database; Claude's translation made for this app",
+     "versions": [
+         {"id": "claude", "name": "Claude", "label": "Claude's translation from the Japanese"},
+         {"id": "ja", "name": "日本語", "label": "the original Japanese", "lang": "ja"},
+     ]},
+]
+
 TRADITIONS = [
     {"id": "stoic", "name": "Stoic"},
     {"id": "theravada", "name": "Theravada Buddhist"},
@@ -947,6 +1140,7 @@ TRADITIONS = [
     {"id": "confucian", "name": "Confucian"},
     {"id": "psalms", "name": "Psalms"},
     {"id": "hebrew-wisdom", "name": "Hebrew wisdom"},
+    {"id": "zen", "name": "Zen"},
 ]
 
 TEXTS = [
@@ -1087,6 +1281,16 @@ def main():
         json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
     print(f"{'analects':16} {len(passages):5} passages")
+    notes = zen_notes()
+    for meta, passages in zip(ZEN_META, [gateless_gate(cache, notes), faith_in_mind(cache, notes), genjokoan(notes)]):
+        ids = [p["id"] for p in passages]
+        assert len(ids) == len(set(ids)), f"duplicate passage ids in {meta['id']}"
+        meta = {**meta, "passages": len(passages)}
+        catalog["texts"].append(meta)
+        (outdir / f"{meta['id']}.json").write_text(
+            json.dumps({**meta, "passages": passages}, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8")
+        print(f"{meta['id']:16} {len(passages):5} passages")
     catalog["texts"].sort(key=lambda t: [x["id"] for x in TRADITIONS].index(t["tradition"]))
     # data/daily.json lists the passages marked as able to stand alone as a
     # daily reading. It was made once by reading every passage, so warn if

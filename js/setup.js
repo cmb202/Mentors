@@ -26,7 +26,7 @@ const TRANSLATIONS = [
   { id: "claude", name: "Claude's translation first",
     note: "Made for this app from the original language, in plain modern English." },
   { id: "classic", name: "The classic translation first",
-    note: "The public domain translation from the 1800s, such as James Legge's (1861)." },
+    note: "The public domain translation from the 1800s, such as James Legge's (1861). Texts with no public domain English, such as the Zen texts, show Claude's either way." },
 ];
 
 // The setup screen's groups, in order. Each tradition's group is set in js/traditions.js.

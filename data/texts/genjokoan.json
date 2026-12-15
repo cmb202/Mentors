@@ -1,0 +1,131 @@
+{
+ "id": "genjokoan",
+ "tradition": "zen",
+ "title": "Genjōkōan (from the Shōbōgenzō)",
+ "author": "Dōgen",
+ "translator": "Claude",
+ "year": 2026,
+ "translation": "Claude's translation from the Japanese",
+ "noteLabel": "About this translation",
+ "source": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/T2582.html",
+ "license": "Japanese text: Dōgen (1233), Taishō canon T82 no. 2582, public domain, read on the SAT database; Claude's translation made for this app",
+ "versions": [
+  {
+   "id": "claude",
+   "name": "Claude",
+   "label": "Claude's translation from the Japanese"
+  },
+  {
+   "id": "ja",
+   "name": "日本語",
+   "label": "the original Japanese",
+   "lang": "ja"
+  }
+ ],
+ "passages": [
+  {
+   "id": "genjo-1",
+   "ref": "Genjōkōan 1: Delusion and awakening",
+   "section": "Genjōkōan",
+   "text": "When all things are the Buddha's teaching, there is delusion and awakening, there is practice, there is birth and there is death, there are buddhas and there are living beings. When the ten thousand things are all without a self, there is no delusion and no awakening, no buddhas and no living beings, no birth and no death. Because the Buddha Way from the start leaps clear of plenty and lack, there is birth and death, delusion and awakening, living beings and buddhas. And yet, even so, flowers fall while we love them, and weeds grow while we hate them. That is all.",
+   "versions": {
+    "ja": "諸法ノ佛法ナル時節。スナハチ迷悟アリ修行アリ。生アリ死アリ。諸佛アリ衆生アリ。萬法トモニワレニアラサル時節。マトヒナク。サトリナク。諸佛ナク衆生ナク。生ナク滅ナシ。佛道モトヨリ豐儉ヨリ跳出セルユヱニ。生滅アリ。迷悟アリ。生佛アリ。シカモカクノコトクナリトイヘトモ。華ハ愛惜ニチリ。草ハ棄嫌ニオフルノミナリ。"
+   },
+   "note": "\"Plenty and lack\" (豐儉) is sometimes read as \"abundance and scarcity\", sometimes as \"the many and the one\". Dōgen's point either way is that the Way is not bound by such pairs."
+  },
+  {
+   "id": "genjo-2",
+   "ref": "Genjōkōan 2: Carrying the self forward",
+   "section": "Genjōkōan",
+   "text": "To carry yourself forward and practice and confirm the ten thousand things is delusion. For the ten thousand things to come forward and practice and confirm the self is awakening. Those who are greatly awakened about delusion are buddhas; those who are greatly deluded about awakening are living beings. Further, some awaken beyond awakening, and some are deluded within delusion.\n\nWhen buddhas are truly buddhas, they do not need to know that they are buddhas. Yet they are confirmed buddhas, and they go on confirming buddha.\n\nWhen you see forms with your whole body and mind, and hear sounds with your whole body and mind, you take them in intimately, but not as a mirror holds a reflection, and not as water holds the moon. When one side is confirmed, the other side is dark.",
+   "versions": {
+    "ja": "自己ヲハコヒテ萬法ヲ修證スルヲ迷トス。萬法ススミテ自己ヲ修證スルハサトリナリ。迷ヲ大悟スルハ諸佛ナリ。悟ニ大迷ナルハ衆生ナリ。サラニ悟上ニ得悟スル漢アリ。迷中又迷ノ漢アリ。諸佛ノマサシク諸佛ナルトキハ。自己ハ諸佛ナリト覺知スルコトヲモチヰス。シカアレトモ證佛ナリ。佛ヲ證シモテユク。身心ヲ擧シテ色ヲ見取シ。身心ヲ擧シテ聲ヲ聽取スルニ。シタシク會取スレトモ。カカミニカケヲヤトスカコトクニアラス。水ト月トノコトクニアラス。一方ヲ證スルトキハ。一方ハクラシ。"
+   }
+  },
+  {
+   "id": "genjo-3",
+   "ref": "Genjōkōan 3: To study the self",
+   "section": "Genjōkōan",
+   "text": "To learn the Buddha Way is to learn the self. To learn the self is to forget the self. To forget the self is to be confirmed by the ten thousand things. To be confirmed by the ten thousand things is to let your own body and mind, and the body and mind of others, fall away. There is a trace of awakening that comes to rest, and this resting trace is carried on and on without end.\n\nWhen you first seek the teaching, you are far from its borders. When the teaching has already been rightly passed to you, at once you are your original self.",
+   "versions": {
+    "ja": "佛道ヲナラフトイフハ。自己ヲナラフナリ。自己ヲナラフトイフハ。自己ヲワスルルナリ。自己ヲワスルルトイフハ。萬法ニ證セラルルナリ。萬法ニ證セラルルトイフハ。自己ノ身心オヨヒ他己ノ身心ヲシテ脱落セシムルナリ。悟迹ノ休歇ナルアリ。休歇ナル悟迹ヲ長長出ナラシム。人ハシメテ法ヲモトムルトキ。ハルカニ法ノ邊際ヲ離却セリ。法ステニオノレニ正傳スルトキ。スミヤカニ本分人ナリ。"
+   }
+  },
+  {
+   "id": "genjo-4",
+   "ref": "Genjōkōan 4: The shore seems to move",
+   "section": "Genjōkōan",
+   "text": "When you ride in a boat and look at the shore, you mistakenly think the shore is moving. When you keep your eyes closely on the boat, you know that it is the boat that moves. In the same way, if you take in the ten thousand things with a confused body and mind, you mistakenly think your own mind and your own nature are permanent. If you look closely at your own actions and return to this very place, it becomes clear that the ten thousand things have no self.",
+   "versions": {
+    "ja": "人舟ニノリテユクニ。目ヲメクラシテキシヲミレハ。キシノウツルトアヤマル。メヲシタシクフネニツクレハ。フネノススムヲシルカコトク。身心ヲ亂想シテ。萬法ヲ辨肯スルニハ。自心自性ハ常住ナルカトアヤマル。モシ行李ヲシタシクシテ箇裏ニ歸スレハ。萬法ノワレニアラヌ道理アキラケシ。"
+   }
+  },
+  {
+   "id": "genjo-5",
+   "ref": "Genjōkōan 5: Firewood and ash",
+   "section": "Genjōkōan",
+   "text": "Firewood becomes ash; it does not go back and become firewood again. Even so, you should not see ash as after and firewood as before. Know that firewood abides in its own place as firewood, and has a before and an after. Though there is a before and an after, it is cut off from before and after. Ash abides in its own place as ash, and has an after and a before. Just as firewood, once it has become ash, does not become firewood again, so a person, after dying, does not come to life again.\n\nSo it is the settled way of the Buddha's teaching not to say that life becomes death; that is why we speak of \"no birth\". And it is the settled turning of the wheel of the teaching that death does not become life; that is why we speak of \"no death\". Life is a position of its own time, and death is a position of its own time. It is like winter and spring. We do not think that winter becomes spring, and we do not say that spring becomes summer.",
+   "versions": {
+    "ja": "タキキハハイトナル。サラニカヘリテタキキトナルヘキニアラス。シカアルヲ。灰ハノチ薪ハサキト見取スヘカラス。シルヘシ薪ハ薪ノ法位ニ住シテ。サキアリノチアリ。前後アリトイヘトモ。前後際斷セリ。灰ハ灰ノ法位ニアリテ。後アリ先アリ。カノ薪ハイトナリヌルノチ。サラニ薪トナラサルカコトク。人ノシヌルノチ。サラニ生トナラス。シカアルヲ。生ノ死ニナルトイハサルハ。佛法ノサタマレルナラヒナリ。コノユヱニ不生トイフ。死ノ生ニナラサル。法輪ノサタマレル佛轉ナリ。コノユヱニ不滅トイフ。生モ一時ノクラヰナリ。死モ一時ノクラヰナリ。タトヘハ冬ト春トノコトシ。冬ノ春トナルトオモハス。春ノ夏トナルトイハヌナリ。"
+   }
+  },
+  {
+   "id": "genjo-6",
+   "ref": "Genjōkōan 6: The moon in the water",
+   "section": "Genjōkōan",
+   "text": "A person gaining awakening is like the moon lodging in water. The moon does not get wet; the water is not broken. Though its light is broad and great, it lodges in a foot or an inch of water. The whole moon and the whole sky lodge in the dew on the grass, in a single drop of water.\n\nAwakening does not break the person, just as the moon does not pierce the water. The person does not block awakening, just as a dewdrop does not block the moon in the sky. The depth is the measure of the height. As for how long or short the time is, look into the large water and the small, and discern how wide or narrow the moon in the sky.",
+   "versions": {
+    "ja": "人ノ悟ヲウル。水ニ月ノヤトルカコトシ。月ヌレス。水ヤフレス。ヒロクオホキナル光ニテアレト。尺寸ノ水ニヤトリ。全月モ彌天モ。クサノ露ニモヤトリ。一滴ノ水ニモヤトル。悟ノ人ヲヤフラサルコト。月ノ水ヲウカタサルカコトシ。人ノ悟ヲ罣礙セサルコト。滴露ノ天月ヲ罣礙セサルカコトシ。フカキコトハ。タカキ分量ナルヘシ。時節ノ長短ハ。大水小水ヲ檢點シ。天月ノ廣狹ヲ辨取スヘシ。"
+   }
+  },
+  {
+   "id": "genjo-7",
+   "ref": "Genjōkōan 7: The ocean looks round",
+   "section": "Genjōkōan",
+   "text": "When the teaching has not yet filled your body and mind, you feel you already have enough. When the teaching fills your body and mind, you feel that something is still missing.\n\nIt is like sailing a boat out to sea, where no mountains can be seen, and looking in all four directions: the ocean looks round, and nothing else can be seen. But the great ocean is not round, and it is not square. Its other qualities are beyond counting. It is like a palace; it is like a jeweled necklace. It only looks round, for a while, as far as my eyes can reach.\n\nThe ten thousand things are like this too. In the dusty world and beyond it, they have many aspects, but we see and grasp only as far as the eye of our study reaches. If you want to hear the true character of the ten thousand things, know that beyond looking round or square, the remaining qualities of oceans and mountains are endless, and whole worlds lie in every direction. And it is not only so around you: know that it is so right where you are, and in a single drop.",
+   "versions": {
+    "ja": "身心ニ法イマタ參飽セサルニハ。法ステニタレリトオホユ。法モシ身心ニ充足スレハ。ヒトカタハタラストオホユルナリ。タトヘハ船ニノリテ。山ナキ海中ニイテテ。四方ヲミルニ。タタマロニノミミユ。サラニコトナル相ミユルコトナシ。シカアレトコノ大海。マロナルニアラス。方ナルニアラス。ノコレル海徳ツクスヘカラサルナリ。宮殿ノコトシ。瓔珞ノコトシ。タタワカマナコノオヨフトコロ。シハラクマロニミユルノミナリ。カレカコトク。萬法モマタシカアリ。塵中格外。オホク樣子ヲ帶セリトイヘトモ。參學眼力ノオヨフハカリヲ見取會取スルナリ。萬法ノ家風ヲキカンニハ。方圓トミユルヨリホカニ。ノコリノ海徳山徳オホクキハマリナク。ヨモノ世界アルコトヲシルヘシ。カタハラノミカクノコトクアルニアラス。直下モ一滴モシカアルトシルヘシ。"
+   },
+   "note": "\"Like a palace; like a jeweled necklace\": a traditional reading is that to fish the ocean is a palace, and to heavenly beings a necklace of jewels. Dōgen states only the images."
+  },
+  {
+   "id": "genjo-8",
+   "ref": "Genjōkōan 8: Fish and bird",
+   "section": "Genjōkōan",
+   "text": "When a fish swims through water, there is no end to the water, however far it swims. When a bird flies through the sky, there is no end to the sky, however far it flies. And yet fish and bird have never once left the water or the sky. When the need is large, they use much; when the need is small, they use little. In this way each one reaches its every limit and moves freely through every place. But if the bird leaves the sky, it dies at once; if the fish leaves the water, it dies at once.\n\nKnow that water is life, and know that sky is life. Bird is life, and fish is life. Life is bird, and life is fish. And you can go further still. There is practice and confirmation, there is a lifespan and a living one, in just this way.",
+   "versions": {
+    "ja": "魚ノ水ヲ行ニ。ユケトモ水ノキハナク。烏ソラヲトフニ。トフトイヘトモソラノキハナシ。シカアレトモ魚鳥イマタムカシヨリミスソラヲハナレス。タタ用大ノトキハ使大ナリ。要小ノトキハ使小ナリ。カクノコトクシテ頭頭ニ邊際ヲツクサストイフコトナク。處處ニ蹈翻セストイフコトナシトイヘトモ。鳥モシソラヲイツレハ。タチマチニ死ス。魚モシ水ヲイツレハ。タチマチニ死ス。以テ水ヲ爲スコト命トシリヌヘシ。以テ空ヲ爲スコト命トシリヌヘシ。以テ鳥ヲ爲スコト命トアリ。以テ魚ヲ爲スコト命トアリ。以テ命ヲ爲ス鳥トナルヘシ。以テ命ヲ爲ス魚トナルヘシ。コノホカサラニ進歩アルヘシ。修證アリ。ソノ壽者命者アルコトカクノコトシ。"
+   },
+   "note": "The Taishō text prints 烏 (\"crow\") where other editions have 鳥 (\"bird\"); \"bird\" is used here, as the rest of the passage speaks of birds."
+  },
+  {
+   "id": "genjo-9",
+   "ref": "Genjōkōan 9: This place, this way",
+   "section": "Genjōkōan",
+   "text": "Yet if a bird or fish tried to move through the water or the sky only after getting to the bottom of the water or to the end of the sky, it would find no way and no place in either. When you find this place, this very activity is the kōan made real. When you find this way, this very activity is the kōan made real. This way and this place are not large and not small, not self and not other. They did not exist before, and they do not appear only now; and so they are just as they are.",
+   "versions": {
+    "ja": "シカアルヲ水ヲキハメソラヲキハメテノチ。水ソラヲユカント擬スル鳥魚アランハ。水ニモソラニモ。ミチヲウヘカラス。トコロヲウヘカラス。コノトコロヲウレハ。コノ行李シタカヒテ現成公案ス。コノミチヲウレハ。コノ行李シタカヒテ現成公案ナリ。コノミチ。コノトコロ。大ニアラス小ニアラス。自ニアラス他ニアラス。サキヨリアルニアラス。イマ現スルニアラサルカユヱニ。カクノコトクアハナリ。"
+   },
+   "note": "The Taishō text reads カクノコトクアハナリ, which looks like a slip for アルナリ (\"is so\"); this translation follows アルナリ."
+  },
+  {
+   "id": "genjo-10",
+   "ref": "Genjōkōan 10: To meet one practice",
+   "section": "Genjōkōan",
+   "text": "In the same way, when someone practices and confirms the Buddha Way, to meet one thing is to master one thing, to meet one practice is to carry out one practice. Here is the place, and the way goes through it, and the reason the edges of what can be known are not known is that this knowing is born together with, and practices together with, the full exhaustion of the Buddha's teaching.\n\nDon't assume that what you attain will become your own knowledge and be grasped by your thinking. Though full realization appears at once, what is intimate is not necessarily seen. Being seen: why must it be?",
+   "versions": {
+    "ja": "シカアルカコトク。人モシ佛道ヲ修證スルニ。得一法通一法ナリ。遇一行修一行ナリ。コレニトコロアリ。ミチ通達セルニヨリテ。シラルルキハノシルカラサルハ。コノシルコトノ佛法ノ究盡ト同生シ同參スルユヱニ。シカアルナリ。得處カナラス自己ノ知見トナリテ。慮知ニシラレンスルトナラフコトナカレ。證究スミヤカニ現成ストイヘトモ。密有カナラスシモ見成ニアラス。見成コレ何必ナリ。"
+   }
+  },
+  {
+   "id": "genjo-11",
+   "ref": "Genjōkōan 11: The nature of wind",
+   "section": "Genjōkōan",
+   "text": "Zen master Baoche of Mount Magu was fanning himself. A monk came and asked, \"The nature of wind is always present, and there is no place it does not reach. Why, then, do you use a fan?\"\n\nThe master said, \"You only know that the nature of wind is always present. You don't yet know the truth that there is no place it does not reach.\"\n\nThe monk said, \"What is the truth of there being no place it does not reach?\"\n\nThe master just went on fanning himself. The monk bowed.\n\nThe proof of the Buddha's teaching, the living road of its true passing on, is like this. To say that because it is always present you need not use a fan, that even without fanning you can feel the wind, is to know neither what \"always present\" means nor the nature of wind. Because the nature of wind is always present, the wind of the Buddha's house brings forth the gold of the great earth and ripens the sweet cream of the long river.",
+   "versions": {
+    "ja": "麻谷山寶徹禪師アフキヲツカフ。チナミニ僧キタリテトフ。風性常住無處不周ナリ。ナニヲモテカサラニ和尚アフキヲツカフ。師イハク。ナンチタタ風性常住ヲシレリトモ。イマタトコロトシテイタラストイフコトナキ道理ヲシラスト。僧イハク。イカナランカコレ無處不周底ノ道理。トキニ師アフキヲツカフノミナリ。僧禮拜ス。佛法ノ證驗。正傳ノ活路。ソレカクノコトシ。常住ナレハ。アフキヲツカフヘカラス。ツカハヌオリモ風ヲキクヘキトイフハ。常住ヲモシラス。風性ヲモシラヌナリ。風性ハ常住ナルカユヱニ。佛家ノ風ハ。大地ノ黄金ナルヲ現成セシメ。長河ノ酥酪フ參熟セリ"
+   },
+   "note": "The Taishō text ends 酥酪フ參熟セリ, where フ looks like a slip for ヲ. \"Brings forth the gold of the great earth and ripens the sweet cream of the long river\": the earth and the river are already gold and cream; the fan makes it so."
+  }
+ ]
+}

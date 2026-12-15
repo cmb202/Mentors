@@ -50,6 +50,7 @@ export async function quotable({ textId, passageId }) {
     shown,
     alt: t.versions ? Object.fromEntries(t.versions.map((v) => [v.id, words(v.id)])) : null,
     notes: r.items.filter((p) => p.note).map((p) => `${p.ref}: ${p.note}`),
+    noteLabel: t.noteLabel,
   };
 }
 

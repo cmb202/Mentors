@@ -16,6 +16,7 @@ const MIN_MS = 12000;
 const MAX_MS = 24000;
 const MOVE_MS = 2600;   // long enough for the slowest movement to finish
 const SUN_MS = 4600;    // the rising sun is slower
+const ENSO_MS = 3300;   // and so is the ensō's redraw
 
 function onScreen(el) {
   const r = el.getBoundingClientRect();
@@ -24,10 +25,11 @@ function onScreen(el) {
 
 function play(icon) {
   icon.classList.add("move");
-  // The lyre strings' tremble is drawn by <animate>s inside the icon,
+  // The lyre strings' tremble and the ensō's redraw are drawn by <animate>s inside the icon,
   // each starting a moment apart (its data-delay, in seconds).
   icon.querySelectorAll("animate").forEach((a) => a.beginElementAt?.(Number(a.dataset.delay || 0)));
-  const ms = icon.classList.contains("trad-morning") ? SUN_MS : MOVE_MS;
+  const ms = icon.classList.contains("trad-morning") ? SUN_MS
+    : icon.classList.contains("trad-zen") ? ENSO_MS : MOVE_MS;
   setTimeout(() => icon.classList.remove("move"), ms);
 }
 
