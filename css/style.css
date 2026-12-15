@@ -551,3 +551,23 @@ details.sent-where summary { padding: 0.2rem 0; }
 details.install ol { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
 details.install li { margin: 0.2rem 0; }
 details.install p { margin: 0.4rem 0; }
+
+/* Welcome's "Getting started" checklist, and Today's reminder (js/install.js). */
+.getting-started, .install-reminder {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 1.25rem;
+}
+.getting-started h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+.start-steps { margin: 0; padding-left: 1.4rem; font-size: 1.05rem; }
+.start-steps > li { margin: 0.55rem 0; }
+.start-steps > li::marker { font-weight: 600; color: var(--accent); }
+.start-steps > li.done { color: var(--muted); }
+.install-steps { font-size: 0.95rem; margin-top: 0.4rem; }
+.install-steps ol, .install-reminder ol { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
+.install-steps p, .install-reminder p { margin: 0.4rem 0; }
+.install-reminder { font-size: 1.02rem; }
+.install-reminder details { border: 0; }

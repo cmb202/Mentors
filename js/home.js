@@ -8,6 +8,7 @@
 // box shown there is the one that fits the time of day.
 // The passages stay the same all day, unless you ask for another.
 
+import { installReminder, wireInstall } from "./install.js";
 import { iconHTML, timeIconHTML } from "./icons.js";
 import { getCatalog, getText, dailyIds, esc, passageHTML, hasClaudeTranslation, UNVALIDATED_NOTE } from "./data.js";
 import { getSettings, getToday, saveToday, getMentor } from "./store.js";
@@ -147,6 +148,7 @@ export async function showHome(view, { fresh = false, themeId = null } = {}) {
 
   view.innerHTML = `
     <p class="muted small date">${esc(date)}</p>
+    ${installReminder()}
 
     <h2 class="times-title">Where are you in the day?</h2>
     <div class="times">
@@ -196,6 +198,7 @@ export async function showHome(view, { fresh = false, themeId = null } = {}) {
     });
   });
   view.querySelector("#another").addEventListener("click", () => showHome(view, { fresh: true }));
+  wireInstall(view);
   view.querySelector("#theme-pick")?.addEventListener("change", (e) => {
     if (e.target.value) showHome(view, { fresh: true, themeId: e.target.value });
   });

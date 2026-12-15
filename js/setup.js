@@ -12,7 +12,7 @@ import { TRADITIONS } from "./traditions.js";
 import { checkKey } from "./claude.js";
 import { usageSection, wireUsage } from "./usage.js";
 import { dataSections, wireDataSections } from "./transfer.js";
-import { installSection, wireInstall } from "./install.js";
+import { installSection, gettingStarted, wireInstall } from "./install.js";
 
 const DEPTHS = [
   { id: "new", name: "New", note: "New to these traditions. Terms are explained, one idea at a time." },
@@ -43,6 +43,7 @@ export async function showSetup(view) {
 
   view.innerHTML = `
     <h1>${getSettings() ? "Settings" : "Welcome"}</h1>
+    ${getSettings() ? "" : gettingStarted()}
 
     <section class="note">
       <p><strong>What this is.</strong> A daily practice of reading and reflection, drawn from
@@ -50,7 +51,7 @@ export async function showSetup(view) {
       <p><strong>What it isn't.</strong> This is not therapy or medical advice. If you're
       struggling or in crisis, please reach out to someone you trust or a local crisis line.</p>
     </section>
-    ${installSection()}
+    ${getSettings() ? installSection() : ""}
 
     <form id="setup">
       <h2>Your traditions <span class="muted small">(choose one to three)</span></h2>
