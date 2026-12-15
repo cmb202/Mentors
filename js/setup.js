@@ -4,7 +4,7 @@
 // section for the mentor: API key, model, voice, profile, notes, and the
 // summary of past conversations.
 
-import { getCatalog, getPairings, esc } from "./data.js";
+import { getCatalog, getPairings, esc, UNVALIDATED_NOTE } from "./data.js";
 import { iconHTML } from "./icons.js";
 import { getSettings, saveSettings, getMentor, saveMentor, MODELS, getSummary, saveSummary } from "./store.js";
 import { VOICES } from "./prompt.js";
@@ -99,6 +99,7 @@ export async function showSetup(view) {
       <h3>Translations</h3>
       <p class="muted small">Some texts, such as the Confucian Analects, have a new translation by Claude
         as well as a classic one. Whichever comes first, the other and the original are a tap away.</p>
+      <p class="muted small unvalidated">${esc(UNVALIDATED_NOTE)}</p>
       <div class="choices">
         ${TRANSLATIONS.map((x) => `
           <label class="choice">

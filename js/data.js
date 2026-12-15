@@ -67,6 +67,17 @@ export function byline(t) {
 }
 
 // ---------- Texts with more than one version ----------
+
+// Claude's translations have not been checked by people who read the
+// original languages. This line says so once on each screen that shows
+// them: Today (js/home.js), the reader (js/library.js) and setup (js/setup.js).
+export const UNVALIDATED_NOTE =
+  "Claude's translations have not yet been validated by native speakers of the original languages.";
+
+// Whether a text comes in Claude's translation.
+export function hasClaudeTranslation(t) {
+  return !!t?.versions?.some((v) => v.id === "claude");
+}
 //
 // Some texts (the Analects so far) come in more than one version: Claude's
 // translation from the original language, a classic public domain
