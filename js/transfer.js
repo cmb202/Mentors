@@ -132,8 +132,8 @@ function download(name, type, text) {
 export function backupSection() {
   return `
     <h2>Backup</h2>
-    <p class="muted small">Save everything to a file: settings, profile, notes, summary and
-      today's conversation. Keep it somewhere private. Restoring replaces what's on this device
+    <p class="muted small">Save everything to a file: settings, profile, notes, summary, saved
+      passages and today's conversation. Keep it somewhere private. Restoring replaces what's on this device
       (a backup without a key keeps the key already here).</p>
     <label class="choice small"><input type="checkbox" id="backup-key"><span>Include my API key
       <span class="muted block">Anyone who opens the file could then use your key.</span></span></label>

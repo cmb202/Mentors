@@ -1,8 +1,8 @@
 // The library (#/library) and the reader for one text (#/text/<id>).
 
 import { iconHTML } from "./icons.js";
-import { getCatalog, getText, esc, byline, passageHTML, firstVersion, hasClaudeTranslation, UNVALIDATED_NOTE } from "./data.js";
-import { getSettings } from "./store.js";
+import { getCatalog, getText, esc, byline, passageHTML, firstVersion, hasClaudeTranslation, UNVALIDATED_NOTE, BOOKMARK } from "./data.js";
+import { getSettings, getSaved } from "./store.js";
 
 export async function showLibrary(view) {
   const catalog = await getCatalog();
@@ -17,9 +17,12 @@ export async function showLibrary(view) {
         <span class="meta">${esc(t.translator)} (${t.year}) · coming soon</span></li>`);
     return `<h2>${iconHTML(trad.id)}${esc(trad.name)}</h2><ul class="texts">${items.join("")}${later.join("")}</ul>`;
   });
+  const saved = getSaved().length;
   view.innerHTML = `
     <h1>Library</h1>
     <p class="muted small">The public domain texts the mentor may quote from.</p>
+    <p class="saved-link"><a href="#/saved">${BOOKMARK}Saved passages</a>
+      <span class="muted small">${saved ? `${saved} saved` : "none yet"}</span></p>
     ${parts.join("")}`;
 }
 
@@ -46,6 +49,7 @@ export async function showText(view, id, passageId) {
   }
 
   const shown = firstVersion(t, getSettings());
+  const tradition = (await getCatalog()).traditions.find((x) => x.id === t.tradition)?.name || "";
 
   // Sections start closed, and their passages are drawn only when opened,
   // so even the 2,461 verses of the Psalms load quickly on a phone.
@@ -69,7 +73,7 @@ export async function showText(view, id, passageId) {
       d.insertAdjacentHTML("beforeend",
         sections[d.dataset.i].items.map((p) => passageHTML(t, p.text, p.ref, p.id, {
           alt: t.versions && { [t.versions[0].id]: p.text, ...p.versions },
-          shown, notes: p.note ? [p.note] : [],
+          shown, notes: p.note ? [p.note] : [], save: { passageId: p.id, tradition },
         })).join(""));
     });
   });

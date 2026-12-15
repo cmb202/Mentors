@@ -4,18 +4,20 @@
 //   #/             the home screen (or setup, the first time)
 //   #/setup        choose traditions and depth
 //   #/library      every text, by tradition
+//   #/saved        passages the person has saved
 //   #/text/<id>    a reader for one text
 //   #/text/<id>/<passage>   the same, opened at one passage (for citations)
 //   #/import/<data>   settings arriving from another device by QR code
 //
 // Each screen lives in its own file in this folder.
 
-import { esc, wireVersionSwitches } from "./data.js";
+import { esc, wireVersionSwitches, getCatalog } from "./data.js";
 import { getSettings } from "./store.js";
 import { showHome } from "./home.js";
 import { showSetup } from "./setup.js";
 import { showLibrary, showText } from "./library.js";
 import { showImport } from "./transfer.js";
+import { showSaved, wireSaveButtons } from "./saved.js";
 
 const view = document.getElementById("view");
 
@@ -24,6 +26,7 @@ async function route() {
     const [, screen, id, passage] = location.hash.split("/");
     if (screen === "setup") await showSetup(view);
     else if (screen === "library") await showLibrary(view);
+    else if (screen === "saved") showSaved(view, await getCatalog());
     else if (screen === "text" && id) await showText(view, id, passage);
     else if (screen === "import" && id) showImport(view, id);
     else if (!getSettings()) await showSetup(view);
@@ -35,5 +38,6 @@ async function route() {
 }
 
 wireVersionSwitches();
+wireSaveButtons();
 window.addEventListener("hashchange", route);
 route();

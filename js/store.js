@@ -148,6 +148,42 @@ export function clearUsage() {
   save(data);
 }
 
+// Passages the person has saved (newest first). Each keeps its own copy of
+// the words as they were shown, with the citation, so the list (and its
+// text file) stays readable even if a text in the library changes later:
+// { key, textId, passageId, ref, title, tradition, credit, version, lang,
+//   text, savedAt }. key is textId + ref, since a reading on Today can run
+// over several passages and the reader saves them one at a time.
+export function getSaved() {
+  return load().saved || [];
+}
+
+export function isSaved(key) {
+  return getSaved().some((s) => s.key === key);
+}
+
+export function addSaved(entry) {
+  const data = load();
+  data.saved = [{ ...entry, savedAt: new Date().toISOString() },
+    ...(data.saved || []).filter((s) => s.key !== entry.key)];
+  save(data);
+}
+
+export function removeSaved(key) {
+  const data = load();
+  data.saved = (data.saved || []).filter((s) => s.key !== key);
+  save(data);
+}
+
+// Put back a passage removed by mistake, in its old place in the list.
+export function restoreSaved(entry, index) {
+  const data = load();
+  const list = (data.saved || []).filter((s) => s.key !== entry.key);
+  list.splice(Math.min(index, list.length), 0, entry);
+  data.saved = list;
+  save(data);
+}
+
 // Reminder times for the calendar file: { morning: "07:00", evening: "21:00" }
 export function getReminders() {
   return { morning: "07:00", evening: "21:00", ...(load().reminders || {}) };

@@ -1,5 +1,7 @@
 // Loading the library, plus small helpers every screen uses.
 
+import { isSaved } from "./store.js";
+
 let catalog = null;
 let pairings = null;
 const textCache = {};
@@ -114,13 +116,17 @@ export function versionCredit(t, versionId) {
 // version (the run's words joined, for a run), shown: the version to show
 // first, and any notes on where the translations differ (or, for a text
 // with no classic translation, on hard places: t.noteLabel names them).
-export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, notes = [] } = {}) {
+//
+// save: { passageId, tradition } adds a Save button to the citation line
+// (js/saved.js does the saving); tradition is the tradition's name.
+export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, notes = [], save = null } = {}) {
+  const saveButton = save ? saveButtonHTML(t, ref, save) : "";
   if (!t.versions || !alt) {
     return `
     <article class="passage" ${id ? `id="${esc(id)}"` : ""}>
       <p class="passage-text">${esc(text)}</p>
       <div class="cite">${esc(ref)} · ${esc(t.translator)} ·
-        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a></div>
+        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a>${saveButton}</div>
     </article>`;
   }
   shown = shown || t.versions[0].id;
@@ -140,9 +146,26 @@ export function passageHTML(t, text, ref, id = "", { alt = null, shown = null, n
       ${texts}
       <div class="version-switch small" role="group" aria-label="Translation">${buttons}</div>${note}
       <div class="cite">${esc(ref)} · <span class="credit">${esc(versionCredit(t, shown))}</span> ·
-        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a></div>
+        <a href="${esc(t.source)}" target="_blank" rel="noopener">full text</a>${saveButton}</div>
     </article>`;
 }
+
+// The key a saved passage is kept under: the text and the citation.
+export function savedKey(textId, ref) {
+  return `${textId}|${ref}`;
+}
+
+// A small bookmark and the word "Save" (or "Saved" once it is).
+export function saveButtonHTML(t, ref, { passageId, tradition }) {
+  const on = isSaved(savedKey(t.id, ref));
+  return `<button type="button" class="save-passage" aria-pressed="${on}"
+      data-text-id="${esc(t.id)}" data-passage-id="${esc(passageId)}" data-ref="${esc(ref)}"
+      data-title="${esc(t.title)}" data-source="${esc(t.source)}" data-tradition="${esc(tradition)}" data-credit="${esc(t.translator ? `translated by ${t.translator} (${t.year})` : "")}"
+      title="${on ? "Saved. Tap to remove from Saved passages" : "Save this passage"}">${BOOKMARK}<span>${on ? "Saved" : "Save"}</span></button>`;
+}
+
+export const BOOKMARK = `<svg class="bookmark" viewBox="0 0 16 20" aria-hidden="true" focusable="false">
+  <path d="M3 1.5h10a1 1 0 0 1 1 1v16l-6-4.2-6 4.2v-16a1 1 0 0 1 1-1z"/></svg>`;
 
 // The version switch: one listener for the whole app, since passages are
 // drawn and redrawn on every screen. A tap shows that version's words in

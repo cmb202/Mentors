@@ -121,7 +121,8 @@ function readingHTML(r, tradName, plain) {
     ? `<details class="plain"><summary class="plain-label">In plain words · a paraphrase</summary><p>${esc(plain)}</p></details>`
     : "";
   // The citation goes at the top of the card, with the tradition's icon.
-  const html = passageHTML(r.t, r.text, r.ref, "", { alt: r.alt, shown: r.shown, notes: r.notes });
+  const html = passageHTML(r.t, r.text, r.ref, "", { alt: r.alt, shown: r.shown, notes: r.notes,
+    save: { passageId: r.passageId, tradition: tradName } });
   const cite = html.match(/<div class="cite">[\s\S]*?<\/div>/)[0]
     .replace('<div class="cite">',
       `<div class="cite cite-top">${iconHTML(r.tradition)}<span>${esc(tradName)} · ${esc(r.title)} · `)
