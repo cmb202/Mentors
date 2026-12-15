@@ -12,6 +12,7 @@ import { TRADITIONS } from "./traditions.js";
 import { checkKey } from "./claude.js";
 import { usageSection, wireUsage } from "./usage.js";
 import { dataSections, wireDataSections } from "./transfer.js";
+import { installSection, wireInstall } from "./install.js";
 
 const DEPTHS = [
   { id: "new", name: "New", note: "New to these traditions. Terms are explained, one idea at a time." },
@@ -49,6 +50,7 @@ export async function showSetup(view) {
       <p><strong>What it isn't.</strong> This is not therapy or medical advice. If you're
       struggling or in crisis, please reach out to someone you trust or a local crisis line.</p>
     </section>
+    ${installSection()}
 
     <form id="setup">
       <h2>Your traditions <span class="muted small">(choose one to three)</span></h2>
@@ -114,6 +116,7 @@ export async function showSetup(view) {
       <p><button type="submit" class="primary" id="save">${getSettings() ? "Save" : "Save and begin"}</button></p>
     </form>
     ${getSettings() ? dataSections() : ""}`;
+  wireInstall(view);
   if (getSettings()) { wireDataSections(view); wireUsage(view); }
 
   const form = view.querySelector("#setup");
