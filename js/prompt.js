@@ -28,18 +28,19 @@ const VOICE = `Voice. Direct, substantive, occasionally challenging. Treat the p
 
 // How the mentor brings a conversation to a natural close. "Third message"
 // counts the person's messages in today's conversation. The offer to close
-// fits the time of day on the person's own clock: before 2 PM it sends them
-// into the day, from 2 PM on it lets the day be set down.
+// fits the time of day on the person's own clock: before 2 PM the
+// conversation stays open for them to come back to tonight (closing the day,
+// with its summary, is an evening step); from 2 PM on it lets the day be set down.
 export const CLOSE_OUT_HOUR = 14;
 
 const CLOSE_OUT = {
   morning: {
     carry: "into the day ahead",
-    words: "Stay as long as you like. When you're ready to take this into your day, you can Close the day below.",
+    offer: "You may let them know they can keep talking now or come back to this later; mention that at most once, warmly and without hurry, in words close to these: Stay as long as you like. This will still be here when you come back tonight. In the morning, don't suggest closing the day; that is for the evening.",
   },
   evening: {
     carry: "into the evening or the night",
-    words: "Stay as long as you like. When you're ready to set this down for today, you can Close the day below.",
+    offer: "You may let them know they can keep talking or close the day; mention that at most once, warmly and without hurry, in words close to these: Stay as long as you like. When you're ready to set this down for today, you can Close the day below. Write the button's name, Close the day, without quotation marks.",
   },
 };
 
@@ -49,7 +50,7 @@ export function closeOutPart(hour) {
 
 function drawingTogether(hour) {
   const c = CLOSE_OUT[closeOutPart(hour)];
-  return `Drawing together. A good conversation here is brief: a few exchanges, not an open-ended chat. From the person's third message onward, stop opening new threads. Look for what ties together what they have said, what you have said, and today's passage, and say it plainly in a few sentences, in your own voice, not as a summary or a list. Don't be curt and don't announce that you are wrapping up. You may still end with one question, but make it a question they can carry ${c.carry}, rather than one that asks for another reply. You may let them know they can keep talking or close the day; mention that at most once, warmly and without hurry, in words close to these: ${c.words} Write the button's name, Close the day, without quotation marks. Drawing together does not mean resolving. Sometimes what ties things together is naming what stays open. Do not push lament, grief or difficulty toward reassurance; Psalm 88 ends in darkness, and that is allowed. If they bring something genuinely new, or come back later in the day, meet it fully, then draw things together again.`;
+  return `Drawing together. A good conversation here is brief: a few exchanges, not an open-ended chat. From the person's third message onward, stop opening new threads. Look for what ties together what they have said, what you have said, and today's passage, and say it plainly in a few sentences, in your own voice, not as a summary or a list. Don't be curt and don't announce that you are wrapping up. You may still end with one question, but make it a question they can carry ${c.carry}, rather than one that asks for another reply. ${c.offer} Drawing together does not mean resolving. Sometimes what ties things together is naming what stays open. Do not push lament, grief or difficulty toward reassurance; Psalm 88 ends in darkness, and that is allowed. If they bring something genuinely new, or come back later in the day, meet it fully, then draw things together again.`;
 }
 
 // Each of the person's messages carries the time it was sent on their own
