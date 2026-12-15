@@ -18,6 +18,7 @@ import { showSetup } from "./setup.js";
 import { showLibrary, showText } from "./library.js";
 import { showImport } from "./transfer.js";
 import { showSaved, wireSaveButtons } from "./saved.js";
+import "./install.js"; // listens early for the browser's own install offer
 
 const view = document.getElementById("view");
 

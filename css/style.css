@@ -546,3 +546,8 @@ details.sent-where summary { padding: 0.2rem 0; }
 .save-example .bookmark { margin-right: 0.2rem; }
 .saved .unvalidated { margin: 0 0 0.4rem; }
 .removed { margin: 0 0 0.75rem; }
+
+/* "Put Mentors on your home screen" (js/install.js). */
+details.install ol { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
+details.install li { margin: 0.2rem 0; }
+details.install p { margin: 0.4rem 0; }
