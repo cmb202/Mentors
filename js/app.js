@@ -16,6 +16,7 @@ import { showHome } from "./home.js";
 import { showSetup } from "./setup.js";
 import { showLibrary, showText } from "./library.js";
 import { showImport } from "./transfer.js";
+import "./install.js"; // listens early for the browser's own install offer
 
 const view = document.getElementById("view");
 
