@@ -31,6 +31,10 @@ function headers(apiKey) {
 async function explain(res) {
   let detail = "";
   try { detail = (await res.json()).error?.message || ""; } catch { /* not JSON */ }
+  // Out of credits, or over the workspace's monthly limit: say where to fix it.
+  if (/credit balance|usage limit|spend limit/i.test(detail)) return new MentorError(
+    "Your Claude Console account has run out of credits, or reached its monthly limit. " +
+    "Add credits, or raise the limit, at platform.claude.com.");
   if (res.status === 401) return new MentorError("The API key wasn't accepted. Check it in Settings.");
   if (res.status === 403) return new MentorError("This API key isn't allowed to use that model. Try another model in Settings.");
   if (res.status === 429) return new MentorError("Too many requests for this API key just now. Wait a minute and try again.");

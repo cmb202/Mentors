@@ -32,6 +32,7 @@ js/mentor.js           the daily pairing and the day's conversation
 js/verify.js           checks the mentor's quotations against the stored texts
 js/prompt.js           the mentor's instructions, from the mentor template
 js/claude.js           sending requests to Claude with your own API key
+js/key-guide.js        "How to get a key, step by step": the Claude Console walkthrough
 js/usage.js            "Cost so far" in Settings: a rough cost estimate from the usage Anthropic reports
 js/transfer.js         QR code to another device, backup file, calendar reminders
 js/vendor/qrcode.mjs   QR code maker by Kazuhiko Arase (MIT licence), copied unchanged

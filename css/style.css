@@ -571,3 +571,12 @@ details.install p { margin: 0.4rem 0; }
 .install-steps p, .install-reminder p { margin: 0.4rem 0; }
 .install-reminder { font-size: 1.02rem; }
 .install-reminder details { border: 0; }
+
+/* "How to get a key, step by step" (js/key-guide.js). */
+.key-guide p { margin: 0.5rem 0 0.3rem; }
+.pieces { margin: 0.2rem 0 0.6rem; }
+.pieces dt { font-weight: 600; margin-top: 0.45rem; }
+.pieces dd { margin: 0.1rem 0 0 0; }
+.key-steps { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
+.key-steps li { margin: 0.4rem 0; }
+.start-steps .key-guide { margin: 0.5rem 0 0.2rem; font-size: 0.9rem; }

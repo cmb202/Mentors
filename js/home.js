@@ -183,7 +183,7 @@ export async function showHome(view, { fresh = false, themeId = null } = {}) {
       ${mentor.apiKey ? "" : `
         <p class="muted">To start a conversation, and to have today's passage paired
           with an echo from another tradition, add your Claude API key in
-          <a href="#/setup">Settings</a>.</p>`}
+          <a href="#/setup/key">Settings</a>. There are step-by-step instructions there.</p>`}
     </div>`;
 
   // Tapping an icon: highlight it, put its box above the conversation, and
