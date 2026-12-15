@@ -51,6 +51,12 @@ export async function showSetup(view, part) {
       traditions you choose, and a tradition-informed space to talk it through, using your own Claude API key.</p>
       <p><strong>What it isn't.</strong> This is not therapy or medical advice. If you're
       struggling or in crisis, please reach out to someone you trust or a local crisis line.</p>
+      <p><strong>How you can use it.</strong> Mentors enables daily practice. A few quiet minutes
+      with wise words. Noticing what matters to you or raises a question, you can explore it in a
+      chat with the Mentors.</p>
+      <p>Morning and evening prompts require no response. There is nothing to complete, no
+      streaks, and no need to arrive at a conclusion. You can take Mentors with you wherever you
+      go, and use it whenever you have a quiet moment.</p>
     </section>
     ${getSettings() ? installSection() : ""}
 
