@@ -19,6 +19,7 @@ function entryFrom(button) {
   const card = button.closest(".passage");
   const words = card.querySelector(".passage-text:not([hidden])");
   const version = card.querySelector('.version-switch button[aria-pressed="true"]');
+  const credit = card.querySelector(".credit");
   const d = button.dataset;
   return {
     key: savedKey(d.textId, d.ref),
@@ -28,7 +29,7 @@ function entryFrom(button) {
     title: d.title,
     source: d.source,
     tradition: d.tradition,
-    credit: version ? version.title : d.credit,
+    credit: credit ? credit.textContent.trim() : "",
     version: version ? version.dataset.version : null,
     lang: words.getAttribute("lang") || null,
     text: words.textContent.trim(),
