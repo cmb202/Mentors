@@ -10,7 +10,7 @@ import { getSettings, getMentor, getSummary, saveSummary, getConversation, saveC
 import { todayString, pickRandom, readingAt } from "./readings.js";
 import { ask, stream } from "./claude.js";
 import { splitQuotes } from "./verify.js";
-import { buildSystem, pairingPrompt, PAIRING_SCHEMA, SUMMARY_REQUEST, CRISIS_RESOURCES } from "./prompt.js";
+import { buildSystem, timeNote, pairingPrompt, PAIRING_SCHEMA, SUMMARY_REQUEST, CRISIS_RESOURCES } from "./prompt.js";
 
 const POOL_SIZE = 12;      // candidate passages offered to the mentor each day
 const THEMED = 8;          // how many of them come from the day's theme
@@ -192,6 +192,22 @@ function bubble(role, html) {
 
 // ---------- The conversation ----------
 
+// The time on the person's own clock, kept as local date and time with its
+// offset (e.g. 2026-12-15T09:40:00-05:00) so it reads the same later.
+function localStamp(d = new Date()) {
+  const pad = (n) => String(Math.abs(n)).padStart(2, "0");
+  const off = -d.getTimezoneOffset();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`
+    + `${off >= 0 ? "+" : "-"}${pad(Math.trunc(off / 60))}:${pad(off % 60)}`;
+}
+
+// The messages as the mentor sees them: the person's with their time in front.
+function withTimes(messages) {
+  return messages.map((m) => m.role === "user"
+    ? { role: "user", content: timeNote(m.at) + m.content }
+    : { role: m.role, content: m.content });
+}
+
 // container: where to draw it. ctx: { settings, names, time, main, echo, passages }
 export function showConversation(container, ctx) {
   const mentor = getMentor();
@@ -270,7 +286,9 @@ export function showConversation(container, ctx) {
   }
 
   async function send(words) {
-    conv.messages.push({ role: "user", content: words });
+    // The local time goes with the message, so the mentor knows where the
+    // person is in their day.
+    conv.messages.push({ role: "user", content: words, at: localStamp() });
     saveConversation(conv);
     draw({ streaming: "" });
     container.querySelector(".chat").lastElementChild.scrollIntoView({ block: "nearest" });
@@ -280,7 +298,7 @@ export function showConversation(container, ctx) {
         time: ctx.time(), main: ctx.main, echo: ctx.echo, kind: ctx.kind, difference: ctx.difference, passages: ctx.passages,
       });
       const reply = await stream({
-        apiKey: mentor.apiKey, model: mentor.model, system, messages: conv.messages,
+        apiKey: mentor.apiKey, model: mentor.model, system, messages: withTimes(conv.messages),
         onText: (text) => {
           const last = container.querySelector(".chat").lastElementChild;
           last.innerHTML = replyHTML(text, cites, own());
